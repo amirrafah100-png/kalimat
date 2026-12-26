@@ -1,0 +1,28 @@
+{
+  "new": {
+    "bio": {
+      "slug": "instagram-biyografi-sozleri", "color": "bio", "nav": "Instagram bio",
+      "title": "Instagram Biyografi Sözleri 2027: Kısa ve Havalı",
+      "h1": "Instagram biyografi sözleri",
+      "desc": "Instagram ve TikTok için kısa, havalı ve anlamlı biyografi sözleri 2027. Tek dokunuşla kopyala.",
+      "intro": "Seni tek satırda anlatan sözler. Instagram, TikTok ya da WhatsApp için birini seç, kopyala.",
+      "quotes": ["Sakinim ama sabrımı deneme.", "Önce kahve, sonra her şey.", "Az konuşur, çok gözlemlerim.", "Herkese göre değilim, bu bana yeter.", "Kimseyle yarışmıyorum, dünkü kendimle yarışıyorum.", "Hayallerim gürültülerinden büyük.", "Kısa ama derin.", "Gürültü değil, iz bırakırım.", "Bugünü yaşa, yarını Allah'a bırak.", "Ruh halim değişir, prensiplerim değişmez.", "Babasının kızı, annesinin dostu.", "Yavaş yürürüm ama durmam.", "Burada söyleyemediklerimi yazarım.", "Kalbim temiz, hafızam güçlü.", "Farklıyım ve bundan özür dilemem."]
+    },
+    "classy": {
+      "slug": "havali-sozler", "color": "classy", "nav": "Havalı sözler",
+      "title": "Havalı Sözler: Kısa, Asil ve Özgüvenli",
+      "h1": "Havalı ve asil sözler",
+      "desc": "Özgüven, gurur ve sınırlar üzerine kısa, havalı ve asil sözler. Durum ve biyografi için kopyala ya da resim olarak indir.",
+      "intro": "Yüksek ses olmadan duruş: özgüven ve gurur üzerine kısa sözler.",
+      "quotes": ["Değişmedim, sadece taviz vermeyi bıraktım.", "Kötü söze cevap vermem; sahibini anlatmasına izin veririm.", "Yerim belli, beni isteyen yolu bilir.", "Sessizlik zayıflık değil, gösteriş istemeyen bir güçtür.", "Kimsenin peşinden koşmam; hak eden kalır.", "Kendi ahlakımla davranırım, onlarınkiyle değil.", "Artık açıklama yapmıyorum; anlayan anladı.", "Bazen en asil cevap yokluktur.", "Değerim, birinin fark etmemesiyle azalmaz.", "Herkese saygı duyarım, azına güvenirim.", "Tek nüshayım, tekrar basılmam.", "Övgü beni yükseltmez, yergi beni yıkmaz.", "Zor değilim, sadece azla yetinmem.", "Güneş ışığı için özür dilemez.", "Değerini bilen, onu kimseden dilenmez."]
+    },
+    "deep": {
+      "slug": "derin-sozler", "color": "deep", "nav": "Derin sözler",
+      "title": "Derin Sözler: Kısa ve Anlamlı Hayat Sözleri",
+      "h1": "Derin ve anlamlı sözler",
+      "desc": "İnsanlar, olgunluk ve hayat üzerine kısa ama derin sözler. Kopyala ya da durum için resim olarak indir.",
+      "intro": "Kısa cümleler, uzun anlamlar. Yavaş oku.",
+      "quotes": ["Bazen çözüm değil, sadece dinleyen biri gerekir.", "Unutmayız; sadece aşmayı öğreniriz.", "En zor savaş, kendinle sessizce verdiğindir.", "Her mesafe kilometreyle ölçülmez.", "Seni anlatmadan anlayanlar, yazın yağmur kadar nadirdir.", "Olgunluk, her şeye cevap vermek zorunda olmadığını anlamaktır.", "Kalpler yaşlanmaz ama yorulur.", "Kimseye boyundan büyük yer verme.", "Yalnızlık yalnız olmak değil, anlaşılmamaktır.", "Değişiriz; istediğimiz için değil, mecbur kaldığımız için.", "Senin için yazılan, geç de olsa seni bulur.", "İyilik saflık değil, bir seçimdir.", "Büyüdükçe çevremiz küçülür, anlamı büyür.", "Huzuru insanlarda değil, kendinde ara.", "Zaman her şeyi iyileştirmez ama taşımayı öğretir."]
+    }
+  }
+}

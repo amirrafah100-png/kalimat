@@ -6,6 +6,8 @@ import path from "node:path";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "site");
+// الملفات ممكن تكون بجذر الريبو مباشرة (الأسهل للرفع من الموبايل)، أو بمجلدي content و assets
+const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -14,6 +16,7 @@ const SHOWN = `${CFG.domain}${BASE}`;
 
 // المجموعات وترتيب المواضيع
 const GROUPS = [
+  ["trending", ["bio", "classy", "deep", "funny"]],
   ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
@@ -42,9 +45,13 @@ const COLORS = {
   sad: ["#3B4658", "#1F2633", "#D5DCE8"],
   long: ["#4A3B6B", "#2A2042", "#E8D9FF"],
   proverbs: ["#6B4A1E", "#3F2A0E", "#F5DDA4"],
+  bio: ["#1E293B", "#0B1120", "#7DD3FC"],
+  classy: ["#26211A", "#0C0A07", "#E5C07B"],
+  deep: ["#134E4A", "#042F2E", "#99F6E4"],
+  funny: ["#C2410C", "#7C2D12", "#FED7AA"],
 };
 
-const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
+const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا 🔥" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
 const L = {
   ar: {
     lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar", ui: UI_AR,
@@ -63,7 +70,7 @@ const L = {
   },
   tr: {
     lang: "tr", dir: "ltr", base: "/tr/", hreflang: "tr", name: CFG.nameTr, label: "Türkçe", serif: "lat",
-    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
+    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler 🔥" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
     homeTitle: `${CFG.nameTr}: Kısa Sözler ve Mesajlar, Durum İçin Resimli`,
     homeDesc: "Bayram, cuma, günaydın, iyi geceler, aşk, anne, baba, düğün ve doğum günü için 350'den fazla kısa söz. Kopyala ya da durum resmi olarak indir.",
     homeH1: "Her an için kısa sözler",
@@ -71,7 +78,7 @@ const L = {
   },
   en: {
     lang: "en", dir: "ltr", base: "/en/", hreflang: "en", name: CFG.nameEn, label: "English", serif: "lat",
-    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
+    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending 🔥" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
     homeTitle: `${CFG.nameEn}: Short Quotes and Wishes, Ready to Copy or Share as an Image`,
     homeDesc: "Over 350 short wishes and quotes for Eid, Ramadan, Jummah, good morning, love, mom, dad, weddings and birthdays. Copy in one tap or save as a status image.",
     homeH1: "Short quotes for every moment",
@@ -82,18 +89,19 @@ const LANGS = Object.keys(L);
 
 // تحميل المحتوى ودمج الملف الثاني
 const C = Object.fromEntries(LANGS.map((k) => {
-  const a = JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${k}.json`), "utf8"));
+  const a = JSON.parse(fs.readFileSync(SRC("content", `${k}.json`), "utf8"));
   for (let n = 2; n <= 9; n++) {
-    const f2 = path.join(ROOT, "content", `${k}-${n}.json`);
+    const f2 = SRC("content", `${k}-${n}.json`);
     if (!fs.existsSync(f2)) continue;
     const b = JSON.parse(fs.readFileSync(f2, "utf8"));
     Object.assign(a, b.new || {});
     for (const [key, qs] of Object.entries(b.more || {})) if (a[key]) a[key].quotes.push(...qs);
+    for (const [key, qs] of Object.entries(b.front || {})) if (a[key]) a[key].quotes.unshift(...qs);
   }
   return [k, a];
 }));
 
-const POETRY = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "poetry.json"), "utf8"));
+const POETRY = JSON.parse(fs.readFileSync(SRC("content", "poetry.json"), "utf8"));
 const POET_LANGS = ["ar", "khaleeji"]; // القسمين العربيين بيعرضوا رابط القصائد (الصفحات نفسها بالعربي)
 const poetUrl = (slug) => `/${slug}.html`;
 const verseCount = POETRY.themes.reduce((n, t) => n + t.verses.length, 0);
@@ -163,7 +171,7 @@ ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="$
 <link rel="stylesheet" href="/assets/style.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head>
-<body class="${l.serif}"${color ? ` data-c="${color}"` : ""}>
+<body class="${l.serif}"${color ? ` data-c="${color}"` : ""}${tash ? ' data-tash="on"' : ""}>
 <header class="top"><div class="wrap top-in"><a class="mark" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><nav class="langs" aria-label="Language">${nav}</nav>${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}</div>
 <nav class="bar" aria-label="${l.ui.topics}"><div class="wrap bar-in">${bar}</div></nav></header>
 <main class="wrap">${body}</main>
@@ -262,7 +270,7 @@ if (CFG.adsenseClient) write("ads.txt", `google.com, ${CFG.adsenseClient.replace
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#161B26"/><text x="32" y="45" font-size="36" text-anchor="middle" fill="#F2C14E" font-family="serif" font-weight="700">ك</text></svg>`);
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js"]) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

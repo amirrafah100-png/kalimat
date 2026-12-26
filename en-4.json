@@ -1,0 +1,50 @@
+{
+  "new": {
+    "long": {
+      "slug": "long-meaningful-quotes", "color": "long", "nav": "Long quotes",
+      "title": "Long Meaningful Quotes About Love, Life and Family",
+      "h1": "Long meaningful quotes",
+      "desc": "Long, meaningful quotes about love, life, mothers and friendship. Copy them or save as an image for your status.",
+      "intro": "For the moments one sentence isn't enough: slightly longer words that say everything in your heart.",
+      "quotes": [
+        "Love isn't finding someone you can live with; it's finding someone you can't imagine living without. Their voice becomes your calm, their absence an unanswered question, and their presence a home you keep returning to.",
+        "Life taught me that hearts aren't measured by how much they say, but by who shows up. Some who were close disappeared when we needed them, and some who were far came uninvited and became the closest of all.",
+        "Mom, if I wrote about you for the rest of my life, it wouldn't repay a single night you stayed awake by my side. You are the prayer that walks ahead of my steps.",
+        "Don't grieve over a door that closed in your face. Maybe it closed because what was behind it would have hurt you, and the door that's meant for you is waiting for you to turn around.",
+        "A true friend isn't just the one who laughs with you on good days. It's the one who sits beside you in your silence, understands your sadness without explanation, and stays when everyone else leaves.",
+        "These hard days will pass, just like the ones before them. One day you'll remember them with a smile, not because they were easy, but because you were stronger than them.",
+        "If you love someone, tell them today. If you hurt someone, apologize today. Tomorrow isn't promised, and the words we keep postponing sometimes never find the time to be said.",
+        "No matter how narrow the world feels, remember there is a Lord who never sleeps. He hears you when no one else does, and opens doors from where you never expected."
+      ]
+    },
+    "proverbs": {
+      "slug": "proverbs-and-sayings", "color": "proverbs", "nav": "Proverbs",
+      "title": "Famous Proverbs and Wise Sayings",
+      "h1": "Proverbs and wise sayings",
+      "desc": "Famous proverbs and wise sayings about life, patience, friendship and hard work. Copy them or save as an image.",
+      "intro": "Short sayings passed down for generations: few words, a lot of meaning.",
+      "quotes": [
+        "Actions speak louder than words.",
+        "A friend in need is a friend indeed.",
+        "Patience is the key to relief.",
+        "Where there's a will, there's a way.",
+        "Don't put off until tomorrow what you can do today.",
+        "Every cloud has a silver lining.",
+        "Slow and steady wins the race.",
+        "You reap what you sow.",
+        "Necessity is the mother of invention.",
+        "Better late than never.",
+        "All that glitters is not gold.",
+        "Time is like a sword: if you don't cut it, it cuts you.",
+        "Speech is silver, silence is golden.",
+        "Choose your neighbor before your house, and your companion before the road.",
+        "An ounce of prevention is worth a pound of cure.",
+        "Rome wasn't built in a day.",
+        "Little by little, the drops make a lake.",
+        "Tell me who your friends are, and I'll tell you who you are.",
+        "Haste makes waste.",
+        "Every dark night is followed by a bright morning."
+      ]
+    }
+  }
+}

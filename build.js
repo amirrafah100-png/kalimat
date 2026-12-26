@@ -6,7 +6,10 @@ import path from "node:path";
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "site");
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
-const ORIGIN = `https://${CFG.domain}`;
+// بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
+const BASE = (CFG.basePath || "").replace(/\/$/, "");
+const ORIGIN = `https://${CFG.domain}${BASE}`;
+const SHOWN = `${CFG.domain}${BASE}`;
 const ORDER = ["ramadan", "newyear", "love", "mother", "friendship", "sad", "graduation", "birthday"];
 
 // ألوان كل تصنيف (الصفحة + خلفية الصورة)
@@ -61,7 +64,11 @@ const C = Object.fromEntries(LANGS.map((k) => [k, JSON.parse(fs.readFileSync(pat
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const catUrl = (lk, key) => `${L[lk].base}${C[lk][key].slug}.html`;
 const pages = [];
-function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
+function write(rel, html) {
+  const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true });
+  if (BASE && rel.endsWith(".html")) html = html.replace(/(href|src)="\/(?!\/)/g, `$1="${BASE}/`);
+  fs.writeFileSync(f, html);
+}
 
 // صفحات الشروط (عربي/تركي/إنجليزي؛ الخليجي بيستعمل العربي)
 const LEGAL = {
@@ -91,7 +98,7 @@ function layout(lk, { url, title, desc, body, alts, color, schema }) {
   pages.push(url);
   const nav = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
   const hl = alts ? Object.entries(alts).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join("") : "";
-  const K = { dir: l.dir, ui: { copy: l.ui.copy, copied: l.ui.copied, status: l.ui.status, square: l.ui.square, save: l.ui.save, close: l.ui.close, imgHint: l.ui.imgHint, share: l.ui.share }, serif: l.serif, domain: CFG.domain, colors: COLORS };
+  const K = { dir: l.dir, ui: { copy: l.ui.copy, copied: l.ui.copied, status: l.ui.status, square: l.ui.square, save: l.ui.save, close: l.ui.close, imgHint: l.ui.imgHint, share: l.ui.share }, serif: l.serif, domain: SHOWN, colors: COLORS };
   return `<!doctype html>
 <html lang="${l.lang}" dir="${l.dir}">
 <head>
@@ -110,7 +117,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <body class="${l.serif}"${color ? ` data-c="${color}"` : ""}>
 <header class="top"><a class="mark" href="${l.base}">${esc(l.name)}</a><nav class="langs" aria-label="Language">${nav}</nav></header>
 <main>${body}</main>
-<footer class="foot"><nav>${["about", "privacy", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)} · ${esc(CFG.domain)}</p></footer>
+<footer class="foot"><nav>${["about", "privacy", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)} · ${esc(SHOWN)}</p></footer>
 <dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt" role="radiogroup"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div><canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button value="close">${l.ui.close}</button></div></form></dialog>
 <script>window.__K=${JSON.stringify(K)}</script><script src="/assets/app.js" defer></script>
 </body></html>`;
@@ -156,7 +163,7 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 if (CFG.adsenseClient) write("ads.txt", `google.com, ${CFG.adsenseClient.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1D2433"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#E3B55B" font-family="serif">ك</text></svg>`);
-write("CNAME", `${CFG.domain}\n`);
+if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 for (const f of ["style.css", "app.js"]) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");

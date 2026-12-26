@@ -1,22 +1,25 @@
-// نسخ العبارة، مشاركتها، وصناعة صورة للحالة على جهاز الزائر (canvas)
+// نسخ العبارة، مشاركتها، صناعة صورة للحالة (canvas)، البحث، وعبارة اليوم
 (() => {
   const K = window.__K || {};
   const dlg = document.getElementById("imgdlg");
   const cv = document.getElementById("cv");
-  let cur = null, fmt = "story";
+  const toastEl = document.querySelector(".toast");
+  let cur = null, curColor = null, fmt = "story";
 
-  const textOf = (btn) => btn.closest(".q").querySelector("blockquote").textContent.trim();
-  const colorKey = () => document.body.dataset.c || "sad";
-  const pageUrl = (btn) => location.origin + location.pathname + "#" + btn.closest(".q").id;
+  const qOf = (btn) => btn.closest(".q");
+  const textOf = (btn) => qOf(btn).querySelector("blockquote").textContent.trim();
+  const colorOf = (btn) => (btn.closest("[data-c]") || document.body).dataset.c || "sad";
+  const urlOf = (btn) => { const q = qOf(btn); const src = q.dataset.u; return src ? location.origin + src : location.origin + location.pathname + "#" + q.id; };
 
+  let tt;
+  function toast(msg) { if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("on"), 1600); }
   async function copy(t) {
     try { await navigator.clipboard.writeText(t); return true; } catch {}
     const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
     document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} a.remove(); return ok;
   }
-  function flash(btn, label) { const old = btn.textContent; btn.textContent = label; btn.classList.add("ok"); setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 1400); }
 
-  // تقسيم النص لأسطر حسب العرض
+  // ---------- الصورة ----------
   function lines(ctx, text, maxW) {
     const words = text.split(/\s+/), out = []; let line = "";
     for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
@@ -26,24 +29,27 @@
     const W = 1080, H = fmt === "story" ? 1920 : 1080;
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
-    const [c1, c2, c3] = (K.colors && K.colors[colorKey()]) || ["#1D2433", "#11161F", "#E3B55B"];
-    const g = ctx.createLinearGradient(0, 0, W * 0.4, H); g.addColorStop(0, c1); g.addColorStop(1, c2);
+    const [c1, c2, c3] = (K.colors && K.colors[curColor]) || ["#161B26", "#0B0E14", "#F2C14E"];
+    const g = ctx.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, c1); g.addColorStop(1, c2);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // إطار رفيع بلون الموضوع
-    ctx.strokeStyle = c3; ctx.globalAlpha = 0.35; ctx.lineWidth = 3; ctx.strokeRect(48, 48, W - 96, H - 96); ctx.globalAlpha = 1;
+    // دائرة ضوء ناعمة
+    const rg = ctx.createRadialGradient(W * 0.8, H * 0.15, 0, W * 0.8, H * 0.15, W * 0.9);
+    rg.addColorStop(0, "rgba(255,255,255,.10)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     const ar = K.serif === "ar";
-    const fam = ar ? '"Aref Ruqaa"' : '"Lora"';
-    try { await document.fonts.load(`400 80px ${fam}`); } catch {}
+    const fam = ar ? '"Noto Naskh Arabic"' : '"Noto Serif"';
+    try { await Promise.all([document.fonts.load(`600 80px ${fam}`), document.fonts.load(`500 30px "Readex Pro"`)]); } catch {}
     ctx.direction = K.dir || "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
-    const maxW = W - 220, maxH = H * (fmt === "story" ? 0.58 : 0.62);
-    let size = ar ? 92 : 76, ls, lh;
-    for (; size >= 34; size -= 4) { ctx.font = `${ar ? 400 : 500} ${size}px ${fam}`; lh = size * (ar ? 1.75 : 1.45); ls = lines(ctx, cur, maxW); if (ls.length * lh <= maxH) break; }
-    const top = H / 2 - ((ls.length - 1) * lh) / 2 - (fmt === "story" ? 40 : 10);
+    const maxW = W - 200, maxH = H * (fmt === "story" ? 0.56 : 0.6);
+    let size = ar ? 84 : 72, ls, lh;
+    for (; size >= 34; size -= 3) { ctx.font = `600 ${size}px ${fam}`; lh = size * (ar ? 1.85 : 1.5); ls = lines(ctx, cur, maxW); if (ls.length * lh <= maxH) break; }
+    const top = H / 2 - ((ls.length - 1) * lh) / 2;
+    // علامة اقتباس كبيرة
+    ctx.save(); ctx.fillStyle = c3; ctx.globalAlpha = 0.9; ctx.font = `600 ${Math.round(size * 2.2)}px "Noto Serif",serif`; ctx.direction = "ltr";
+    ctx.fillText(ar ? "”" : "“", W / 2, top - lh / 2 - size * 0.9); ctx.restore();
     ls.forEach((t, i) => ctx.fillText(t, W / 2, top + i * lh));
-    // علامة صغيرة فوق وتحت النص بلون الموضوع
-    ctx.fillStyle = c3; ctx.fillRect(W / 2 - 40, top - lh / 2 - 60, 80, 6);
-    ctx.font = `600 34px "IBM Plex Sans Arabic","IBM Plex Sans",sans-serif`; ctx.globalAlpha = 0.8; ctx.fillStyle = "#fff"; ctx.direction = "ltr";
-    ctx.fillText(K.domain || location.host, W / 2, H - 120); ctx.globalAlpha = 1;
+    ctx.font = `500 30px "Readex Pro",sans-serif`; ctx.globalAlpha = 0.75; ctx.direction = "ltr";
+    ctx.fillText(K.domain || location.host, W / 2, H - (fmt === "story" ? 150 : 80)); ctx.globalAlpha = 1;
   }
   const blob = () => new Promise((r) => cv.toBlob(r, "image/png"));
   async function save() {
@@ -53,22 +59,55 @@
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  function syncFmt() { dlg.querySelectorAll("[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === fmt))); }
 
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("button[data-a]"); if (!btn) return;
     const a = btn.dataset.a;
-    if (a === "copy") { if (await copy(textOf(btn))) flash(btn, K.ui.copied); }
+    if (a === "copy") { if (await copy(textOf(btn))) toast(K.ui.copied); }
     else if (a === "share") {
-      const t = textOf(btn), u = pageUrl(btn);
+      const t = textOf(btn), u = urlOf(btn);
       if (navigator.share) { try { await navigator.share({ text: t + "\n" + u }); } catch {} }
       else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank", "noopener");
     }
-    else if (a === "img") { cur = textOf(btn); fmt = "story"; syncFmt(); await draw(); dlg.showModal(); }
+    else if (a === "img") { cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); await draw(); dlg.showModal(); }
     else if (a === "save") save();
   });
-  function syncFmt() { dlg.querySelectorAll("[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === fmt))); }
   dlg && dlg.addEventListener("click", async (e) => {
     const f = e.target.closest("[data-f]"); if (f) { fmt = f.dataset.f; syncFmt(); await draw(); }
     else if (e.target === dlg) dlg.close();
+  });
+
+  // ---------- فهرس البحث ----------
+  let IDX = null;
+  const loadIdx = async () => { if (IDX) return IDX; try { IDX = await (await fetch(K.index)).json(); } catch { IDX = []; } return IDX; };
+  const norm = (s) => s.toLocaleLowerCase(K.lang || "en").normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[\u0300-\u036f]/g, "").replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ı/g, "i");
+  const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  document.querySelectorAll("[data-search]").forEach((box) => {
+    const inp = box.querySelector("input"), out = box.querySelector(".results");
+    let timer;
+    inp.addEventListener("focus", loadIdx, { once: true });
+    inp.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const q = norm(inp.value.trim());
+        if (q.length < 2) { out.hidden = true; return; }
+        const idx = await loadIdx(); const words = q.split(/\s+/);
+        const hits = idx.filter(([t, , nav]) => { const s = norm(t + " " + nav); return words.every((w) => s.includes(w)); }).slice(0, 25);
+        out.innerHTML = hits.length ? hits.map(([t, u, nav]) => `<a href="${escH(u)}"><b>${escH(t)}</b><small>${escH(nav)}</small></a>`).join("") : `<p>${escH(K.ui.none)}</p>`;
+        out.hidden = false;
+      }, 120);
+    });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target)) out.hidden = true; });
+  });
+
+  // ---------- عبارة اليوم (بتتغير كل يوم) ----------
+  const qd = document.querySelector("[data-qotd]");
+  if (qd) loadIdx().then((idx) => {
+    if (!idx.length) return;
+    const d = new Date(); const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    const [t, u, , key] = idx[(day * 7919) % idx.length];
+    qd.dataset.c = key; qd.querySelector("blockquote").textContent = t; qd.querySelector(".q").dataset.u = u;
+    const src = qd.querySelector(".qsrc"); src.href = u.split("#")[0]; const cat = idx.find((x) => x[3] === key); src.textContent = cat ? cat[2] : src.textContent;
   });
 })();

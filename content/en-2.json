@@ -1,0 +1,238 @@
+{
+  "more": {
+    "ramadan": [
+      "May this Ramadan clean our hearts and fill our homes with blessings.",
+      "Ramadan is a guest. Honor it with kindness, patience and prayer.",
+      "Wishing you a Ramadan of calm days, peaceful nights and accepted prayers.",
+      "May the light of Ramadan stay with you long after it ends.",
+      "Ramadan Mubarak to the ones who share their table with others.",
+      "Happy iftar, blessed suhoor, and a beautiful Ramadan to you."
+    ],
+    "newyear": [
+      "May your new year be lighter, kinder and full of good surprises.",
+      "I hope 2027 brings you something wonderful you didn't expect.",
+      "New year, new hope. Happy New Year to you and yours!",
+      "May everything this year go the way your heart hopes.",
+      "Wishing you health, peace and plenty of laughter in the new year.",
+      "Happy New Year! Let's stay together for this one too."
+    ],
+    "love": [
+      "I chose you, and I keep choosing you every day.",
+      "With you, I learned that love is safety before it's words.",
+      "When you're away, everything feels a little incomplete.",
+      "The best part of my day is a message from you.",
+      "I'm not looking for a grand love. Your honest love is enough.",
+      "You are the answer to every question I never asked."
+    ],
+    "mother": [
+      "Mom, your approval comes before any success.",
+      "When life gets heavy, I remember I have a mother praying for me.",
+      "Every good thing in me, Mom, is something you planted.",
+      "Nothing sounds like my mother saying, 'God bless you.'",
+      "A home with a mother in it is a home full of blessings.",
+      "May God keep you with us always, Mom."
+    ],
+    "friendship": [
+      "A true friend is happy for you as if it were their own joy.",
+      "Some friends arrive by chance and stay for a lifetime.",
+      "Thank you for listening to me without judging me.",
+      "Friendship is finding someone who can laugh with you on your worst day.",
+      "With you, the road always feels shorter.",
+      "Don't lose a loyal friend over a passing word."
+    ],
+    "sad": [
+      "I learned to cry quietly so I wouldn't tire anyone.",
+      "Sometimes we miss people we know won't come back.",
+      "Some words stay in the heart because they're too heavy to say.",
+      "Not everyone who smiles is happy, and not everyone who's quiet is okay.",
+      "One disappointment is enough to change so much in us.",
+      "May God give rest to the tired hearts."
+    ],
+    "graduation": [
+      "Today I close the page of hard work and open the page of dreams.",
+      "Graduation isn't the end of the road. It's where it really begins.",
+      "Thank you to everyone who stayed up with me, waited for me and prayed for me.",
+      "Congratulations! Your joy is our joy.",
+      "You worked hard and you made it. Effort is never wasted.",
+      "May everything we learned light the way ahead."
+    ],
+    "birthday": [
+      "Happy birthday to the person who makes my days better.",
+      "May your new year bring you everything you've wished for.",
+      "Happy birthday! May your heart always be at peace.",
+      "Your birthday is my chance to say how much you matter.",
+      "Wishing you a long life, a happy heart and days without sadness.",
+      "Happy birthday! May each year be better than the last."
+    ]
+  },
+  "new": {
+    "eid": {
+      "slug": "eid-mubarak-wishes", "color": "eid", "nav": "Eid",
+      "title": "Eid Mubarak Wishes: Short Eid Messages and Greetings",
+      "h1": "Eid Mubarak wishes",
+      "desc": "Short Eid Mubarak wishes for Eid al-Fitr and Eid al-Adha. Copy in one tap or save as an image for WhatsApp status.",
+      "intro": "Warm, short Eid greetings for family, friends and neighbors, for Eid al-Fitr and Eid al-Adha.",
+      "quotes": [
+        "Eid Mubarak! May Allah accept from us and from you.",
+        "Wishing you and your family a joyful and blessed Eid.",
+        "May this Eid bring peace to your home and happiness to your heart.",
+        "Eid is a time to forgive, to visit and to smile. Eid Mubarak!",
+        "May every day of yours feel like Eid.",
+        "Eid Mubarak to the people who make every celebration better.",
+        "A child's laughter, a family gathering, an honest prayer: that's Eid.",
+        "May your Eid be full of light, love and good food.",
+        "Sending you warm wishes on this blessed day. Eid Mubarak!",
+        "Eid Mubarak, and mercy to those who are missing from our gatherings.",
+        "May Allah bless you with happiness and grant you more Eids to come.",
+        "Eid isn't complete without you. Eid Mubarak!"
+      ]
+    },
+    "jumuah": {
+      "slug": "jummah-mubarak", "color": "jumuah", "nav": "Jummah",
+      "title": "Jummah Mubarak Messages and Friday Duas",
+      "h1": "Jummah Mubarak messages",
+      "desc": "Short Jummah Mubarak messages and Friday duas to share with family and friends. Copy or save as a status image.",
+      "intro": "Short Friday messages with a dua and a reminder, to send to the people you love every week.",
+      "quotes": [
+        "Jummah Mubarak! May Allah open the doors of mercy and provision for you.",
+        "On this blessed Friday, may Allah forgive us and our parents.",
+        "Don't forget to send salawat upon the Prophet ﷺ today.",
+        "Jummah Mubarak! May your heart be at peace and your days full of good.",
+        "May Allah answer every dua you make this Friday.",
+        "Jummah Mubarak to every heart that wishes good for others.",
+        "Read Surah Al-Kahf today; it is a light from one Friday to the next.",
+        "Jummah Mubarak. Please remember us in your prayers.",
+        "May this Friday be the start of something good for you.",
+        "On this blessed day, may Allah have mercy on those we've lost.",
+        "Jummah Mubarak to you and your family.",
+        "May the blessings of Friday stay with you all week."
+      ]
+    },
+    "morning": {
+      "slug": "good-morning-messages", "color": "morning", "nav": "Good morning",
+      "title": "Good Morning Messages: Short and Sweet Morning Wishes",
+      "h1": "Good morning messages",
+      "desc": "Short good morning messages and wishes for your partner, friends and family. Copy or save as a status image.",
+      "intro": "Start someone's day with a kind word. Short, hopeful good morning messages.",
+      "quotes": [
+        "Good morning! May your day be full of good news.",
+        "New morning, new hope. Have a beautiful day.",
+        "Good morning! Warm coffee, calm heart, good day.",
+        "Smile. Today has every chance of being a good day.",
+        "Good morning, love. My mornings start with you.",
+        "Sending you a little sunshine to start your day.",
+        "Every morning is a small new beginning. Start it kindly.",
+        "Good morning! May your day be light and easy.",
+        "Begin the day with gratitude and everything feels better.",
+        "Good morning! Be kind to yourself today.",
+        "The best part of my morning is a message from you.",
+        "Good morning, wonderful person. Make today yours."
+      ]
+    },
+    "night": {
+      "slug": "good-night-messages", "color": "night", "nav": "Good night",
+      "title": "Good Night Messages: Short and Sweet Night Wishes",
+      "h1": "Good night messages",
+      "desc": "Short good night messages and wishes for your partner, friends and family. Copy or save as a status image.",
+      "intro": "A calm word before sleep can settle a heart. Short good night messages.",
+      "quotes": [
+        "Good night! Sweet dreams and peaceful sleep.",
+        "Leave today's worries at the door. Good night.",
+        "May your night be calm and your morning bright.",
+        "Rest well. Tomorrow will be a better day.",
+        "Good night, love. I'll see you in my dreams.",
+        "Before you sleep: forgive, pray and let it go.",
+        "Wishing you a quiet night and a peaceful heart.",
+        "Good night! Dream big and sleep tight.",
+        "The stars are out and so are my good wishes for you. Good night.",
+        "Good night to the people I keep in my prayers.",
+        "Let all the worries sleep tonight. Good night.",
+        "Good night, wonderful person. Talk tomorrow."
+      ]
+    },
+    "father": {
+      "slug": "father-quotes", "color": "father", "nav": "Dad",
+      "title": "Dad Quotes: Short and Meaningful Quotes About Fathers",
+      "h1": "Quotes about dad",
+      "desc": "Short, meaningful quotes about fathers. Send one to your dad or save it as an image for your status.",
+      "intro": "A father is a quiet mountain that rarely talks about how tired he is. Short quotes for your dad.",
+      "quotes": [
+        "Dad, you are the support that never bends.",
+        "My father's hard work was quiet, but it built everything we have.",
+        "No matter how old I get, my dad is my first hero.",
+        "May God bless my father with a long and healthy life.",
+        "Dad rarely says 'I love you', but he shows it every day.",
+        "In my father's shadow, I learned what safety feels like.",
+        "Every strength I have, I learned from my dad.",
+        "Mercy to the fathers who are gone. We still carry them with us.",
+        "Thank you, Dad, for everything you carried without telling us.",
+        "Dad, making you proud is my biggest success.",
+        "Home feels complete when I hear my father's voice.",
+        "I'm so lucky you're my dad."
+      ]
+    },
+    "siblings": {
+      "slug": "sibling-quotes", "color": "siblings", "nav": "Siblings",
+      "title": "Sibling Quotes: Short Quotes for Your Brother or Sister",
+      "h1": "Quotes about brothers and sisters",
+      "desc": "Short quotes about brothers and sisters. Send one to your sibling or save it as an image for your status.",
+      "intro": "A sibling is the first friend life gives you. Short quotes for your brother or sister.",
+      "quotes": [
+        "Brother, you're the wall I lean on when everything falls.",
+        "Sister, you're my second mom and my first best friend.",
+        "Siblings are a blessing only fully understood by those who lose one.",
+        "We may argue, but we share one blood and one heart.",
+        "May God protect my brothers and sisters from every harm.",
+        "With my brother beside me, I'm not afraid of anything.",
+        "Childhood laughter with my siblings is my favorite memory.",
+        "A true brother is a friend God chose for you.",
+        "We grew up, but we still need each other.",
+        "Thank you for knowing me better than I know myself.",
+        "Nothing replaces a brother, and nothing is like a sister.",
+        "I'm so glad you're my sibling."
+      ]
+    },
+    "wedding": {
+      "slug": "wedding-wishes", "color": "wedding", "nav": "Wedding",
+      "title": "Wedding Wishes: Short Congratulations for the Newlyweds",
+      "h1": "Wedding wishes",
+      "desc": "Short wedding and engagement wishes for the bride and groom. Copy in one tap or save as an image.",
+      "intro": "The first day of a lifetime deserves a beautiful wish. Short messages for the newlyweds.",
+      "quotes": [
+        "Congratulations! Wishing you a lifetime of love and happiness.",
+        "May your home always be full of love, mercy and peace.",
+        "Two hearts became one today. Congratulations!",
+        "Wishing you a marriage filled with patience, kindness and laughter.",
+        "Congratulations on your engagement! Can't wait for the big day.",
+        "May you always be each other's peace.",
+        "Here's to love that grows stronger every year.",
+        "Congratulations to the beautiful couple!",
+        "May your story together be the best one you ever tell.",
+        "Wishing you a happy marriage and a home full of blessings.",
+        "May the love you share today only grow.",
+        "Congratulations! May every day feel like your wedding day."
+      ]
+    },
+    "motivation": {
+      "slug": "motivational-quotes", "color": "motivation", "nav": "Motivation",
+      "title": "Short Motivational Quotes for Success and Hope",
+      "h1": "Short motivational quotes",
+      "desc": "Short motivational quotes about success, patience and hope. Copy or save as a status image.",
+      "intro": "Sometimes one sentence is enough to keep going. Short, strong motivational quotes.",
+      "quotes": [
+        "Begin today, with whatever you have.",
+        "A small step every day beats a big dream that never moves.",
+        "Don't compare your first step to someone else's finish line.",
+        "Hard roads often lead to the most beautiful places.",
+        "Today's effort is tomorrow's ease.",
+        "If you get tired, rest. Just don't quit.",
+        "Success isn't luck. It's a small habit repeated.",
+        "Trust God, trust yourself, and keep walking.",
+        "Every failed attempt brings you one step closer.",
+        "Don't wait for the perfect moment. Make the moment perfect.",
+        "Patience isn't waiting. It's working with hope.",
+        "You are stronger than you think."
+      ]
+    }
+  }
+}

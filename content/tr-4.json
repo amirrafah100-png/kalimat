@@ -1,0 +1,50 @@
+{
+  "new": {
+    "long": {
+      "slug": "uzun-anlamli-sozler", "color": "long", "nav": "Uzun sözler",
+      "title": "Uzun Anlamlı Sözler: Aşk, Hayat ve Anne Üzerine",
+      "h1": "Uzun ve anlamlı sözler",
+      "desc": "Aşk, hayat, anne ve dostluk üzerine uzun ve anlamlı sözler. Kopyala ya da durum için resim olarak indir.",
+      "intro": "Tek cümlenin yetmediği anlar için: kalbindekini tam anlatan biraz daha uzun sözler.",
+      "quotes": [
+        "Aşk, birlikte yaşayabileceğin birini bulmak değil; onsuz yaşayamayacağın birini bulmaktır. Sesi huzurun, yokluğu cevapsız bir soru, varlığı her seferinde döndüğün bir ev olur.",
+        "Günler bana kalplerin çok konuşmakla değil, doğru zamanda yanında olmakla ölçüldüğünü öğretti. Nice yakın, ihtiyacımız olduğunda kayboldu; nice uzak, davetsiz gelip en yakınımız oldu.",
+        "Anneciğim, ömrüm boyunca senin için yazsam, başımda sabahladığın tek bir gecenin karşılığını veremem. Sen, adımlarımdan önce yola çıkan duamsın.",
+        "Yüzüne kapanan kapıya üzülme; belki de Allah onu, arkasında seni üzecek bir şey olduğu için kapattı. Sana yakışan kapı, dönüp bakmanı bekliyor olabilir.",
+        "Gerçek dost yalnızca güzel günlerde seninle gülen değil; sessizliğinde yanında oturan, anlatmadan hüznünü anlayan ve herkes gittiğinde kalandır.",
+        "Bu zor günler de geçecek, tıpkı öncekiler gibi. Bir gün onları gülümseyerek hatırlayacaksın; kolay oldukları için değil, sen onlardan güçlü olduğun için.",
+        "Birini seviyorsan bugün söyle; birini kırdıysan bugün özür dile. Yarın garanti değil ve ertelediğimiz sözler bazen söylenecek zamanı bulamaz.",
+        "Dünya ne kadar daralırsa daralsın, uyumayan bir Rabbin olduğunu unutma. Kimse duymazken seni duyar ve hiç ummadığın yerden kapılar açar."
+      ]
+    },
+    "proverbs": {
+      "slug": "atasozleri", "color": "proverbs", "nav": "Atasözleri",
+      "title": "En Güzel Türk Atasözleri ve Anlamlı Sözler",
+      "h1": "Atasözleri",
+      "desc": "En bilinen Türk atasözleri: hayat, sabır, dostluk ve emek üzerine kısa ve anlamlı sözler. Kopyala ya da resim olarak indir.",
+      "intro": "Nesilden nesile aktarılan, az sözle çok şey anlatan atasözleri.",
+      "quotes": [
+        "Damlaya damlaya göl olur.",
+        "Sakla samanı, gelir zamanı.",
+        "Ağaç yaşken eğilir.",
+        "Dost kara günde belli olur.",
+        "Tatlı dil yılanı deliğinden çıkarır.",
+        "Sabreden derviş muradına ermiş.",
+        "Bugünün işini yarına bırakma.",
+        "Ne ekersen onu biçersin.",
+        "Bir elin nesi var, iki elin sesi var.",
+        "Söz gümüşse sükût altındır.",
+        "Ev alma, komşu al.",
+        "Görünen köy kılavuz istemez.",
+        "Akıl akıldan üstündür.",
+        "Emek olmadan yemek olmaz.",
+        "İşleyen demir pas tutmaz.",
+        "Ayağını yorganına göre uzat.",
+        "Bin bilsen de bir bilene danış.",
+        "Komşu komşunun külüne muhtaçtır.",
+        "Her işte bir hayır vardır.",
+        "Üzüm üzüme baka baka kararır."
+      ]
+    }
+  }
+}

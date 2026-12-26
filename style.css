@@ -185,3 +185,32 @@ body:not([data-c]) .row .pri{background:var(--night);color:var(--goldL)}
 .mkcta svg{width:30px;height:30px;color:var(--goldL)}
 .mkcta b{display:block;font:600 17px/1.4 var(--ui);color:var(--goldL)}
 .mkcta small{display:block;font-size:13px;color:var(--nightSoft)}
+
+/* خطوط الصور */
+.fonts{display:flex;gap:6px;flex-wrap:wrap}
+.fonts button{flex:1;min-width:64px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--ui);cursor:pointer}
+.fonts button[aria-pressed="true"]{background:var(--goldBg);border-color:var(--goldL);color:var(--gold)}
+.fonts [data-ff="ruqaa"]{font-family:"Aref Ruqaa",var(--ui)}.fonts [data-ff="amiri"]{font-family:"Amiri",var(--ui)}.fonts [data-ff="kufi"]{font-family:"Reem Kufi",var(--ui)}.fonts [data-ff="script"]{font-family:"Dancing Script",var(--ui)}
+
+/* الردود والأسماء */
+.rgrid{display:grid;gap:10px;margin-top:16px;grid-template-columns:1fr}
+@media (min-width:640px){.rgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.rgrid{grid-template-columns:repeat(3,1fr)}}
+.rcard{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:var(--r);text-decoration:none;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--c1)}
+.rcard:hover{border-color:var(--c1)}
+.rq{font:600 16px/1.4 var(--ui)}
+.ra{font:500 17px/1.8 var(--qa);color:var(--muted)}
+.lat .ra{font:500 15px/1.6 var(--ql)}
+.nfil{margin-top:16px}
+.nchips{display:flex;flex-wrap:wrap;gap:8px}
+.nchip{text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font:500 16px/1.2 var(--ui)}
+.nchip:hover{border-color:var(--goldL);color:var(--gold)}
+.nsec{margin-top:28px}
+.nsec h2{font:600 19px/1.4 var(--ui);margin:0 0 10px}
+.nsec .list{margin-top:0}
+.hcta{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font:600 14px var(--ui)}
+.tools{display:grid;gap:10px;margin-top:30px;grid-template-columns:1fr}
+@media (min-width:640px){.tools{grid-template-columns:1fr 1fr}}
+.tool{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);background:var(--goldBg);border:1px solid var(--goldLine);text-decoration:none;color:var(--ink)}
+.tool svg{width:24px;height:24px;color:var(--gold)}
+.tool b{font:600 16px/1.4 var(--ui)}

@@ -29,6 +29,21 @@
     if (line) out.push(line); return out;
   }
   let target = null;
+  // خطوط الصور (الإضافية بتنحمّل بس لما يختارها الزائر)
+  const FONTS = {
+    naskh: { fam: '"Noto Naskh Arabic"', w: 600, lh: 1.85 },
+    amiri: { fam: '"Amiri"', w: 700, lh: 1.9, extra: 1 },
+    ruqaa: { fam: '"Aref Ruqaa"', w: 700, lh: 1.75, extra: 1 },
+    kufi: { fam: '"Reem Kufi"', w: 600, lh: 1.7, extra: 1 },
+    serif: { fam: '"Noto Serif"', w: 500, lh: 1.5 },
+    script: { fam: '"Dancing Script"', w: 700, lh: 1.4, extra: 1 },
+    sans: { fam: '"Readex Pro"', w: 600, lh: 1.5 },
+  };
+  let curFont = K.serif === "ar" ? "naskh" : "serif"; try { curFont = localStorage.getItem("ff") || curFont; } catch {}
+  if (!FONTS[curFont] || (K.serif === "ar") !== ["naskh", "amiri", "ruqaa", "kufi"].includes(curFont)) curFont = K.serif === "ar" ? "naskh" : "serif";
+  let extraLoaded = false;
+  function loadExtra() { if (extraLoaded) return; extraLoaded = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@600&family=Dancing+Script:wght@700&display=swap"; document.head.appendChild(l); }
+  function syncFonts() { document.querySelectorAll("[data-ff]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ff === curFont))); }
   async function draw() {
     const cv = target || document.getElementById("cv");
     const W = 1080, H = fmt === "story" ? 1920 : 1080;
@@ -42,19 +57,21 @@
     rg.addColorStop(0, "rgba(255,255,255,.10)"); rg.addColorStop(1, "rgba(255,255,255,0)");
     ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
     const ar = K.serif === "ar";
-    const fam = ar ? '"Noto Naskh Arabic"' : '"Noto Serif"';
-    try { await Promise.all([document.fonts.load(`600 80px ${fam}`), document.fonts.load(`500 30px "Readex Pro"`)]); } catch {}
+    const F = FONTS[curFont] || FONTS[ar ? "naskh" : "serif"];
+    const fam = F.fam, wt = F.w;
+    if (F.extra) loadExtra();
+    try { await Promise.all([document.fonts.load(`${wt} 80px ${fam}`), document.fonts.load(`500 30px "Readex Pro"`)]); } catch {}
     ctx.direction = K.dir || "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
     const maxW = W - 200, maxH = H * (fmt === "story" ? 0.56 : 0.6);
     const parts = cur.split("\n"), poet = parts.find((x) => x.startsWith("— ")), body = parts.filter((x) => !x.startsWith("— "));
     let size = ar ? 84 : 72, ls, lh;
-    for (; size >= 34; size -= 3) { ctx.font = `600 ${size}px ${fam}`; lh = size * (ar ? 1.85 : 1.5); ls = body.flatMap((b) => lines(ctx, b, maxW)); if (ls.length * lh <= maxH && (!poet || ls.length === body.length || size <= 46)) break; }
+    for (; size >= 34; size -= 3) { ctx.font = `${wt} ${size}px ${fam}`; lh = size * F.lh; ls = body.flatMap((b) => lines(ctx, b, maxW)); if (ls.length * lh <= maxH && (!poet || ls.length === body.length || size <= 46)) break; }
     const top = H / 2 - ((ls.length - 1) * lh) / 2;
     // علامة اقتباس كبيرة
     ctx.save(); ctx.fillStyle = c3; ctx.globalAlpha = 0.9; ctx.font = `600 ${Math.round(size * 2.2)}px "Noto Serif",serif`; ctx.direction = "ltr";
     ctx.fillText(ar ? "”" : "“", W / 2, top - lh / 2 - size * 0.9); ctx.restore();
     ls.forEach((t, i) => ctx.fillText(t, W / 2, top + i * lh));
-    if (poet) { ctx.save(); ctx.fillStyle = c3; ctx.font = `600 ${Math.round(size * 0.55)}px ${fam}`; ctx.fillText(poet, W / 2, top + ls.length * lh + size * 0.2); ctx.restore(); }
+    if (poet) { ctx.save(); ctx.fillStyle = c3; ctx.font = `${wt} ${Math.round(size * 0.55)}px ${fam}`; ctx.fillText(poet, W / 2, top + ls.length * lh + size * 0.2); ctx.restore(); }
     ctx.font = `500 30px "Readex Pro",sans-serif`; ctx.globalAlpha = 0.75; ctx.direction = "ltr";
     ctx.fillText(K.domain || location.host, W / 2, H - (fmt === "story" ? 150 : 80)); ctx.globalAlpha = 1;
   }
@@ -77,11 +94,12 @@
       if (navigator.share) { try { await navigator.share({ text: t + "\n" + u }); } catch {} }
       else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank", "noopener");
     }
-    else if (a === "img") { target = null; cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); await draw(); dlg.showModal(); }
+    else if (a === "img") { target = null; cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); syncFonts(); dlg.showModal(); await draw(); }
     else if (a === "save") save();
   });
   dlg && dlg.addEventListener("click", async (e) => {
     const f = e.target.closest("[data-f]"); if (f) { fmt = f.dataset.f; syncFmt(); await draw(); }
+    const ff = e.target.closest("[data-ff]"); if (ff) { curFont = ff.dataset.ff; try { localStorage.setItem("ff", curFont); } catch {} syncFonts(); await draw(); }
     else if (e.target === dlg) dlg.close();
   });
 
@@ -109,11 +127,18 @@
     mk.addEventListener("click", async (e) => {
       const c = e.target.closest("[data-col]"); if (c) { mcol = c.dataset.col; mk.querySelectorAll("[data-col]").forEach((b) => b.setAttribute("aria-pressed", String(b === c))); redraw(); }
       const f = e.target.closest("[data-mf]"); if (f) { mfmt = f.dataset.mf; mk.querySelectorAll("[data-mf]").forEach((b) => b.setAttribute("aria-pressed", String(b === f))); redraw(); }
+      const ff = e.target.closest("[data-ff]"); if (ff) { curFont = ff.dataset.ff; try { localStorage.setItem("ff", curFont); } catch {} syncFonts(); redraw(); }
       if (e.target.closest("[data-msave]")) { target = mcv; save(); }
     });
     const q = new URLSearchParams(location.search).get("t"); if (q) ta.value = q;
+    syncFonts();
     redraw();
   }
+
+  // فلترة الأسماء
+  document.querySelectorAll("[data-nfilter]").forEach((inp) => inp.addEventListener("input", () => {
+    const v = inp.value.trim().toLocaleLowerCase(); document.querySelectorAll("[data-n]").forEach((a) => { a.hidden = v && !a.dataset.n.toLocaleLowerCase().includes(v); });
+  }));
 
   // ---------- فهرس البحث ----------
   let IDX = null;

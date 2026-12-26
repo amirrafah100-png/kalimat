@@ -1,0 +1,531 @@
+{
+ "ar": {
+  "hub": {
+   "slug": "names",
+   "nav": "تهاني بالأسماء",
+   "title": "تهاني بالأسماء: عيد ميلاد سعيد ورمضان كريم وعيد مبارك باسمك",
+   "h1": "تهاني وعبارات بالأسماء",
+   "desc": "عبارات عيد ميلاد سعيد ورمضان كريم وعيد مبارك باسم محمد وأحمد وسارة ونور وفاطمة وغيرها، مع صورة بالاسم جاهزة للحالة.",
+   "intro": "اختر الاسم، وخذ عبارات تهنئة جاهزة باسمه، أو اصنع له صورة بخط جميل. ما لقيت الاسم؟ اكتبه بنفسك في صانع البطاقات."
+  },
+  "m": [
+   [
+    "محمد",
+    "mohammad"
+   ],
+   [
+    "أحمد",
+    "ahmad"
+   ],
+   [
+    "علي",
+    "ali"
+   ],
+   [
+    "عمر",
+    "omar"
+   ],
+   [
+    "يوسف",
+    "yousef"
+   ],
+   [
+    "خالد",
+    "khaled"
+   ],
+   [
+    "عبدالله",
+    "abdullah"
+   ],
+   [
+    "إبراهيم",
+    "ibrahim"
+   ],
+   [
+    "حسن",
+    "hasan"
+   ],
+   [
+    "حسين",
+    "hussein"
+   ],
+   [
+    "مصطفى",
+    "mustafa"
+   ],
+   [
+    "محمود",
+    "mahmoud"
+   ],
+   [
+    "سعيد",
+    "saeed"
+   ],
+   [
+    "كريم",
+    "karim"
+   ],
+   [
+    "طارق",
+    "tareq"
+   ],
+   [
+    "ياسر",
+    "yaser"
+   ],
+   [
+    "سامي",
+    "sami"
+   ],
+   [
+    "رامي",
+    "rami"
+   ],
+   [
+    "فادي",
+    "fadi"
+   ],
+   [
+    "مازن",
+    "mazen"
+   ],
+   [
+    "أنس",
+    "anas"
+   ],
+   [
+    "زياد",
+    "ziad"
+   ],
+   [
+    "حمزة",
+    "hamza"
+   ],
+   [
+    "عبدالرحمن",
+    "abdulrahman"
+   ],
+   [
+    "سلمان",
+    "salman"
+   ],
+   [
+    "فيصل",
+    "faisal"
+   ],
+   [
+    "فهد",
+    "fahad"
+   ],
+   [
+    "ماجد",
+    "majed"
+   ],
+   [
+    "وليد",
+    "waleed"
+   ],
+   [
+    "آدم",
+    "adam"
+   ]
+  ],
+  "f": [
+   [
+    "فاطمة",
+    "fatima"
+   ],
+   [
+    "مريم",
+    "maryam"
+   ],
+   [
+    "سارة",
+    "sara"
+   ],
+   [
+    "نور",
+    "nour"
+   ],
+   [
+    "ليلى",
+    "layla"
+   ],
+   [
+    "هدى",
+    "huda"
+   ],
+   [
+    "رنا",
+    "rana"
+   ],
+   [
+    "ريم",
+    "reem"
+   ],
+   [
+    "لينا",
+    "lina"
+   ],
+   [
+    "دانة",
+    "dana"
+   ],
+   [
+    "جنى",
+    "jana"
+   ],
+   [
+    "شهد",
+    "shahd"
+   ],
+   [
+    "رغد",
+    "raghad"
+   ],
+   [
+    "ملك",
+    "malak"
+   ],
+   [
+    "رهف",
+    "rahaf"
+   ],
+   [
+    "آية",
+    "aya"
+   ],
+   [
+    "أمل",
+    "amal"
+   ],
+   [
+    "هبة",
+    "hiba"
+   ],
+   [
+    "منى",
+    "mona"
+   ],
+   [
+    "سلمى",
+    "salma"
+   ],
+   [
+    "ياسمين",
+    "yasmin"
+   ],
+   [
+    "زينب",
+    "zainab"
+   ],
+   [
+    "عائشة",
+    "aisha"
+   ],
+   [
+    "خديجة",
+    "khadija"
+   ],
+   [
+    "نورة",
+    "noura"
+   ],
+   [
+    "لجين",
+    "lujain"
+   ],
+   [
+    "روان",
+    "rawan"
+   ],
+   [
+    "تالا",
+    "tala"
+   ],
+   [
+    "جود",
+    "jood"
+   ],
+   [
+    "حلا",
+    "hala"
+   ]
+  ],
+  "sections": {
+   "birthday": "عيد ميلاد سعيد يا {n}",
+   "ramadan": "رمضان كريم يا {n}",
+   "eid": "عيد مبارك يا {n}",
+   "sweet": "كلام حلو لـ{n}"
+  },
+  "tpl": {
+   "m": {
+    "birthday": [
+     "عيد ميلاد سعيد يا {n}، كل عام وأنت بخير.",
+     "كل سنة وأنت الأحلى يا {n}.",
+     "يا {n}، عمرك كله فرح، وعيد ميلاد سعيد.",
+     "عيد ميلادك يا {n} أجمل أيام السنة.",
+     "سنة حلوة يا {n}، وعقبال مئة سنة.",
+     "{n}، دمت لنا فرحة لا تنتهي. عيد ميلاد سعيد.",
+     "يا {n}، أتمنى أن تكون سنتك الجديدة أجمل سنوات عمرك.",
+     "كبرت سنة يا {n}، وكبر حبنا لك أكثر.",
+     "عيد ميلاد سعيد لأغلى {n} في الدنيا.",
+     "يا {n}، الشموع تزيد ومكانتك عندنا تزيد أكثر."
+    ],
+    "ramadan": [
+     "رمضان كريم يا {n}، تقبّل الله صيامك.",
+     "مبارك عليك الشهر يا {n}.",
+     "يا {n}، لا تنسني من دعائك في رمضان.",
+     "يا {n}، أسأل الله أن يجعل رمضانك نورًا وبركة.",
+     "{n}، رمضان مبارك عليك وعلى أهلك.",
+     "كل رمضان وأنت بخير يا {n}."
+    ],
+    "eid": [
+     "عيد مبارك يا {n}، وكل عام وأنت بخير.",
+     "يا {n}، تقبّل الله منا ومنك، وعيدك سعيد.",
+     "{n}، العيد أجمل بوجودك.",
+     "عيدك مبارك يا {n}، ومن العايدين الفايزين.",
+     "يا {n}، أعاده الله عليك بالصحة والفرح.",
+     "كل عيد وأنت أقرب لأحلامك يا {n}."
+    ],
+    "sweet": [
+     "صباح الخير يا {n}، يومك حلو مثلك.",
+     "{n}، وجودك في حياتي نعمة.",
+     "يا {n}، الله يحفظك ويسعدك.",
+     "تصبح على خير يا {n}.",
+     "{n}، أنت أجمل صدفة في حياتي.",
+     "يا {n}، فخور بك دائمًا.",
+     "{n}، أنت السند والصديق.",
+     "اسمك يا {n} له في القلب مكان خاص."
+    ]
+   },
+   "f": {
+    "birthday": [
+     "عيد ميلاد سعيد يا {n}، كل عام وأنتِ بخير.",
+     "كل سنة وأنتِ الأحلى يا {n}.",
+     "يا {n}، عمرك كله فرح، وعيد ميلاد سعيد.",
+     "عيد ميلادك يا {n} أجمل أيام السنة.",
+     "سنة حلوة يا {n}، وعقبال مئة سنة.",
+     "{n}، دمتِ لنا فرحة لا تنتهي. عيد ميلاد سعيد.",
+     "يا {n}، أتمنى أن تكون سنتك الجديدة أجمل سنوات عمرك.",
+     "كبرتِ سنة يا {n}، وكبر حبنا لكِ أكثر.",
+     "عيد ميلاد سعيد لأغلى {n} في الدنيا.",
+     "يا {n}، الشموع تزيد ومكانتك عندنا تزيد أكثر."
+    ],
+    "ramadan": [
+     "رمضان كريم يا {n}، تقبّل الله صيامك.",
+     "مبارك عليكِ الشهر يا {n}.",
+     "يا {n}، لا تنسيني من دعائك في رمضان.",
+     "يا {n}، أسأل الله أن يجعل رمضانك نورًا وبركة.",
+     "{n}، رمضان مبارك عليكِ وعلى أهلك.",
+     "كل رمضان وأنتِ بخير يا {n}."
+    ],
+    "eid": [
+     "عيد مبارك يا {n}، وكل عام وأنتِ بخير.",
+     "يا {n}، تقبّل الله منا ومنكِ، وعيدك سعيد.",
+     "{n}، العيد أجمل بوجودك.",
+     "عيدك مبارك يا {n}، ومن العايدات الفائزات.",
+     "يا {n}، أعاده الله عليكِ بالصحة والفرح.",
+     "كل عيد وأنتِ أقرب لأحلامك يا {n}."
+    ],
+    "sweet": [
+     "صباح الخير يا {n}، يومك حلو مثلك.",
+     "{n}، وجودك في حياتي نعمة.",
+     "يا {n}، الله يحفظك ويسعدك.",
+     "تصبحين على خير يا {n}.",
+     "{n}، أنتِ أجمل صدفة في حياتي.",
+     "يا {n}، فخورة بكِ دائمًا.",
+     "{n}، أنتِ القلب والضحكة.",
+     "اسمك يا {n} له في القلب مكان خاص."
+    ]
+   }
+  },
+  "pageTitle": "عيد ميلاد سعيد يا {n}: عبارات تهنئة وصور باسم {n}",
+  "pageDesc": "عبارات عيد ميلاد سعيد يا {n}، ورمضان كريم وعيد مبارك باسم {n}، مع صورة بالاسم جاهزة لحالة واتساب. انسخ أو حمّل بضغطة.",
+  "pageIntro": "عبارات جاهزة باسم {n} لعيد الميلاد ورمضان والعيد، وكلام حلو. انسخ العبارة، أو حمّلها صورة، أو اكتب عبارتك الخاصة بالاسم.",
+  "makeCta": "اصنع صورة باسم {n}",
+  "male": "أسماء أولاد",
+  "female": "أسماء بنات",
+  "filter": "ابحث عن اسم…",
+  "birthdayH2": "عبارات عيد ميلاد لـ{n}"
+ },
+ "tr": {
+  "hub": {
+   "slug": "isimler",
+   "nav": "İsimli mesajlar",
+   "title": "İsimli Doğum Günü Mesajları: İyi ki Doğdun + İsim",
+   "h1": "İsimli kutlama mesajları",
+   "desc": "İyi ki doğdun Ayşe, Zeynep, Mehmet, Ahmet ve daha fazlası: isimli doğum günü, Ramazan ve bayram mesajları, isimli resim.",
+   "intro": "İsmi seç, o isme özel kutlama mesajlarını al ya da isimli resim yap. İsmi bulamadın mı? Kart yapıcıda kendin yaz."
+  },
+  "u": [
+   [
+    "Ahmet",
+    "ahmet"
+   ],
+   [
+    "Mehmet",
+    "mehmet"
+   ],
+   [
+    "Mustafa",
+    "mustafa"
+   ],
+   [
+    "Ali",
+    "ali"
+   ],
+   [
+    "Yusuf",
+    "yusuf"
+   ],
+   [
+    "Emre",
+    "emre"
+   ],
+   [
+    "Burak",
+    "burak"
+   ],
+   [
+    "Murat",
+    "murat"
+   ],
+   [
+    "Can",
+    "can"
+   ],
+   [
+    "Hakan",
+    "hakan"
+   ],
+   [
+    "Ömer",
+    "omer"
+   ],
+   [
+    "Hasan",
+    "hasan"
+   ],
+   [
+    "Elif",
+    "elif"
+   ],
+   [
+    "Zeynep",
+    "zeynep"
+   ],
+   [
+    "Ayşe",
+    "ayse"
+   ],
+   [
+    "Fatma",
+    "fatma"
+   ],
+   [
+    "Merve",
+    "merve"
+   ],
+   [
+    "Esra",
+    "esra"
+   ],
+   [
+    "Büşra",
+    "busra"
+   ],
+   [
+    "Kübra",
+    "kubra"
+   ],
+   [
+    "Zehra",
+    "zehra"
+   ],
+   [
+    "Selin",
+    "selin"
+   ],
+   [
+    "Ece",
+    "ece"
+   ],
+   [
+    "Defne",
+    "defne"
+   ],
+   [
+    "Eylül",
+    "eylul"
+   ],
+   [
+    "Ebru",
+    "ebru"
+   ],
+   [
+    "Seda",
+    "seda"
+   ],
+   [
+    "Hatice",
+    "hatice"
+   ],
+   [
+    "Emine",
+    "emine"
+   ],
+   [
+    "Meryem",
+    "meryem"
+   ]
+  ],
+  "sections": {
+   "birthday": "İyi ki doğdun {n}",
+   "ramadan": "Hayırlı Ramazanlar {n}",
+   "eid": "İyi bayramlar {n}",
+   "sweet": "{n} için güzel sözler"
+  },
+  "tpl": {
+   "u": {
+    "birthday": [
+     "İyi ki doğdun {n}! Nice mutlu yıllara.",
+     "Doğum günün kutlu olsun {n}, hep gülümse.",
+     "{n}, yeni yaşın sana sağlık ve huzur getirsin.",
+     "Mutlu yıllar {n}! İyi ki varsın.",
+     "{n}, nice yaşlara, hep birlikte!",
+     "Bugün senin günün {n}, doyasıya mutlu ol.",
+     "{n}, mumları üfle, tüm dileklerin gerçek olsun.",
+     "Doğum günün kutlu olsun {n}, iyi ki hayatımdasın."
+    ],
+    "ramadan": [
+     "Hayırlı Ramazanlar {n}, oruçların kabul olsun.",
+     "{n}, Ramazanın mübarek olsun.",
+     "Ramazan'ın bereketi seninle olsun {n}.",
+     "{n}, dualarında beni de unutma."
+    ],
+    "eid": [
+     "İyi bayramlar {n}!",
+     "Bayramın mübarek olsun {n}, nice bayramlara.",
+     "{n}, bayram sevinci hep seninle olsun.",
+     "{n}, nice sağlıklı ve mutlu bayramlara."
+    ],
+    "sweet": [
+     "Günaydın {n}, günün güzel geçsin.",
+     "{n}, iyi ki hayatımdasın.",
+     "İyi geceler {n}, tatlı rüyalar.",
+     "Allah seni korusun {n}.",
+     "{n}, seninle gurur duyuyorum.",
+     "{n}, gülüşün hiç eksik olmasın."
+    ]
+   }
+  },
+  "pageTitle": "İyi ki Doğdun {n}: İsimli Doğum Günü Mesajları ve Resim",
+  "pageDesc": "İyi ki doğdun {n}! {n} ismine özel doğum günü, Ramazan ve bayram mesajları, isimli resim. Tek dokunuşla kopyala.",
+  "pageIntro": "{n} ismine özel hazır mesajlar: doğum günü, Ramazan, bayram ve güzel sözler. Kopyala, resim olarak indir ya da kendi mesajını yaz.",
+  "makeCta": "{n} isimli resim yap",
+  "all": "İsimler",
+  "filter": "İsim ara…",
+  "birthdayH2": "{n} için doğum günü mesajları"
+ }
+}

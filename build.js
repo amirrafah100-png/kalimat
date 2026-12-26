@@ -1,5 +1,6 @@
-// مولّد موقع «كلمات / Sözler / Kalimat» — صفحات ثابتة بأربع أقسام: عربي، خليجي، تركي، إنجليزي.
+// مولّد موقع «كلماتي / Sözler / Kalimaty» — صفحات ثابتة بأربع أقسام: عربي، خليجي، تركي، إنجليزي.
 // التشغيل: node build.js  ← الناتج بمجلد site/
+// المحتوى: content/<lang>.json (المواضيع الأساسية) + content/<lang>-2.json (عبارات إضافية "more" ومواضيع جديدة "new")
 import fs from "node:fs";
 import path from "node:path";
 
@@ -10,57 +11,89 @@ const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
 const ORIGIN = `https://${CFG.domain}${BASE}`;
 const SHOWN = `${CFG.domain}${BASE}`;
-const ORDER = ["ramadan", "newyear", "love", "mother", "friendship", "sad", "graduation", "birthday"];
 
-// ألوان كل تصنيف (الصفحة + خلفية الصورة)
-export const COLORS = {
-  ramadan: ["#0E5C55", "#0A3F3B", "#E3B55B"],
-  newyear: ["#2B2F7A", "#171944", "#F2D98C"],
-  love: ["#A3284E", "#6B1533", "#FFD3DE"],
-  mother: ["#7E4378", "#4E2549", "#F6D7F0"],
-  friendship: ["#16707F", "#0C4650", "#BDEFF5"],
-  sad: ["#3B4658", "#1F2633", "#D5DCE8"],
-  graduation: ["#25553B", "#133222", "#E7D58A"],
+// المجموعات وترتيب المواضيع
+const GROUPS = [
+  ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
+  ["daily", ["morning", "night", "motivation"]],
+  ["people", ["love", "mother", "father", "siblings", "friendship"]],
+  ["moments", ["wedding", "birthday", "graduation", "sad"]],
+];
+const ORDER = GROUPS.flatMap(([, ks]) => ks);
+
+// ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]
+const COLORS = {
+  ramadan: ["#0E5C55", "#083B37", "#E9C46A"],
+  eid: ["#1F5D8C", "#123A59", "#F4D58D"],
+  newyear: ["#2B2F7A", "#16184A", "#F2D98C"],
+  jumuah: ["#1E6B47", "#0F3F29", "#DCEFB4"],
+  morning: ["#B35C14", "#7A3B0A", "#FFE1A8"],
+  night: ["#1C2459", "#0E1333", "#C9D3FF"],
+  motivation: ["#A22F2F", "#661A1A", "#FFD2C2"],
+  love: ["#A3284E", "#651432", "#FFD3DE"],
+  mother: ["#7E4378", "#4C2448", "#F6D7F0"],
+  father: ["#2E4A6B", "#182A40", "#D2E2F5"],
+  siblings: ["#0F766E", "#084842", "#C8F2EC"],
+  friendship: ["#16707F", "#0B444E", "#BDEFF5"],
+  wedding: ["#8A6A2E", "#54401A", "#F7E7BE"],
   birthday: ["#5B3FC4", "#33227A", "#FFE08A"],
+  graduation: ["#25553B", "#123222", "#E7D58A"],
+  sad: ["#3B4658", "#1F2633", "#D5DCE8"],
 };
 
+const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر" } };
 const L = {
   ar: {
-    lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar",
-    ui: { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري" },
+    lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar", ui: UI_AR,
     homeTitle: `${CFG.nameAr}: عبارات قصيرة جاهزة للنسخ وصور للحالة`,
-    homeDesc: "عبارات قصيرة لرمضان ورأس السنة والحب والأم والصداقة والتخرج وعيد الميلاد. انسخها بضغطة أو حمّلها صورة لحالة واتساب.",
-    homeH1: "عبارات قصيرة، جاهزة للنسخ وللحالة",
-    homeIntro: "اختر الموضوع، انسخ العبارة بضغطة، أو حمّلها صورة بمقاس حالة واتساب والستوري.",
+    homeDesc: "أكثر من 450 عبارة قصيرة بالتشكيل وأبيات شعر لرمضان والعيد والجمعة والصباح والحب والأم والأب والزواج وعيد الميلاد. انسخها بضغطة أو حمّلها صورة لحالة واتساب.",
+    homeH1: "عبارات قصيرة لكل مناسبة",
+    homeIntro: "انسخ العبارة بضغطة، أو حمّلها صورة جاهزة بمقاس حالة واتساب والستوري.",
   },
   khaleeji: {
     lang: "ar", dir: "rtl", base: "/khaleeji/", hreflang: null, name: CFG.nameAr, label: "خليجي", serif: "ar", legal: "ar",
-    ui: { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس الحالة والسناب" },
-    homeTitle: `عبارات خليجية قصيرة: رمضان، حب، أم، الربع | ${CFG.nameAr}`,
-    homeDesc: "عبارات باللهجة الخليجية لرمضان والسنة الجديدة والحب والأم والربع والتخرج وعيد الميلاد. انسخها أو حمّلها صورة للحالة.",
+    ui: { ...UI_AR, imgHint: "الصورة بمقاس الحالة والسناب", search: "دوّر عبارة: يمّه، عيد، صباح…", none: "ما لقينا شي بهالكلمة، جرّب غيرها." },
+    homeTitle: `عبارات خليجية قصيرة للحالة: عيد، رمضان، حب، يمّه | ${CFG.nameAr}`,
+    homeDesc: "أكثر من 450 عبارة باللهجة الخليجية لرمضان والعيد والجمعة والصباح والحب والأم والأب والربع والزواج. انسخها أو حمّلها صورة للحالة والسناب.",
     homeH1: "عبارات باللهجة الخليجية",
-    homeIntro: "كلام حلو مثل ما نقوله. اختر الموضوع، انسخ العبارة، أو حمّلها صورة جاهزة للحالة والسناب.",
+    homeIntro: "كلام حلو مثل ما نقوله. انسخ العبارة، أو حمّلها صورة جاهزة للحالة والسناب.",
   },
   tr: {
     lang: "tr", dir: "ltr", base: "/tr/", hreflang: "tr", name: CFG.nameTr, label: "Türkçe", serif: "lat",
-    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda" },
+    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları" } },
     homeTitle: `${CFG.nameTr}: Kısa Sözler ve Mesajlar, Durum İçin Resimli`,
-    homeDesc: "Ramazan, yeni yıl, aşk, anne, dostluk, mezuniyet ve doğum günü için kısa sözler. Tek dokunuşla kopyala ya da durum resmi olarak indir.",
-    homeH1: "Kısa sözler, kopyalamaya ve duruma hazır",
-    homeIntro: "Konuyu seç, sözü tek dokunuşla kopyala ya da WhatsApp durumu boyutunda resim olarak indir.",
+    homeDesc: "Bayram, cuma, günaydın, iyi geceler, aşk, anne, baba, düğün ve doğum günü için 350'den fazla kısa söz. Kopyala ya da durum resmi olarak indir.",
+    homeH1: "Her an için kısa sözler",
+    homeIntro: "Sözü tek dokunuşla kopyala ya da WhatsApp durumu boyutunda resim olarak indir.",
   },
   en: {
     lang: "en", dir: "ltr", base: "/en/", hreflang: "en", name: CFG.nameEn, label: "English", serif: "lat",
-    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories" },
+    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments" } },
     homeTitle: `${CFG.nameEn}: Short Quotes and Wishes, Ready to Copy or Share as an Image`,
-    homeDesc: "Short wishes and quotes for Ramadan, New Year, love, mom, friendship, graduation and birthdays. Copy in one tap or save as a status image.",
-    homeH1: "Short quotes, ready to copy and share",
-    homeIntro: "Pick a topic, copy a quote in one tap, or save it as an image sized for WhatsApp status and stories.",
+    homeDesc: "Over 350 short wishes and quotes for Eid, Ramadan, Jummah, good morning, love, mom, dad, weddings and birthdays. Copy in one tap or save as a status image.",
+    homeH1: "Short quotes for every moment",
+    homeIntro: "Copy a quote in one tap, or save it as an image sized for WhatsApp status and stories.",
   },
 };
 const LANGS = Object.keys(L);
-const C = Object.fromEntries(LANGS.map((k) => [k, JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${k}.json`), "utf8"))]));
 
+// تحميل المحتوى ودمج الملف الثاني
+const C = Object.fromEntries(LANGS.map((k) => {
+  const a = JSON.parse(fs.readFileSync(path.join(ROOT, "content", `${k}.json`), "utf8"));
+  for (let n = 2; n <= 9; n++) {
+    const f2 = path.join(ROOT, "content", `${k}-${n}.json`);
+    if (!fs.existsSync(f2)) continue;
+    const b = JSON.parse(fs.readFileSync(f2, "utf8"));
+    Object.assign(a, b.new || {});
+    for (const [key, qs] of Object.entries(b.more || {})) if (a[key]) a[key].quotes.push(...qs);
+  }
+  return [k, a];
+}));
+
+const POETRY = JSON.parse(fs.readFileSync(path.join(ROOT, "content", "poetry.json"), "utf8"));
+const POET_LANGS = ["ar", "khaleeji"]; // القسمين العربيين بيعرضوا رابط القصائد (الصفحات نفسها بالعربي)
+const poetUrl = (slug) => `/${slug}.html`;
+const verseCount = POETRY.themes.reduce((n, t) => n + t.verses.length, 0);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const catUrl = (lk, key) => `${L[lk].base}${C[lk][key].slug}.html`;
 const pages = [];
@@ -91,22 +124,34 @@ const LEGAL = {
 const LEGAL_SLUG = { about: "about", privacy: "privacy", contact: "contact" };
 const legalUrl = (lk, k) => `${L[L[lk].legal || lk].base}${LEGAL_SLUG[k]}.html`;
 
-const FONTS = "https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Lora:wght@500&display=swap";
+const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Serif:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap";
+const I = {
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  img: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 15l2.2-2.6 1.8 2 2.2-2.9L18 15"/><circle cx="10" cy="8" r="1.4"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+  feather: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-6 0-12 4-13 12l-3 4"/><path d="M7 16c5 0 9-3 11-8"/><path d="M9 12h6"/></svg>',
+  tash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16"/><path d="M8 6l3-2"/><path d="M14 10l3-2"/><circle cx="7" cy="14" r="1"/></svg>',
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+};
 
-function layout(lk, { url, title, desc, body, alts, color, schema }) {
+function layout(lk, { url, title, desc, body, alts, color, schema, active, tash }) {
   const l = L[lk];
   pages.push(url);
   const nav = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
   const hl = alts ? Object.entries(alts).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join("") : "";
-  const K = { dir: l.dir, ui: { copy: l.ui.copy, copied: l.ui.copied, status: l.ui.status, square: l.ui.square, save: l.ui.save, close: l.ui.close, imgHint: l.ui.imgHint, share: l.ui.share }, serif: l.serif, domain: SHOWN, colors: COLORS };
+  const topics = ORDER.filter((k) => C[lk][k]);
+  const poetLink = POET_LANGS.includes(lk) ? `<a class="pt" href="${poetUrl(POETRY.hub.slug)}"${active === "poetry" ? ' aria-current="page"' : ""}>${I.feather}${esc(POETRY.hub.nav)}</a>` : "";
+  const bar = poetLink + topics.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}"${k === active ? ' aria-current="page"' : ""}>${esc(C[lk][k].nav)}</a>`).join("");
+  const showTash = tash || lk === "ar";
+  const K = { dir: l.dir, lang: l.lang, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
   return `<!doctype html>
 <html lang="${l.lang}" dir="${l.dir}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${ORIGIN}${url}">${hl}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}">
-<meta name="theme-color" content="${color ? COLORS[color][0] : "#1D2433"}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}"><meta property="og:site_name" content="${esc(l.name)}">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(CFG.googleSiteVerification)}">` : ""}${CFG.adsenseClient ? `<meta name="google-adsense-account" content="${esc(CFG.adsenseClient)}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(CFG.adsenseClient)}" crossorigin="anonymous"></script>` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,15 +160,20 @@ ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="$
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head>
 <body class="${l.serif}"${color ? ` data-c="${color}"` : ""}>
-<header class="top"><a class="mark" href="${l.base}">${esc(l.name)}</a><nav class="langs" aria-label="Language">${nav}</nav></header>
-<main>${body}</main>
-<footer class="foot"><nav>${["about", "privacy", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)} · ${esc(SHOWN)}</p></footer>
-<dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt" role="radiogroup"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div><canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button value="close">${l.ui.close}</button></div></form></dialog>
+<header class="top"><div class="wrap top-in"><a class="mark" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><nav class="langs" aria-label="Language">${nav}</nav>${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}</div>
+<nav class="bar" aria-label="${l.ui.topics}"><div class="wrap bar-in">${bar}</div></nav></header>
+<main class="wrap">${body}</main>
+<footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
+<dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div><canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button value="close">${l.ui.close}</button></div></form></dialog>
+<div class="toast" role="status" aria-live="polite"></div>
 <script>window.__K=${JSON.stringify(K)}</script><script src="/assets/app.js" defer></script>
 </body></html>`;
 }
 
-const quoteHtml = (lk, key, q, i) => `<figure class="q" id="${C[lk][key].slug}-${i + 1}"><blockquote>${esc(q)}</blockquote><div class="acts"><button type="button" data-a="copy">${L[lk].ui.copy}</button><button type="button" data-a="img">${L[lk].ui.image}</button><button type="button" data-a="share">${L[lk].ui.share}</button></div></figure>`;
+const acts = (l) => `<div class="acts"><button type="button" data-a="copy">${I.copy}<span>${l.ui.copy}</span></button><button type="button" data-a="img" class="hl">${I.img}<span>${l.ui.image}</span></button><button type="button" data-a="share">${I.share}<span>${l.ui.share}</span></button></div>`;
+const quoteHtml = (lk, key, q, i) => `<figure class="q" id="${C[lk][key].slug}-${i + 1}"><blockquote>${esc(q)}</blockquote>${acts(L[lk])}</figure>`;
+const verseHtml = (t, v, i) => `<figure class="q v" id="${t.slug}-${i + 1}" data-t="${esc(`${v[0]}\n${v[1]}\n— ${v[2]}`)}"><blockquote><span>${esc(v[0])}</span><span>${esc(v[1])}</span></blockquote><figcaption>${esc(v[2])}</figcaption>${acts(L.ar)}</figure>`;
+const searchBox = (l) => `<div class="search" data-search><label class="sbox">${I.search}<input type="search" placeholder="${esc(l.ui.search)}" aria-label="${esc(l.ui.search)}" autocomplete="off" enterkeyhint="search"></label><div class="results" hidden></div></div>`;
 
 const altsFor = (key) => {
   const a = {}; for (const k of LANGS) if (L[k].hreflang && C[k][key]) a[L[k].hreflang] = catUrl(k, key);
@@ -135,19 +185,50 @@ fs.rmSync(OUT, { recursive: true, force: true });
 
 for (const lk of LANGS) {
   const l = L[lk], cats = ORDER.filter((k) => C[lk][k]);
-  // الرئيسية: لوحات المواضيع، كل لوحة بلونها وأول عبارة منها
-  const tiles = cats.map((k) => { const c = C[lk][k]; return `<a class="tile" data-c="${k}" href="${catUrl(lk, k)}"><span class="tn">${esc(c.nav)}</span><span class="tq">${esc(c.quotes[0])}</span><span class="tc">${l.ui.count(c.quotes.length)}</span></a>`; }).join("");
+  const total = cats.reduce((n, k) => n + C[lk][k].quotes.length, 0);
+  // فهرس البحث
+  const idx = cats.flatMap((k) => C[lk][k].quotes.map((q, i) => [q, `${BASE}${catUrl(lk, k)}#${C[lk][k].slug}-${i + 1}`, C[lk][k].nav, k]));
+  if (POET_LANGS.includes(lk)) POETRY.themes.forEach((t) => t.verses.forEach((v, i) => idx.push([`${v[0]} ... ${v[1]}`, `${BASE}${poetUrl(t.slug)}#${t.slug}-${i + 1}`, `${POETRY.hub.nav}: ${v[2]}`, t.color])));
+  write(path.join(l.base, "search.json"), JSON.stringify(idx));
+
+  // الرئيسية
+  const tile = (k) => { const c = C[lk][k]; return `<a class="tile" data-c="${k}" href="${catUrl(lk, k)}"><span class="tn">${esc(c.nav)}</span><span class="tq">${esc(c.quotes[0])}</span><span class="tc">${l.ui.count(c.quotes.length)}</span></a>`; };
+  const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section class="group"><h2>${esc(l.ui.groups[g])}</h2><div class="tiles">${list.map(tile).join("")}</div></section>` : ""; }).join("");
+  const first = cats[0], fq = C[lk][first].quotes[0];
   const site = { "@context": "https://schema.org", "@type": "WebSite", name: l.name, url: `${ORIGIN}${l.base}`, inLanguage: l.lang };
   write(path.join(l.base, "index.html"), layout(lk, { url: l.base, title: l.homeTitle, desc: l.homeDesc, alts: l.hreflang ? homeAlts() : null, schema: site,
-    body: `<section class="intro"><h1>${esc(l.homeH1)}</h1><p>${esc(l.homeIntro)}</p></section><section class="tiles">${tiles}</section>` }));
+    body: `<section class="intro"><h1>${esc(l.homeH1)}</h1><p>${esc(l.homeIntro)} <span class="nb">${l.ui.count(total)}</span></p>${searchBox(l)}</section>
+<section class="qotd" data-qotd data-c="${first}"><h2>${l.ui.qotd}</h2><figure class="q" id="qotd"><blockquote>${esc(fq)}</blockquote>${acts(l)}</figure><a class="qsrc" href="${catUrl(lk, first)}">${esc(C[lk][first].h1)}</a></section>
+${groups}${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(POETRY.hub.h1)}</h2><div class="ptiles">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${esc(t.verses[0][2])}</span></a>`).join("")}</div></section>` : ""}` }));
 
+  // صفحات القصائد (عربي فقط)
+  if (lk === "ar") {
+    const H = POETRY.hub;
+    write(poetUrl(H.slug), layout(lk, { url: poetUrl(H.slug), title: `${H.title} | ${l.name}`, desc: H.desc, active: "poetry", tash: true,
+      schema: { "@context": "https://schema.org", "@type": "CollectionPage", name: H.h1, url: `${ORIGIN}${poetUrl(H.slug)}`, inLanguage: "ar" },
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(H.nav)}</span></nav>
+<section class="hero hpoet"><h1>${esc(H.h1)}</h1><p>${esc(H.intro)}</p><span class="nb">${verseCount} بيتًا</span></section>
+<div class="ptiles big">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${t.verses.length} بيتًا</span></a>`).join("")}</div>` }));
+    for (const t of POETRY.themes) {
+      const others = POETRY.themes.filter((x) => x !== t).map((x) => `<a data-c="${x.color}" href="${poetUrl(x.slug)}">${esc(x.nav)}</a>`).join("");
+      const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: H.nav, item: `${ORIGIN}${poetUrl(H.slug)}` }, { "@type": "ListItem", position: 3, name: t.h1, item: `${ORIGIN}${poetUrl(t.slug)}` }] };
+      write(poetUrl(t.slug), layout(lk, { url: poetUrl(t.slug), title: `${t.title} | ${l.name}`, desc: t.desc, color: t.color, active: "poetry", tash: true, schema: crumbs,
+        body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${poetUrl(H.slug)}">${esc(H.nav)}</a><span aria-hidden="true">/</span><span>${esc(t.nav)}</span></nav>
+<section class="hero"><h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p><span class="nb">${t.verses.length} بيتًا</span></section>
+<section class="list verses">${t.verses.map((v, i) => verseHtml(t, v, i)).join("")}</section>
+<nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
+    }
+  }
+
+  // صفحات المواضيع
   for (const k of cats) {
     const c = C[lk][k], url = catUrl(lk, k);
     const others = cats.filter((x) => x !== k).map((x) => `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("");
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
-    write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
-      body: `<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p></section>
-<section class="list" data-c="${c.color}">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i)).join("")}</section>
+    write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
+<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>
+<section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i)).join("")}</section>
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
   }
   if (!l.legal) for (const [k, [h, html]] of Object.entries(LEGAL[lk])) {
@@ -157,12 +238,12 @@ for (const lk of LANGS) {
 }
 
 // 404، sitemap، robots، ads.txt، الأيقونة، والملفات الثابتة
-write("404.html", layout("ar", { url: "/404.html", title: `الصفحة غير موجودة | ${CFG.nameAr}`, desc: "", body: `<section class="intro"><h1>الصفحة غير موجودة</h1><p><a href="/">ارجع للرئيسية</a> واختر موضوعًا.</p></section>` }));
+write("404.html", layout("ar", { url: "/404.html", title: `الصفحة غير موجودة | ${CFG.nameAr}`, desc: "", body: `<section class="intro"><h1>الصفحة غير موجودة</h1><p>الرابط قديم أو فيه خطأ. <a href="/">ارجع للرئيسية</a> واختر موضوعًا.</p></section>` }));
 pages.pop();
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 if (CFG.adsenseClient) write("ads.txt", `google.com, ${CFG.adsenseClient.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
-write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1D2433"/><text x="32" y="44" font-size="34" text-anchor="middle" fill="#E3B55B" font-family="serif">ك</text></svg>`);
+write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#161B26"/><text x="32" y="45" font-size="36" text-anchor="middle" fill="#F2C14E" font-family="serif" font-weight="700">ك</text></svg>`);
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 for (const f of ["style.css", "app.js"]) fs.copyFileSync(path.join(ROOT, "assets", f), path.join(OUT, "assets", f));

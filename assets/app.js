@@ -27,7 +27,9 @@
     for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
     if (line) out.push(line); return out;
   }
+  let target = null;
   async function draw() {
+    const cv = target || document.getElementById("cv");
     const W = 1080, H = fmt === "story" ? 1920 : 1080;
     cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
@@ -55,7 +57,7 @@
     ctx.font = `500 30px "Readex Pro",sans-serif`; ctx.globalAlpha = 0.75; ctx.direction = "ltr";
     ctx.fillText(K.domain || location.host, W / 2, H - (fmt === "story" ? 150 : 80)); ctx.globalAlpha = 1;
   }
-  const blob = () => new Promise((r) => cv.toBlob(r, "image/png"));
+  const blob = () => new Promise((r) => (target || cv).toBlob(r, "image/png"));
   async function save() {
     const b = await blob(); if (!b) return;
     const name = "kalimaty-" + Date.now() + ".png";
@@ -74,7 +76,7 @@
       if (navigator.share) { try { await navigator.share({ text: t + "\n" + u }); } catch {} }
       else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank", "noopener");
     }
-    else if (a === "img") { cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); await draw(); dlg.showModal(); }
+    else if (a === "img") { target = null; cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); await draw(); dlg.showModal(); }
     else if (a === "save") save();
   });
   dlg && dlg.addEventListener("click", async (e) => {
@@ -95,6 +97,22 @@
 
   // شريط المواضيع: خلي الموضوع الحالي ظاهر
   { const a = document.querySelector(".bar a[aria-current]"); if (a) { const bar = a.parentElement; bar.scrollLeft += a.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - a.offsetWidth) / 2; } }
+
+  // ---------- صانع البطاقات ----------
+  const mk = document.querySelector("[data-maker]");
+  if (mk) {
+    const ta = mk.querySelector("textarea"), mcv = mk.querySelector("canvas");
+    let mcol = mk.querySelector("[data-col][aria-pressed=true]")?.dataset.col || "love", mfmt = "story", tm;
+    const redraw = async () => { target = mcv; cur = (tashOn ? ta.value : ta.value.replace(TASH, "")).trim() || ta.placeholder; curColor = mcol; fmt = mfmt; await draw(); };
+    ta.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(redraw, 150); });
+    mk.addEventListener("click", async (e) => {
+      const c = e.target.closest("[data-col]"); if (c) { mcol = c.dataset.col; mk.querySelectorAll("[data-col]").forEach((b) => b.setAttribute("aria-pressed", String(b === c))); redraw(); }
+      const f = e.target.closest("[data-mf]"); if (f) { mfmt = f.dataset.mf; mk.querySelectorAll("[data-mf]").forEach((b) => b.setAttribute("aria-pressed", String(b === f))); redraw(); }
+      if (e.target.closest("[data-msave]")) { target = mcv; save(); }
+    });
+    const q = new URLSearchParams(location.search).get("t"); if (q) ta.value = q;
+    redraw();
+  }
 
   // ---------- فهرس البحث ----------
   let IDX = null;

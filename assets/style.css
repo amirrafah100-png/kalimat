@@ -164,3 +164,24 @@ body:not([data-c]) .row .pri{background:var(--night);color:var(--goldL)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--night);color:var(--goldL);padding:10px 16px;border-radius:10px;font-size:14px;transition:opacity .2s,transform .2s;z-index:50}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* صانع البطاقات */
+.maker{display:grid;gap:16px;margin-top:16px}
+@media (min-width:760px){.maker{grid-template-columns:1fr 340px;align-items:start}}
+.mk-in{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.mk-in textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:500 19px/1.8 var(--qa);background:var(--paper);color:var(--ink)}
+.lat .mk-in textarea{font:500 17px/1.6 var(--ql)}
+.mk-in textarea:focus{outline:0;box-shadow:0 0 0 3px rgba(217,178,90,.45)}
+.mk-l{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:linear-gradient(150deg,var(--c1),var(--c2));cursor:pointer}
+.swatches button[aria-pressed="true"]{border-color:var(--goldL);box-shadow:0 0 0 2px var(--card) inset}
+.mk-in .fmt button{display:inline-flex;align-items:center;justify-content:center;flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--ui);cursor:pointer}
+.mk-in .fmt button[aria-pressed="true"]{background:var(--night);color:var(--goldL);border-color:var(--night)}
+.mk-save{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:12px;background:var(--night);color:var(--goldL);font:600 15px var(--ui);cursor:pointer;margin-top:6px}
+.mk-cv{width:100%;max-width:340px;justify-self:center;height:auto;border-radius:14px;background:#000;box-shadow:0 20px 40px -24px rgba(8,12,22,.6)}
+.mkcta{display:flex;align-items:center;gap:14px;margin-top:30px;padding:16px 18px;border-radius:var(--r);text-decoration:none;background:var(--night);color:var(--nightInk);position:relative;overflow:hidden;isolation:isolate}
+.mkcta::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.12;z-index:-1}
+.mkcta svg{width:30px;height:30px;color:var(--goldL)}
+.mkcta b{display:block;font:600 17px/1.4 var(--ui);color:var(--goldL)}
+.mkcta small{display:block;font-size:13px;color:var(--nightSoft)}

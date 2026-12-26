@@ -7,7 +7,9 @@
   let cur = null, curColor = null, fmt = "story";
 
   const qOf = (btn) => btn.closest(".q");
-  const textOf = (btn) => qOf(btn).querySelector("blockquote").textContent.trim();
+  const TASH = /[\u064B-\u0652\u0670]/g;
+  let tashOn = true; try { tashOn = localStorage.getItem("tash") !== "0"; } catch {}
+  const textOf = (btn) => { const q = qOf(btn); const t = q.dataset.t || q.querySelector("blockquote").textContent.trim(); return tashOn ? t : t.replace(TASH, ""); };
   const colorOf = (btn) => (btn.closest("[data-c]") || document.body).dataset.c || "sad";
   const urlOf = (btn) => { const q = qOf(btn); const src = q.dataset.u; return src ? location.origin + src : location.origin + location.pathname + "#" + q.id; };
 
@@ -41,13 +43,15 @@
     try { await Promise.all([document.fonts.load(`600 80px ${fam}`), document.fonts.load(`500 30px "Readex Pro"`)]); } catch {}
     ctx.direction = K.dir || "ltr"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#fff";
     const maxW = W - 200, maxH = H * (fmt === "story" ? 0.56 : 0.6);
+    const parts = cur.split("\n"), poet = parts.find((x) => x.startsWith("— ")), body = parts.filter((x) => !x.startsWith("— "));
     let size = ar ? 84 : 72, ls, lh;
-    for (; size >= 34; size -= 3) { ctx.font = `600 ${size}px ${fam}`; lh = size * (ar ? 1.85 : 1.5); ls = lines(ctx, cur, maxW); if (ls.length * lh <= maxH) break; }
+    for (; size >= 34; size -= 3) { ctx.font = `600 ${size}px ${fam}`; lh = size * (ar ? 1.85 : 1.5); ls = body.flatMap((b) => lines(ctx, b, maxW)); if (ls.length * lh <= maxH && (!poet || ls.length === body.length || size <= 46)) break; }
     const top = H / 2 - ((ls.length - 1) * lh) / 2;
     // علامة اقتباس كبيرة
     ctx.save(); ctx.fillStyle = c3; ctx.globalAlpha = 0.9; ctx.font = `600 ${Math.round(size * 2.2)}px "Noto Serif",serif`; ctx.direction = "ltr";
     ctx.fillText(ar ? "”" : "“", W / 2, top - lh / 2 - size * 0.9); ctx.restore();
     ls.forEach((t, i) => ctx.fillText(t, W / 2, top + i * lh));
+    if (poet) { ctx.save(); ctx.fillStyle = c3; ctx.font = `600 ${Math.round(size * 0.55)}px ${fam}`; ctx.fillText(poet, W / 2, top + ls.length * lh + size * 0.2); ctx.restore(); }
     ctx.font = `500 30px "Readex Pro",sans-serif`; ctx.globalAlpha = 0.75; ctx.direction = "ltr";
     ctx.fillText(K.domain || location.host, W / 2, H - (fmt === "story" ? 150 : 80)); ctx.globalAlpha = 1;
   }
@@ -77,6 +81,17 @@
     const f = e.target.closest("[data-f]"); if (f) { fmt = f.dataset.f; syncFmt(); await draw(); }
     else if (e.target === dlg) dlg.close();
   });
+
+  // التشكيل: إظهار/إخفاء (بيمشي على النص المعروض والمنسوخ والصورة)
+  function applyTash() {
+    document.querySelectorAll("blockquote, .tq, .pv").forEach((el) => {
+      if (el.dataset.o == null) el.dataset.o = el.innerHTML;
+      el.innerHTML = tashOn ? el.dataset.o : el.dataset.o.replace(TASH, "");
+    });
+    document.querySelectorAll("[data-tash]").forEach((b) => b.setAttribute("aria-pressed", String(tashOn)));
+  }
+  document.querySelectorAll("[data-tash]").forEach((b) => b.addEventListener("click", () => { tashOn = !tashOn; try { localStorage.setItem("tash", tashOn ? "1" : "0"); } catch {} applyTash(); }));
+  if (!tashOn) applyTash();
 
   // شريط المواضيع: خلي الموضوع الحالي ظاهر
   { const a = document.querySelector(".bar a[aria-current]"); if (a) { const bar = a.parentElement; bar.scrollLeft += a.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - a.offsetWidth) / 2; } }
@@ -110,7 +125,8 @@
     if (!idx.length) return;
     const d = new Date(); const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
     const [t, u, , key] = idx[(day * 7919) % idx.length];
-    qd.dataset.c = key; qd.querySelector("blockquote").textContent = t; qd.querySelector(".q").dataset.u = u;
+    const bq = qd.querySelector("blockquote"); bq.textContent = t; delete bq.dataset.o; if (!tashOn) applyTash();
+    qd.dataset.c = key; qd.querySelector(".q").dataset.u = u;
     const src = qd.querySelector(".qsrc"); src.href = u.split("#")[0]; const cat = idx.find((x) => x[3] === key); src.textContent = cat ? cat[2] : src.textContent;
   });
 })();

@@ -1,0 +1,26 @@
+# نشر خدمة «اكتبلي» على Cloudflare وتسليمها مفتاح Gemini من GitHub Secrets
+name: Deploy AI worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ai/**", "wrangler.toml", ".github/workflows/ai-worker.yml"]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          G: ${{ secrets.GEMINI_KEY }}
+        run: |
+          [ -n "$T" ] || { echo "::error::Add CLOUDFLARE_API_TOKEN in Settings > Secrets > Actions"; exit 1; }
+          [ -n "$G" ] || { echo "::error::Add GEMINI_KEY in Settings > Secrets > Actions"; exit 1; }
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          secrets: |
+            GEMINI_KEY
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}

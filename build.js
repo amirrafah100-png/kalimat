@@ -26,13 +26,14 @@ const GROUPS = [
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
   ["moments", ["wedding", "birthday", "graduation", "sad"]],
   ["duas", ["duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
-  ["featured", ["long", "proverbs"]],
+  ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
 const TASH_ON = new Set(["isra", "shaban", "firstramadan", "qadr", "duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]
 const COLORS = {
+  nabati: ["#7A4E1D", "#46290A", "#F6DFA8"],
   isra: ["#3D2C8D", "#221858", "#F3D78A"],
   shaban: ["#14532D", "#0A3019", "#E8D48A"],
   qadr: ["#1E1B4B", "#0F0D2E", "#FDE68A"],

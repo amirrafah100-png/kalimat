@@ -1,0 +1,107 @@
+{
+ "front": {
+  "love": [
+   "You're the only notification I open before reading the name.",
+   "Loving you feels like finding a quiet street in a loud city.",
+   "I thought home was a place. Then it became your voice.",
+   "I don't want a love that dazzles me. I want one that calms me. You do.",
+   "Your short text fixes my long day.",
+   "With you, even an ordinary Tuesday turns into a memory.",
+   "If my heart had a 'last seen', it would always say you."
+  ],
+  "mother": [
+   "My mom doesn't ask how I am. She can tell from 'hello'.",
+   "Everyone cooks. My mom cooks peace.",
+   "I'm grown, but I still reach for her hand when I cross the street.",
+   "Her prayers arrive everywhere before I do.",
+   "At my mother's house, even the tea tastes like safety."
+  ],
+  "father": [
+   "My dad never says 'I love you'. He says 'Did you get home?'",
+   "He fixed everything in the house except his own tiredness. That, he hid.",
+   "His back bent a little so we could stand up straight.",
+   "I learned too late that my father's silence was his longest love letter."
+  ],
+  "friendship": [
+   "A real friend gets the photo you send with no caption.",
+   "Few, but enough to fill the table and the heart.",
+   "We don't talk every day, but when we do, it's like we never left.",
+   "A friend finishes your sentence, and knows when to leave it unfinished."
+  ],
+  "sad": [
+   "Sadness isn't crying. It's smiling when you're tired of smiling.",
+   "I miss who I was before I knew you.",
+   "Some messages we write only to delete, just to breathe.",
+   "I'm tired of being the strong one in everyone's story.",
+   "I'm not complaining. I'm just learning patience the hard way."
+  ],
+  "deep": [
+   "Some people don't leave. They just stop reaching.",
+   "Silence isn't empty. It's a room where I put myself back together.",
+   "You grow up when you stop explaining yourself to people who decided not to understand.",
+   "Time doesn't heal. It teaches you how to walk around the wound.",
+   "The most dangerous losses are the ones that make no sound.",
+   "The best part of growing up: you don't need to win every argument."
+  ],
+  "classy": [
+   "I don't raise my voice. I raise the level of the conversation.",
+   "I close doors quietly, but I don't go back.",
+   "People who know their worth don't bid in attention auctions.",
+   "I'm not competing with anyone. I'm just not like anyone.",
+   "A light presence. A heavy impact."
+  ],
+  "bio": [
+   "Updating… a calmer version is on the way.",
+   "I write little and mean all of it.",
+   "Coffee, a plan, and my mom's prayers.",
+   "Not mysterious. Just not explaining.",
+   "Quietly rebuilding. Please don't disturb the workers."
+  ],
+  "motivation": [
+   "Don't wait for motivation. Start, and it will catch up.",
+   "A small step every day beats one big leap a year.",
+   "Whoever laughs at your start will ask about your road.",
+   "Temporary tiredness is cheaper than permanent regret.",
+   "You're not late. You're on your own time.",
+   "Don't compare your chapter one to someone else's chapter twenty."
+  ],
+  "morning": [
+   "A new morning: yesterday's update, without the bugs.",
+   "Good morning to everyone who starts with a prayer before the phone.",
+   "Open the window. The sun doesn't knock twice.",
+   "Hot coffee, a good intention, and a day worth trying."
+  ],
+  "night": [
+   "Good night, with a lighter heart than this morning.",
+   "Night isn't for overthinking. It's for handing things to the One who never sleeps.",
+   "Turn off the screen. Some thoughts only sleep in the dark."
+  ]
+ },
+ "new": {
+  "poems": {
+   "slug": "short-poems",
+   "color": "long",
+   "nav": "Short poems",
+   "title": "Short Poems: New, Meaningful and Heartfelt",
+   "h1": "Short poems",
+   "desc": "New short poems about love, mothers, missing someone, home and hope. Copy them or save as an image for WhatsApp status and stories.",
+   "intro": "Short poems written for our site: love, mothers, longing, home and hope. Copy a poem or share it as a ready image.",
+   "quotes": [
+    "I texted 'how are you?' / The reply took hours, I checked a hundred times / Turns out waiting is a kind of love too.",
+    "I wrote you as one line in my notebook / and somehow you became a poem.",
+    "My mother is a door left open every night / however late I am, the light is on.",
+    "Being far isn't a distant city / It's a heart that doesn't answer when you call.",
+    "I'll keep walking, even when the roads get narrow / that's what my feet are for.",
+    "The longer the night, the heavier the worries / but my Lord does not sleep.",
+    "My father never said the word / he wrote it every day in tiredness.",
+    "My coffee went cold, you didn't come / still, I set out two cups.",
+    "A friend is someone who calls when you leave / and asks nothing when you return.",
+    "Years pass like a cloud / don't let someone else draw its shape.",
+    "I went quiet because explaining was tiring / I went quiet because you'd already understood.",
+    "As short as 'did you get home?' / as long as a lifetime of love.",
+    "I turned my heart into a city / and named every street after you.",
+    "Sadness passes too, don't worry / even seasons never stay."
+   ]
+  }
+ }
+}

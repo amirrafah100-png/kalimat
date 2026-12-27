@@ -1,0 +1,107 @@
+{
+ "front": {
+  "love": [
+   "Bildirimlerin arasında tek baktığım isim sensin.",
+   "Seni sevmek, gürültülü bir şehirde sessiz bir sokak bulmak gibi.",
+   "Ev bir yer sanıyordum, sonra senin sesin oldu.",
+   "Beni şaşırtan değil, sakinleştiren bir sevgi istiyorum; sen öylesin.",
+   "Kısa bir mesajın uzun bir günü düzeltiyor.",
+   "Seninle sıradan bir salı bile hatıra oluyor.",
+   "Kalbimin 'son görülme'si hep sende."
+  ],
+  "mother": [
+   "Annem 'nasılsın' demez, 'alo'dan anlar.",
+   "Herkes yemek yapar; annem huzur pişirir.",
+   "Büyüdüm ama karşıdan karşıya geçerken hâlâ onun elini arıyorum.",
+   "Annemin duası benden önce varıyor gittiğim her yere.",
+   "Annemin evinde çay bile güven kokar."
+  ],
+  "father": [
+   "Babam 'seni seviyorum' demez, 'vardın mı?' der.",
+   "Evde her şeyi tamir ederdi, yorgunluğu hariç; onu saklardı.",
+   "Babamın sırtı biraz büküldü ki biz dik durabilelim.",
+   "Babamın sessizliğinin en uzun sevgi mektubu olduğunu geç anladım."
+  ],
+  "friendship": [
+   "Gerçek dost, yorumsuz attığın fotoğrafı anlayandır.",
+   "Az ama öz; masayı da kalbi de doldurmaya yetiyorlar.",
+   "Her gün konuşmayız ama konuştuğumuzda hiç ayrılmamış gibiyiz.",
+   "Dost, cümleni tamamlayan ve ne zaman yarım bırakacağını bilendir."
+  ],
+  "sad": [
+   "Hüzün ağlamak değil; gülümsemekten yorulmuşken gülümsemek.",
+   "Sizi tanımadan önceki halimi özledim.",
+   "Bazı mesajları silmek için yazıyoruz, sadece rahatlamak için.",
+   "Herkesin hikâyesinde güçlü olan olmaktan yoruldum.",
+   "Şikâyet etmiyorum; sabrı zor yoldan öğreniyorum."
+  ],
+  "deep": [
+   "Bazı insanlar gitmez, sadece ulaşmayı bırakır.",
+   "Sessizlik boşluk değil; kendimi topladığım bir oda.",
+   "Anlamamaya karar vermiş birine kendini anlatmayı bıraktığında büyürsün.",
+   "Zaman iyileştirmez; yaranın etrafında nasıl yürüyeceğini öğretir.",
+   "En tehlikeli kayıplar ses çıkarmayanlardır.",
+   "Olgunluğun en güzel yanı: her tartışmayı kazanmak zorunda olmamak."
+  ],
+  "classy": [
+   "Sesimi değil, konuşmanın seviyesini yükseltirim.",
+   "Kapıları sessizce kapatırım ama geri dönmem.",
+   "Değerini bilen, ilgi açık artırmalarına girmez.",
+   "Kimseyle yarışmıyorum; sadece kimseye benzemiyorum.",
+   "Hafif bir varlık, ağır bir iz."
+  ],
+  "bio": [
+   "Güncelleniyor… daha sakin bir sürüm yolda.",
+   "Az yazarım, her şeyi kastederim.",
+   "Kahve, plan ve annemin duası.",
+   "Gizemli değilim, sadece açıklamıyorum.",
+   "Sessizce kendimi tamir ediyorum, işçileri rahatsız etmeyin."
+  ],
+  "motivation": [
+   "Hevesi bekleme; başla, o arkandan gelir.",
+   "Her gün küçük bir adım, yılda bir büyük sıçramadan güçlüdür.",
+   "Başlangıcına gülen, bir gün yolunu soracak.",
+   "Geçici yorgunluk, kalıcı pişmanlıktan ucuzdur.",
+   "Geç kalmadın; kendi zamanındasın.",
+   "Kendi birinci bölümünü başkasının yirminci bölümüyle kıyaslama."
+  ],
+  "morning": [
+   "Yeni bir sabah: dünün hatasız güncellemesi.",
+   "Güne telefondan önce duayla başlayanlara günaydın.",
+   "Pencereyi aç; güneş kapıyı iki kez çalmaz.",
+   "Sıcak bir kahve, temiz bir niyet ve denemeye değer bir gün."
+  ],
+  "night": [
+   "İyi geceler; sabahkinden daha hafif bir kalple.",
+   "Gece düşünmek için değil; işlerini uyumayana bırakmak için.",
+   "Ekranı kapat; bazı düşünceler ancak karanlıkta uyur."
+  ]
+ },
+ "new": {
+  "poems": {
+   "slug": "kisa-siirler",
+   "color": "long",
+   "nav": "Kısa şiirler",
+   "title": "Kısa Şiirler: Yeni, Anlamlı ve Duygusal Şiirler",
+   "h1": "Kısa şiirler",
+   "desc": "Aşk, anne, özlem ve umut üzerine yeni, kısa ve anlamlı şiirler. Kopyala ya da WhatsApp durumu için resim olarak indir.",
+   "intro": "Sitemiz için yazılmış kısa şiirler: aşk, anne, özlem, gurbet ve umut. Dizeyi kopyala ya da hazır resim olarak paylaş.",
+   "quotes": [
+    "Bir mesaj attım: 'nasılsın?' / Cevap gecikti, ben yüz kez baktım / Meğer bekleyiş de bir çeşit sevmekmiş.",
+    "Seni bir satır diye yazdım defterime / Bir baktım, şiir olmuşsun.",
+    "Annem bir kapı, her akşam aralık / Ne kadar geç kalsam, ışığı hep açık.",
+    "Gurbet uzak şehir değil / Seslendiğinde cevap vermeyen bir kalp.",
+    "Yürüyeceğim, yollar daralsa da / Ayaklarım zaten bunun için var.",
+    "Gece uzadıkça çoğalır dertler / Ama uyumayan bir Rabbim var.",
+    "Babam hiç söylemedi o kelimeyi / Yorgunluğuyla yazdı her gün.",
+    "Kahvem soğudu, sen gelmedin / Ama ben hâlâ iki fincan koyuyorum.",
+    "Dost dediğin, gittiğinde arayan / Döndüğünde hesap sormayandır.",
+    "Yıllar geçiyor bir bulut gibi / Resmini başkası çizmesin.",
+    "Sustum, çünkü anlatmak yormuştu / Sustum, çünkü sen zaten anlamıştın.",
+    "Bir 'vardın mı?' kadar kısa / Bir ömür kadar uzun bir sevgi.",
+    "Kalbimi bir şehir yaptım / Bütün sokaklarına senin adını verdim.",
+    "Hüzün de geçer, merak etme / Mevsimler bile yerinde durmaz."
+   ]
+  }
+ }
+}

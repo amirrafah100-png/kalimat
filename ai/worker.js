@@ -81,7 +81,7 @@ async function image(req, env, h) {
   try {
     out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
       prompt: `${scene}. Vertical portrait composition, cinematic, soft light, high detail, no text, no letters, no watermark.`,
-      steps: 4, seed: Math.floor(Math.random() * 1e9),
+      steps: 4,
     });
   } catch (e) { return json({ error: "img", detail: String(e && e.message || e).slice(0, 200) }, h, 502); }
   let img = out && out.image;

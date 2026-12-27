@@ -68,7 +68,7 @@ const COLORS = {
   funny: ["#C2410C", "#7C2D12", "#FED7AA"],
 };
 
-const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { season: "مواسم قريبة 🌙", duas: "أدعية وتعزية 🤲", occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا 🔥" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
+const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { season: "مواسم قريبة", duas: "أدعية وتعزية", occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
 const L = {
   ar: {
     lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar", ui: UI_AR,
@@ -87,7 +87,7 @@ const L = {
   },
   tr: {
     lang: "tr", dir: "ltr", base: "/tr/", hreflang: "tr", name: CFG.nameTr, label: "Türkçe", serif: "lat",
-    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { season: "Kandil ve Ramazan 🌙", duas: "Dua ve taziye 🤲", occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler 🔥" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
+    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { season: "Kandil ve Ramazan", duas: "Dua ve taziye", occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
     homeTitle: `${CFG.nameTr}: Kısa Sözler ve Mesajlar, Durum İçin Resimli`,
     homeDesc: "Bayram, cuma, günaydın, iyi geceler, aşk, anne, baba, düğün ve doğum günü için 350'den fazla kısa söz. Kopyala ya da durum resmi olarak indir.",
     homeH1: "Her an için kısa sözler",
@@ -95,7 +95,7 @@ const L = {
   },
   en: {
     lang: "en", dir: "ltr", base: "/en/", hreflang: "en", name: CFG.nameEn, label: "English", serif: "lat",
-    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { season: "Coming up 🌙", duas: "Prayers 🤲", occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending 🔥" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
+    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { season: "Coming up", duas: "Prayers", occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
     homeTitle: `${CFG.nameEn}: Short Quotes and Wishes, Ready to Copy or Share as an Image`,
     homeDesc: "Over 350 short wishes and quotes for Eid, Ramadan, Jummah, good morning, love, mom, dad, weddings and birthdays. Copy in one tap or save as a status image.",
     homeH1: "Short quotes for every moment",
@@ -126,13 +126,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
+    intents: [["ai", "اكتبلي", "احكِ موقفك ونقترح عليك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
+    intents: [["ai", "Bana yaz", "Durumunu anlat, mesaj, cevap ya da şiir önerelim"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
+    intents: [["ai", "Write for me", "Describe your moment, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -172,7 +172,7 @@ const LEGAL = {
 <h2>البيانات التي نجمعها</h2><p>لا نطلب منك إنشاء حساب، ولا نجمع اسمك أو بريدك الإلكتروني أو رقم هاتفك. النصوص التي تكتبها في صانع البطاقات أو بطاقة التهنئة تُعالج داخل متصفحك فقط، وبطاقة التهنئة تُحفظ داخل الرابط نفسه ولا تُرسل إلى خوادمنا.</p>
 <h2>ملفات تعريف الارتباط والإعلانات</h2><p>نعرض إعلانات من Google AdSense. تستخدم Google ومورّدون آخرون ملفات تعريف الارتباط (Cookies) لعرض الإعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. يتيح استخدام Google لملفات تعريف الارتباط الإعلانية لها ولشركائها عرض إعلانات لك بناءً على زياراتك لمواقعنا و/أو مواقع أخرى على الإنترنت.</p>
 <p>يمكنك إيقاف الإعلانات المخصّصة من <a href="https://adssettings.google.com" rel="nofollow">إعدادات الإعلانات في Google</a>، أو إيقاف ملفات تعريف الارتباط لدى مورّدين آخرين عبر <a href="https://www.aboutads.info" rel="nofollow">aboutads.info</a>. لمعرفة المزيد راجع <a href="https://policies.google.com/technologies/ads" rel="nofollow">كيف تستخدم Google ملفات تعريف الارتباط في الإعلانات</a>.</p>
-<h2>أداة «اكتبلي» بالذكاء الاصطناعي</h2><p>عند استخدام أداة «اكتبلي»، يُرسل النص الذي تكتبه إلى خدمة Google Gemini لتوليد الرسائل، ويُرسل وصف قصير للصورة إلى Cloudflare Workers AI لرسم اللوحة. لا نحفظ هذا النص في موقعنا، لكن مزوّد الخدمة قد يعالجه وفق سياساته، لذلك لا تكتب فيه معلومات حساسة.</p><h2>التخزين المحلي</h2><p>نحفظ في متصفحك بعض التفضيلات فقط، مثل إظهار التشكيل أو الخط المختار للصور، ويمكنك حذفها بمسح بيانات المتصفح.</p>
+<h2>أداة «اكتبلي»</h2><p>عند استخدام أداة «اكتبلي»، يُرسل النص الذي تكتبه إلى خدمة Google Gemini لتوليد الرسائل، ويُرسل وصف قصير للصورة إلى Cloudflare Workers AI لرسم اللوحة. لا نحفظ هذا النص في موقعنا، لكن مزوّد الخدمة قد يعالجه وفق سياساته، لذلك لا تكتب فيه معلومات حساسة.</p><h2>التخزين المحلي</h2><p>نحفظ في متصفحك بعض التفضيلات فقط، مثل إظهار التشكيل أو الخط المختار للصور، ويمكنك حذفها بمسح بيانات المتصفح.</p>
 <h2>الإحصاءات</h2><p>قد نستخدم أدوات إحصاء تعرض أعداد الزيارات بشكل مجمّع، دون التعرّف على هويتك.</p>
 <h2>التواصل</h2><p>لأي سؤال عن الخصوصية: ${MAIL || "من صفحة تواصل معنا"}.</p>`],
     terms: ["شروط الاستخدام", `<p>باستخدامك موقع «${esc(CFG.nameAr)}» فإنك توافق على الشروط التالية:</p>
@@ -197,6 +197,7 @@ const legalUrl = (lk, k) => `${L[L[lk].legal || lk].base}${LEGAL_SLUG[k]}.html`;
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Serif:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap";
 const I = {
+  pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -232,7 +233,7 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { ai: "pen", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 const ACTIVE_OF = { ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
@@ -398,21 +399,21 @@ ${secs}
   if (INV_HOST[lk] === lk) {
     const X = AI[lk], u = `${l.base}${X.slug}.html`;
     const data = `;window.__AI=${JSON.stringify({ l: X.l, tabs: X.tabs, examples: X.examples, defDialect: X.defDialect, endpoint: CFG.aiEndpoint || "", domain: SHOWN })}`;
-    const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.h1, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
+    const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.title, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
     write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "ai", extra: data, schema: faqLd,
-      body: `<section class="aihero"><div class="aiglow" aria-hidden="true"></div><h1>${I.spark}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p></section>
+      body: `<section class="aihero"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
 <section class="aibox" data-ai>
 <div class="aitabs" role="tablist">${X.tabs.map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${k === "write"}">${esc(t)}</button>`).join("")}</div>
 <label class="aita"><textarea rows="4" maxlength="700" placeholder="${esc(X.tabs[0][2])}"></textarea></label>
 <div class="ai-ex"></div>
 <p class="mk-l">${esc(X.l.dialect)}</p><div class="aichips">${X.dialects.map(([k, t]) => `<button type="button" data-d="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
 <div class="ai-tone"><p class="mk-l">${esc(X.l.tone)}</p><div class="aichips">${X.tones.map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>
-<button type="button" class="aigo" data-go>${I.spark}<span>${esc(X.l.go)}</span></button>
+<button type="button" class="aigo" data-go>${I.pen}<span>${esc(X.l.go)}</span></button>
 <p class="ai-left"></p><p class="ai-st" hidden></p>
 <div class="ai-out" aria-live="polite"></div>
 <p class="ai-priv">${esc(X.l.privacy)}</p>
 </section>
-<dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-orb"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
+<dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-spin"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
 <script src="/assets/ai.js?v=${V_AI}" defer></script>` }));
   }
 
@@ -439,7 +440,7 @@ ${secs}
 <label class="fld"><span>${esc(Lv.photo)}</span><input name="i" type="url" dir="ltr" placeholder="${esc(Lv.photoPh)}" autocomplete="off"></label>
 </details>
 <button type="button" class="mk-save" data-make>${I.env}<span>${esc(Lv.make)}</span></button>
-<div class="cres" hidden><p class="mk-l">${esc(Lv.ready)} ✨</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lv.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lv.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lv.openIt)}</a></div></div>
+<div class="cres" hidden><p class="mk-l">${esc(Lv.ready)}</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lv.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lv.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lv.openIt)}</a></div></div>
 </div>
 <div class="ivmk-pv"><p class="mk-l">${esc(Lv.preview)}</p><article class="ivc"></article></div>
 </section>`;
@@ -477,7 +478,7 @@ ${maker(type)}${info(type)}${ivJs}` }));
 <label class="fld"><span>${esc(Lb.msg)}</span><textarea name="msg" rows="4" maxlength="600"></textarea></label>
 <label class="fld"><span>${esc(Lb.from)}</span><input name="from" maxlength="40" placeholder="${esc(Lb.fromPh)}" autocomplete="off"></label>
 <button type="button" class="mk-save" data-make>${I.gift}<span>${esc(Lb.make)}</span></button>
-<div class="cres" hidden><p class="mk-l">${esc(Lb.ready)} ✨</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lb.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lb.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lb.openIt)}</a></div></div>
+<div class="cres" hidden><p class="mk-l">${esc(Lb.ready)}</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lb.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lb.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lb.openIt)}</a></div></div>
 </section>` }));
     const vurl = `${l.base}c.html`;
     write(vurl, layout(lk, { url: vurl, title: `${CA.h1} | ${l.name}`, desc: CA.desc, noindex: true, extra: cardData,
@@ -538,7 +539,7 @@ ${maker(type)}${info(type)}${ivJs}` }));
   }
   if (!l.legal) for (const [k, [h, html]] of Object.entries(LEGAL[lk])) {
     const url = legalUrl(lk, k);
-    write(url, layout(lk, { url, title: `${h} | ${l.name}`, desc: `${h} — ${l.name}`, body: `<article class="legal"><h1>${esc(h)}</h1>${html}</article>` }));
+    write(url, layout(lk, { url, title: `${h} | ${l.name}`, desc: `${h} | ${l.name}`, body: `<article class="legal"><h1>${esc(h)}</h1>${html}</article>` }));
   }
 }
 

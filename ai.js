@@ -16,7 +16,7 @@
   const day = new Date().toISOString().slice(0, 10), LIM = { txt: 15, img: 5 };
   const used = () => { try { const o = JSON.parse(localStorage.getItem("ai_used") || "{}"); return o.d === day ? o : { d: day, txt: 0, img: 0 }; } catch { return { d: day, txt: 0, img: 0 }; } };
   const bump = (k) => { const o = used(); o[k]++; try { localStorage.setItem("ai_used", JSON.stringify(o)); } catch {} showLeft(); };
-  const showLeft = () => { const o = used(); left.textContent = `${L.left} ✍️ ${Math.max(0, LIM.txt - o.txt)} · 🎨 ${Math.max(0, LIM.img - o.img)}`; };
+  const showLeft = () => { const o = used(); left.textContent = `${L.left} ${Math.max(0, LIM.txt - o.txt)} / ${LIM.txt}`; };
   showLeft();
   if (!A.endpoint) { st.textContent = L.soon; st.hidden = false; btn.disabled = true; }
 

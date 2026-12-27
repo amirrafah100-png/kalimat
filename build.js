@@ -120,6 +120,10 @@ const FUN = JSON.parse(fs.readFileSync(SRC("content", "fun.json"), "utf8"));
 const funFor = (lk) => FUN[lk] || FUN[L[lk].legal || "ar"] || FUN.ar;
 const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "متصفحك لا يدعم حفظ الفيديو، جرّب Chrome."], tr: ["Video", "Video hazırlanıyor…", "Tarayıcın video kaydetmeyi desteklemiyor, Chrome'u dene."], en: ["Video", "Preparing video…", "Your browser can't save video. Try Chrome."] };
 const vidFor = (lk) => VID[lk] || VID.ar;
+const INV = JSON.parse(fs.readFileSync(SRC("content", "invite.json"), "utf8"));
+const INV_HOST = { ar: "ar", khaleeji: "ar", tr: "tr", en: "en" };
+const invFor = (lk) => INV[INV_HOST[lk]];
+const invBase = (lk) => L[INV_HOST[lk]].base;
 const NAMES = JSON.parse(fs.readFileSync(SRC("content", "names.json"), "utf8"));
 const NAME_HOST = { ar: "ar", khaleeji: "ar", tr: "tr" }; // صفحات الأسماء العربية مشتركة للعربي والخليجي
 const nameHub = (lk) => NAME_HOST[lk] ? `${L[NAME_HOST[lk]].base}${NAMES[NAME_HOST[lk]].hub.slug}.html` : null;
@@ -175,6 +179,7 @@ const legalUrl = (lk, k) => `${L[L[lk].legal || lk].base}${LEGAL_SLUG[k]}.html`;
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Serif:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap";
 const I = {
+  env: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/><path d="M16 3.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>',
   copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
   img: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 15l2.2-2.6 1.8 2 2.2-2.9L18 15"/><circle cx="10" cy="8" r="1.4"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
@@ -201,7 +206,9 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
   const FU = funFor(lk);
   const cdLink = `<a class="pt" href="${l.base}card.html"${active === "card" ? ' aria-current="page"' : ""}>${I.gift}${esc(FU.card.nav)}</a>`;
   const qzLink = `<a class="pt" href="${l.base}quiz.html"${active === "quiz" ? ' aria-current="page"' : ""}>${I.quiz}${esc(FU.quiz.nav)}</a>`;
-  const bar = cdLink + qzLink + poetLink + rpLink + nmLink + mkLink + topics.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}"${k === active ? ' aria-current="page"' : ""}>${esc(C[lk][k].nav)}</a>`).join("");
+  const IVd = invFor(lk);
+  const ivLink = `<a class="pt hot" href="${invBase(lk)}${IVd.hub.slug}.html"${active === "invite" ? ' aria-current="page"' : ""}>${I.env}${esc(IVd.nav)}</a>`;
+  const bar = ivLink + cdLink + qzLink + poetLink + rpLink + nmLink + mkLink + topics.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}"${k === active ? ' aria-current="page"' : ""}>${esc(C[lk][k].nav)}</a>`).join("");
   const showTash = tash || lk === "ar";
   const K = { dir: l.dir, lang: l.lang, home: `${BASE}${l.base}`, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none, preparing: vidFor(lk)[1], noVideo: vidFor(lk)[2] }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
   return `<!doctype html>
@@ -261,7 +268,7 @@ for (const lk of LANGS) {
   write(path.join(l.base, "index.html"), layout(lk, { url: l.base, title: l.homeTitle, desc: l.homeDesc, alts: l.hreflang ? homeAlts() : null, schema: site,
     body: `<section class="intro"><h1>${esc(l.homeH1)}</h1><p>${esc(l.homeIntro)} <span class="nb">${l.ui.count(total)}</span></p>${searchBox(l)}</section>
 <section class="qotd" data-qotd data-c="${first}"><h2>${l.ui.qotd}</h2><figure class="q" id="qotd"><blockquote>${esc(fq)}</blockquote>${acts(l)}</figure><a class="qsrc" href="${catUrl(lk, first)}">${esc(C[lk][first].h1)}</a></section>
-${groups}<div class="tools"><a class="tool hot" href="${l.base}card.html">${I.gift}<b>${esc(funFor(lk).card.h1)}</b></a><a class="tool hot" href="${l.base}quiz.html">${I.quiz}<b>${esc(funFor(lk).quiz.h1)}</b></a>${REPLIES[lk] ? `<a class="tool" href="${l.base}${REPLIES[lk].hub.slug}.html">${I.share}<b>${esc(REPLIES[lk].hub.h1)}</b></a>` : ""}${nameHub(lk) ? `<a class="tool" href="${nameHub(lk)}">${I.feather}<b>${esc(NAMES[NAME_HOST[lk]].hub.h1)}</b></a>` : ""}</div><a class="mkcta" href="${l.base}maker.html">${I.img}<span><b>${esc(l.ui.mk.h1)}</b><small>${esc(l.ui.mk.intro)}</small></span></a>${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(POETRY.hub.h1)}</h2><div class="ptiles">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${esc(t.verses[0][2])}</span></a>`).join("")}</div></section>` : ""}` }));
+${groups}<div class="tools"><a class="tool hot" href="${invBase(lk)}${invFor(lk).hub.slug}.html">${I.env}<b>${esc(invFor(lk).hub.h1)}</b></a><a class="tool hot" href="${l.base}card.html">${I.gift}<b>${esc(funFor(lk).card.h1)}</b></a><a class="tool hot" href="${l.base}quiz.html">${I.quiz}<b>${esc(funFor(lk).quiz.h1)}</b></a>${REPLIES[lk] ? `<a class="tool" href="${l.base}${REPLIES[lk].hub.slug}.html">${I.share}<b>${esc(REPLIES[lk].hub.h1)}</b></a>` : ""}${nameHub(lk) ? `<a class="tool" href="${nameHub(lk)}">${I.feather}<b>${esc(NAMES[NAME_HOST[lk]].hub.h1)}</b></a>` : ""}</div><a class="mkcta" href="${l.base}maker.html">${I.img}<span><b>${esc(l.ui.mk.h1)}</b><small>${esc(l.ui.mk.intro)}</small></span></a>${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(POETRY.hub.h1)}</h2><div class="ptiles">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${esc(t.verses[0][2])}</span></a>`).join("")}</div></section>` : ""}` }));
 
   // الردود الجاهزة
   if (REPLIES[lk]) {
@@ -307,6 +314,54 @@ ${groupsN.map(([g, label]) => `<section class="group"><h2>${esc(label)}</h2><div
 ${secs}
 <nav class="others"><h2>${esc(H.nav)}</h2><div class="nchips">${near}</div></nav>` }));
     }
+  }
+
+  // الدعوات الإلكترونية (العربي والخليجي بيشتركوا بصفحات العربي)
+  if (INV_HOST[lk] === lk) {
+    const V = INV[lk], Lv = V.l;
+    const types = Object.fromEntries(Object.entries(V.types).map(([k, t]) => [k, { title: t.title, n1: t.n1, n2: t.n2, host: t.host, msg: t.msg, top: t.top, pt: t.pt, label: t.label }]));
+    const ivData = `;window.__INV=${JSON.stringify({ l: Lv, types, lang: l.lang.split("-")[0], home: `${BASE}${l.base}` })}`;
+    const ivJs = `<script src="/assets/invite.js" defer></script>`;
+    const tIcon = (k) => `<span class="ti" data-ti="${k}"></span>`;
+    const maker = (type) => `<section class="ivmk" data-inv-make data-type="${type}" data-it="${type}">
+<div class="ivmk-form">
+<p class="mk-l">${esc(Lv.type)}</p><div class="ivtypes">${Object.entries(V.types).map(([k, t]) => `<button type="button" data-type="${k}" aria-pressed="${k === type}">${esc(t.label)}</button>`).join("")}</div>
+<div class="ivrow"><label class="fld"><span class="l-a">${esc(V.types[type].n1)}</span><input name="a" maxlength="60" autocomplete="off"></label>
+<label class="fld f-b"${V.types[type].n2 ? "" : " hidden"}><span class="l-b">${esc(V.types[type].n2 || "")}</span><input name="b" maxlength="60" autocomplete="off"></label></div>
+<div class="ivrow"><label class="fld"><span>${esc(Lv.date)}</span><input name="d" type="date"></label><label class="fld"><span>${esc(Lv.time)}</span><input name="tm" type="time"></label></div>
+<label class="fld"><span>${esc(Lv.venue)}</span><input name="v" maxlength="140" autocomplete="off"></label>
+<label class="fld"><span>${esc(Lv.host)}</span><input name="h" maxlength="160" autocomplete="off"></label>
+<details class="ivmore"><summary>${esc(Lv.optional)}</summary>
+<label class="fld"><span>${esc(Lv.msg)}</span><textarea name="x" rows="3" maxlength="500"></textarea></label>
+<label class="fld"><span>${lk === "ar" ? "سطر أعلى الدعوة (آية، بسملة…)" : lk === "tr" ? "Üst satır (isteğe bağlı)" : "Top line (optional)"}</span><input name="o" maxlength="200" autocomplete="off"></label>
+<label class="fld"><span>${esc(Lv.map)}</span><input name="m" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/…" autocomplete="off"></label>
+<label class="fld"><span>${esc(Lv.phone)}</span><input name="p" type="tel" dir="ltr" placeholder="${esc(Lv.phonePh)}" autocomplete="off"></label>
+<label class="fld"><span>${esc(Lv.photo)}</span><input name="i" type="url" dir="ltr" placeholder="${esc(Lv.photoPh)}" autocomplete="off"></label>
+</details>
+<button type="button" class="mk-save" data-make>${I.env}<span>${esc(Lv.make)}</span></button>
+<div class="cres" hidden><p class="mk-l">${esc(Lv.ready)} ✨</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lv.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lv.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lv.openIt)}</a></div></div>
+</div>
+<div class="ivmk-pv"><p class="mk-l">${esc(Lv.preview)}</p><article class="ivc"></article></div>
+</section>`;
+    const info = (t) => `<section class="ivinfo"><h2>${esc(Lv.stepsH)}</h2><ol>${Lv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+<h2>${esc(Lv.faqH)}</h2>${Lv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+<h2>${lk === "ar" ? "دعوات أخرى" : lk === "tr" ? "Diğer davetiyeler" : "More invitations"}</h2><div class="ivlinks">${Object.entries(V.types).filter(([k]) => k !== t).map(([k, x]) => `<a href="${l.base}${x.slug}.html">${esc(x.seo.h1)}</a>`).join("")}</div></section>`;
+    const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: Lv.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    const page = (url, sv, type, crumbName) => write(url, layout(lk, { url, title: `${sv.title} | ${l.name}`, desc: sv.desc, active: "invite", extra: ivData,
+      schema: [faqLd, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.ui.home, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: crumbName, item: `${ORIGIN}${url}` }] }],
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(crumbName)}</span></nav>
+<section class="hero"><h1>${esc(sv.h1)}</h1><p>${esc(sv.intro)}</p></section>
+${maker(type)}${info(type)}${ivJs}` }));
+    page(`${l.base}${V.hub.slug}.html`, V.hub, "wedding", V.nav);
+    for (const [k, t] of Object.entries(V.types)) page(`${l.base}${t.slug}.html`, t.seo, k, t.seo.h1);
+    const vu = `${l.base}i.html`;
+    write(vu, layout(lk, { url: vu, title: `${Lv.inviteFor} | ${l.name}`, desc: V.hub.desc, noindex: true, extra: ivData,
+      body: `<section class="iv" data-inv-view>
+<div class="gate" role="button" tabindex="0" aria-label="${esc(Lv.tap)}"><div class="door l"></div><div class="door r"></div><div class="gate-seal"><b></b></div><div class="gate-cap"><span class="gate-ttl"></span><small>${esc(Lv.tap)}</small></div></div>
+<article class="ivc" hidden></article>
+<a class="mk-save iv-own" hidden href="${l.base}${V.hub.slug}.html">${I.env}<span>${esc(Lv.makeOwn)}</span></a>
+<p class="cbad iv-bad" hidden>${esc(Lv.invalid)} <a href="${l.base}${V.hub.slug}.html">${esc(Lv.makeOwn)}</a></p>
+</section>${ivJs}` }));
   }
 
   // بطاقة برابط + الاختبار
@@ -398,7 +453,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

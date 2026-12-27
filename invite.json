@@ -1,0 +1,653 @@
+{
+ "ar": {
+  "nav": "دعوة إلكترونية",
+  "hub": {
+   "slug": "invitation",
+   "title": "دعوة إلكترونية مجانية برابط: زفاف، خطوبة، عيد ميلاد",
+   "h1": "اصنع دعوة إلكترونية برابط",
+   "desc": "اصنع دعوة إلكترونية متحركة مجانًا لحفل زفاف أو خطوبة أو عيد ميلاد أو إفطار، فيها التاريخ والمكان وعدّاد تنازلي وتأكيد الحضور بالواتساب، وأرسلها رابطًا.",
+   "intro": "اختر المناسبة، اكتب الأسماء والتاريخ والمكان، وخذ رابطًا ترسله بالواتساب. حين يفتحه الضيف تنفتح له بوابة مزخرفة، ثم تظهر الدعوة بعدّاد تنازلي وزر للخريطة وزر لتأكيد الحضور."
+  },
+  "l": {
+   "type": "نوع المناسبة",
+   "n1": "الاسم",
+   "host": "سطر الدعوة",
+   "date": "التاريخ",
+   "time": "الساعة",
+   "venue": "المكان (اسم القاعة أو العنوان)",
+   "map": "رابط الموقع على خرائط Google (اختياري)",
+   "msg": "نص الدعوة",
+   "phone": "رقم واتساب لتأكيد الحضور (اختياري)",
+   "phonePh": "مثلًا: 905xxxxxxxxx",
+   "photo": "رابط صورة (اختياري)",
+   "photoPh": "https://…",
+   "make": "أنشئ رابط الدعوة",
+   "ready": "رابط الدعوة جاهز",
+   "copy": "نسخ الرابط",
+   "copied": "تم نسخ الرابط",
+   "send": "أرسل بالواتساب",
+   "openIt": "افتح الدعوة",
+   "preview": "معاينة",
+   "share": "يسعدنا حضورك 💌 افتح الدعوة:",
+   "tap": "اضغط لفتح الدعوة",
+   "need": "اكتب الاسم والتاريخ أولًا",
+   "days": "يوم",
+   "hours": "ساعة",
+   "mins": "دقيقة",
+   "secs": "ثانية",
+   "left": "باقي على الموعد",
+   "today": "اليوم هو اليوم الموعود 🎉",
+   "past": "انتهت المناسبة، شكرًا لكل من حضر 🤍",
+   "at": "الساعة",
+   "mapBtn": "الخريطة",
+   "cal": "أضف للتقويم",
+   "yes": "سأحضر",
+   "no": "أعتذر",
+   "yesMsg": "أؤكد حضوري للدعوة 🤍",
+   "noMsg": "أعتذر عن الحضور، مع خالص الأمنيات 🤍",
+   "shareBtn": "مشاركة الدعوة",
+   "makeOwn": "اصنع دعوتك",
+   "invalid": "رابط الدعوة ناقص أو قديم.",
+   "inviteFor": "دعوة",
+   "optional": "خيارات إضافية",
+   "hijri": true,
+   "stepsH": "كيف تعمل الدعوة؟",
+   "steps": [
+    "اختر نوع المناسبة واكتب الأسماء والتاريخ والساعة والمكان.",
+    "اضغط «أنشئ رابط الدعوة» وانسخ الرابط أو أرسله مباشرة بالواتساب.",
+    "يفتح الضيف الرابط فتنفتح البوابة وتظهر الدعوة مع عدّاد تنازلي وزر الخريطة وتأكيد الحضور."
+   ],
+   "faqH": "أسئلة شائعة",
+   "faq": [
+    [
+     "هل الدعوة مجانية؟",
+     "نعم، مجانية بالكامل وبدون تسجيل."
+    ],
+    [
+     "أين تُحفظ بيانات الدعوة؟",
+     "تُحفظ داخل الرابط نفسه فقط، ولا تُرسل إلى خوادمنا، لذلك لا يرى الدعوة إلا من معه الرابط."
+    ],
+    [
+     "كيف يؤكد الضيوف الحضور؟",
+     "إذا كتبت رقم واتساب، يظهر للضيف زرّا «سأحضر» و«أعتذر» فتصلك رسالة منه مباشرة."
+    ],
+    [
+     "هل أستطيع تعديل الدعوة بعد إرسالها؟",
+     "الرابط ثابت، فإن عدّلت شيئًا أنشئ رابطًا جديدًا وأرسله."
+    ]
+   ]
+  },
+  "types": {
+   "wedding": {
+    "label": "زفاف",
+    "slug": "invitation-wedding",
+    "title": "دعوة زفاف",
+    "n1": "اسم العريس",
+    "n2": "اسم العروس",
+    "top": "﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا﴾",
+    "host": "يتشرّف آلُ … بدعوتكم لحضور حفل زفاف",
+    "msg": "بقلوبٍ ملؤها الفرح، نتشرّف بدعوتكم لمشاركتنا فرحتنا، وحضوركم يزيدنا سرورًا وبهجة.",
+    "pt": "petal",
+    "seo": {
+     "title": "دعوة زفاف إلكترونية مجانية برابط متحرك",
+     "h1": "دعوة زفاف إلكترونية",
+     "desc": "اصنع دعوة زفاف إلكترونية متحركة مجانًا باسم العريس والعروس، مع التاريخ الهجري والميلادي وعدّاد تنازلي وخريطة القاعة وتأكيد الحضور بالواتساب.",
+     "intro": "دعوة عرس أنيقة تُفتح ببوابة مزخرفة وتتساقط فيها بتلات الورد، فيها الآية الكريمة واسما العروسين والتاريخ والقاعة، وترسلها لكل ضيوفك برابط واحد."
+    }
+   },
+   "engagement": {
+    "label": "خطوبة",
+    "slug": "invitation-engagement",
+    "title": "دعوة خطوبة",
+    "n1": "اسم الخاطب",
+    "n2": "اسم المخطوبة",
+    "top": "بسم الله الرحمن الرحيم",
+    "host": "يسعدنا دعوتكم لحضور حفل خطوبة",
+    "msg": "بفرحٍ كبير، ندعوكم لمشاركتنا أجمل البدايات، ونتشرّف بحضوركم.",
+    "pt": "petal",
+    "seo": {
+     "title": "دعوة خطوبة إلكترونية مجانية برابط",
+     "h1": "دعوة خطوبة إلكترونية",
+     "desc": "اصنع دعوة خطوبة إلكترونية متحركة مجانًا بالأسماء والتاريخ والمكان، مع عدّاد تنازلي وتأكيد الحضور بالواتساب.",
+     "intro": "دعوة خطوبة ناعمة ترسلها للأهل والأصدقاء برابط، فيها الاسمان والموعد والمكان."
+    }
+   },
+   "henna": {
+    "label": "حنّة",
+    "slug": "invitation-henna",
+    "title": "دعوة ليلة الحنّة",
+    "n1": "اسم العروس",
+    "n2": "",
+    "top": "",
+    "host": "تتشرّف عائلة … بدعوتكم لحضور ليلة حنّة",
+    "msg": "ليلةٌ من الفرح والأغاني والحنّاء، ولا يكتمل جمالها إلا بوجودكم.",
+    "pt": "henna",
+    "seo": {
+     "title": "دعوة حنة إلكترونية مجانية برابط",
+     "h1": "دعوة ليلة الحنّة",
+     "desc": "اصنع دعوة ليلة حنة إلكترونية متحركة باسم العروس، مع التاريخ والمكان وعدّاد تنازلي، وأرسلها بالواتساب مجانًا.",
+     "intro": "دعوة حنّة بألوان الحنّاء والذهب، ترسلها للصديقات والأهل برابط واحد."
+    }
+   },
+   "birthday": {
+    "label": "عيد ميلاد",
+    "slug": "invitation-birthday",
+    "title": "دعوة عيد ميلاد",
+    "n1": "اسم صاحب العيد",
+    "n2": "",
+    "top": "",
+    "host": "أنت مدعو لحفلة عيد ميلاد",
+    "msg": "تعال نحتفل سوا بالكيك والضحك والذكريات الحلوة، وجودك أحلى هدية!",
+    "pt": "party",
+    "seo": {
+     "title": "دعوة عيد ميلاد إلكترونية مجانية برابط",
+     "h1": "دعوة عيد ميلاد إلكترونية",
+     "desc": "اصنع دعوة عيد ميلاد إلكترونية متحركة للأطفال والكبار مجانًا، مع البالونات والتاريخ والمكان وعدّاد تنازلي وتأكيد الحضور.",
+     "intro": "دعوة حفلة عيد ميلاد مرحة تتطاير فيها البالونات، تصلح للأطفال والكبار."
+    }
+   },
+   "graduation": {
+    "label": "تخرج",
+    "slug": "invitation-graduation",
+    "title": "دعوة حفل تخرج",
+    "n1": "اسم الخريج/ة",
+    "n2": "",
+    "top": "",
+    "host": "يسعدنا دعوتكم لمشاركتنا فرحة تخرج",
+    "msg": "سنواتٌ من التعب انتهت بفرحة، ونحب أن تكونوا معنا في هذا اليوم.",
+    "pt": "grad",
+    "seo": {
+     "title": "دعوة حفل تخرج إلكترونية مجانية برابط",
+     "h1": "دعوة حفل تخرج إلكترونية",
+     "desc": "اصنع دعوة حفل تخرج إلكترونية متحركة مجانًا باسم الخريج، مع الموعد والمكان وعدّاد تنازلي وتأكيد الحضور بالواتساب.",
+     "intro": "دعوة تخرج أنيقة بالأسود والذهبي، ترسلها لعائلتك وأصدقائك برابط."
+    }
+   },
+   "iftar": {
+    "label": "إفطار",
+    "slug": "invitation-iftar",
+    "title": "دعوة إفطار رمضاني",
+    "n1": "اسم الداعي (مثلًا: عائلة …)",
+    "n2": "",
+    "top": "رمضان كريم",
+    "host": "يسعدنا دعوتكم لمائدة إفطار رمضاني",
+    "msg": "على مائدة رمضان يحلو اللقاء، نتشرّف بدعوتكم للإفطار معنا، تقبّل الله صيامكم.",
+    "pt": "ramadan",
+    "seo": {
+     "title": "دعوة إفطار رمضاني إلكترونية مجانية برابط",
+     "h1": "دعوة إفطار رمضان",
+     "desc": "اصنع دعوة إفطار رمضاني إلكترونية متحركة بالفوانيس والهلال مجانًا، مع موعد الإفطار والمكان وتأكيد الحضور بالواتساب.",
+     "intro": "دعوة إفطار بالفوانيس والنجوم، ترسلها للأهل والأصدقاء والزملاء برابط."
+    }
+   },
+   "baby": {
+    "label": "مولود",
+    "slug": "invitation-baby",
+    "title": "دعوة استقبال مولود",
+    "n1": "اسم المولود/ة",
+    "n2": "",
+    "top": "بسم الله الرحمن الرحيم",
+    "host": "رزقنا الله بمولودٍ جديد، ويسعدنا دعوتكم لحفل استقبال",
+    "msg": "فرحتنا اكتملت بقدوم صغيرنا، ونحب أن نشارككم الفرحة ونسمع دعواتكم له.",
+    "pt": "baby",
+    "seo": {
+     "title": "دعوة عقيقة واستقبال مولود إلكترونية مجانية",
+     "h1": "دعوة عقيقة واستقبال مولود",
+     "desc": "اصنع دعوة عقيقة أو استقبال مولود إلكترونية متحركة باسم المولود مجانًا، مع الموعد والمكان وتأكيد الحضور بالواتساب.",
+     "intro": "دعوة ناعمة لاستقبال المولود أو العقيقة، ترسلها للأهل والأحباب برابط."
+    }
+   },
+   "party": {
+    "label": "حفلة",
+    "slug": "invitation-party",
+    "title": "دعوة",
+    "n1": "عنوان المناسبة",
+    "n2": "",
+    "top": "",
+    "host": "يسعدنا دعوتكم لحضور",
+    "msg": "نتشرّف بحضوركم ومشاركتكم لنا هذه المناسبة.",
+    "pt": "confetti",
+    "seo": {
+     "title": "دعوة حفلة أو مناسبة إلكترونية مجانية برابط",
+     "h1": "دعوة لأي مناسبة",
+     "desc": "اصنع دعوة إلكترونية متحركة لأي حفلة أو مناسبة أو اجتماع مجانًا، مع التاريخ والمكان وعدّاد تنازلي وتأكيد الحضور.",
+     "intro": "دعوة عامة لأي مناسبة: افتتاح، عزيمة، لقاء عائلي، أو حفلة أصدقاء."
+    }
+   }
+  }
+ },
+ "tr": {
+  "nav": "Davetiye",
+  "hub": {
+   "slug": "davetiye",
+   "title": "Ücretsiz Dijital Davetiye: Linkle Gönder",
+   "h1": "Dijital davetiye oluştur",
+   "desc": "Düğün, nişan, kına, doğum günü, sünnet ve iftar için ücretsiz hareketli dijital davetiye oluştur. Tarih, yer, geri sayım ve WhatsApp ile katılım onayı.",
+   "intro": "Etkinliği seç, isimleri, tarihi ve yeri yaz; WhatsApp'tan göndereceğin bir link al. Misafir linki açınca süslü bir kapı açılır ve davetiye geri sayım, harita ve katılım butonlarıyla görünür."
+  },
+  "l": {
+   "type": "Etkinlik türü",
+   "n1": "İsim",
+   "host": "Davet cümlesi",
+   "date": "Tarih",
+   "time": "Saat",
+   "venue": "Yer (salon adı veya adres)",
+   "map": "Google Haritalar linki (isteğe bağlı)",
+   "msg": "Davet metni",
+   "phone": "Katılım onayı için WhatsApp numarası (isteğe bağlı)",
+   "phonePh": "ör. 905xxxxxxxxx",
+   "photo": "Fotoğraf linki (isteğe bağlı)",
+   "photoPh": "https://…",
+   "make": "Davetiye linkini oluştur",
+   "ready": "Davetiye linki hazır",
+   "copy": "Linki kopyala",
+   "copied": "Link kopyalandı",
+   "send": "WhatsApp'tan gönder",
+   "openIt": "Davetiyeyi aç",
+   "preview": "Önizleme",
+   "share": "Seni de aramızda görmek isteriz 💌 Davetiyeyi aç:",
+   "tap": "Davetiyeyi açmak için dokun",
+   "need": "Önce isim ve tarihi yaz",
+   "days": "gün",
+   "hours": "saat",
+   "mins": "dakika",
+   "secs": "saniye",
+   "left": "Kalan süre",
+   "today": "Beklenen gün bugün 🎉",
+   "past": "Etkinlik sona erdi, katılan herkese teşekkürler 🤍",
+   "at": "Saat",
+   "mapBtn": "Harita",
+   "cal": "Takvime ekle",
+   "yes": "Katılacağım",
+   "no": "Katılamıyorum",
+   "yesMsg": "Davetinize katılacağımı bildirmek isterim 🤍",
+   "noMsg": "Maalesef katılamıyorum, şimdiden çok mutluluklar 🤍",
+   "shareBtn": "Davetiyeyi paylaş",
+   "makeOwn": "Davetiyeni oluştur",
+   "invalid": "Davetiye linki eksik veya eski.",
+   "inviteFor": "Davetiye",
+   "optional": "Ek seçenekler",
+   "hijri": false,
+   "stepsH": "Nasıl çalışır?",
+   "steps": [
+    "Etkinlik türünü seç; isimleri, tarihi, saati ve yeri yaz.",
+    "\"Davetiye linkini oluştur\"a bas, linki kopyala ya da doğrudan WhatsApp'tan gönder.",
+    "Misafir linki açınca kapı açılır; davetiye geri sayım, harita ve katılım onayıyla görünür."
+   ],
+   "faqH": "Sık sorulan sorular",
+   "faq": [
+    [
+     "Davetiye ücretsiz mi?",
+     "Evet, tamamen ücretsiz ve üyelik gerektirmez."
+    ],
+    [
+     "Bilgiler nerede saklanıyor?",
+     "Bilgiler yalnızca linkin içinde saklanır, sunucularımıza gönderilmez; davetiyeyi sadece linke sahip olanlar görür."
+    ],
+    [
+     "Misafirler katılımı nasıl onaylar?",
+     "WhatsApp numaranı yazarsan misafire \"Katılacağım\" ve \"Katılamıyorum\" butonları çıkar; mesaj doğrudan sana gelir."
+    ],
+    [
+     "Gönderdikten sonra değiştirebilir miyim?",
+     "Link sabittir; bir şeyi değiştirirsen yeni link oluşturup gönder."
+    ]
+   ]
+  },
+  "types": {
+   "wedding": {
+    "label": "Düğün",
+    "slug": "dugun-davetiyesi",
+    "title": "Düğün Davetiyesi",
+    "n1": "Damadın adı",
+    "n2": "Gelinin adı",
+    "top": "",
+    "host": "… aileleri olarak, çocuklarımızın düğün törenine sizleri de davet ediyoruz",
+    "msg": "Bu mutlu günümüzde sizleri de aramızda görmekten onur duyarız.",
+    "pt": "petal",
+    "seo": {
+     "title": "Dijital Düğün Davetiyesi: Ücretsiz, Hareketli, Linkle",
+     "h1": "Dijital düğün davetiyesi",
+     "desc": "Ücretsiz hareketli dijital düğün davetiyesi oluştur: gelin ve damat adı, tarih, salon, geri sayım, harita ve WhatsApp ile LCV.",
+     "intro": "Süslü kapısı açılan, gül yaprakları dökülen zarif bir düğün davetiyesi. Tek linkle tüm misafirlerine gönder."
+    }
+   },
+   "engagement": {
+    "label": "Nişan",
+    "slug": "nisan-davetiyesi",
+    "title": "Nişan Davetiyesi",
+    "n1": "Damat adayının adı",
+    "n2": "Gelin adayının adı",
+    "top": "",
+    "host": "Nişan törenimize sizleri de bekliyoruz",
+    "msg": "Yeni bir başlangıcın ilk adımında sizi de yanımızda görmek isteriz.",
+    "pt": "petal",
+    "seo": {
+     "title": "Dijital Nişan Davetiyesi: Ücretsiz ve Linkle",
+     "h1": "Dijital nişan davetiyesi",
+     "desc": "Ücretsiz hareketli dijital nişan davetiyesi oluştur; isimler, tarih, yer, geri sayım ve WhatsApp ile katılım onayı.",
+     "intro": "Aileye ve arkadaşlara tek linkle gönderebileceğin zarif bir nişan davetiyesi."
+    }
+   },
+   "henna": {
+    "label": "Kına",
+    "slug": "kina-gecesi-davetiyesi",
+    "title": "Kına Gecesi Davetiyesi",
+    "n1": "Gelinin adı",
+    "n2": "",
+    "top": "",
+    "host": "Kızımızın kına gecesine sizleri de davet ediyoruz",
+    "msg": "Türküler, kınalar ve kahkahalarla dolu bir gece; sizsiz eksik kalır.",
+    "pt": "henna",
+    "seo": {
+     "title": "Dijital Kına Gecesi Davetiyesi: Ücretsiz",
+     "h1": "Kına gecesi davetiyesi",
+     "desc": "Ücretsiz hareketli dijital kına gecesi davetiyesi oluştur: gelinin adı, tarih, yer ve geri sayım. WhatsApp'tan gönder.",
+     "intro": "Kına kırmızısı ve altın renklerinde, linkle gönderilen bir kına gecesi davetiyesi."
+    }
+   },
+   "birthday": {
+    "label": "Doğum günü",
+    "slug": "dogum-gunu-davetiyesi",
+    "title": "Doğum Günü Davetiyesi",
+    "n1": "Doğum günü olanın adı",
+    "n2": "",
+    "top": "",
+    "host": "Doğum günü partisine davetlisin!",
+    "msg": "Pasta, kahkaha ve güzel anılar için seni de bekliyoruz. En güzel hediye senin gelmen!",
+    "pt": "party",
+    "seo": {
+     "title": "Dijital Doğum Günü Davetiyesi: Ücretsiz, Hareketli",
+     "h1": "Dijital doğum günü davetiyesi",
+     "desc": "Çocuklar ve yetişkinler için ücretsiz hareketli doğum günü davetiyesi: balonlar, tarih, yer, geri sayım ve katılım onayı.",
+     "intro": "Balonların uçuştuğu eğlenceli bir doğum günü davetiyesi; çocuk partileri için de ideal."
+    }
+   },
+   "graduation": {
+    "label": "Mezuniyet",
+    "slug": "mezuniyet-davetiyesi",
+    "title": "Mezuniyet Davetiyesi",
+    "n1": "Mezunun adı",
+    "n2": "",
+    "top": "",
+    "host": "Mezuniyet sevincimizi paylaşmaya davetlisiniz",
+    "msg": "Yılların emeği bugün sevince dönüştü; bu günde yanımızda olmanızı isteriz.",
+    "pt": "grad",
+    "seo": {
+     "title": "Dijital Mezuniyet Davetiyesi: Ücretsiz ve Linkle",
+     "h1": "Dijital mezuniyet davetiyesi",
+     "desc": "Ücretsiz hareketli mezuniyet töreni davetiyesi oluştur; isim, tarih, yer, geri sayım ve WhatsApp ile katılım onayı.",
+     "intro": "Siyah ve altın tonlarında şık bir mezuniyet davetiyesi."
+    }
+   },
+   "iftar": {
+    "label": "İftar",
+    "slug": "iftar-davetiyesi",
+    "title": "İftar Davetiyesi",
+    "n1": "Davet eden (ör. … ailesi)",
+    "n2": "",
+    "top": "Hayırlı Ramazanlar",
+    "host": "İftar sofrasında sizleri de aramızda görmek isteriz",
+    "msg": "Ramazan sofrası paylaştıkça bereketlenir; iftarımıza buyurun. Oruçlarınız kabul olsun.",
+    "pt": "ramadan",
+    "seo": {
+     "title": "Dijital İftar Davetiyesi: Ücretsiz ve Linkle",
+     "h1": "İftar davetiyesi",
+     "desc": "Ücretsiz hareketli iftar davetiyesi oluştur: fenerler ve hilal, iftar saati, yer ve WhatsApp ile katılım onayı.",
+     "intro": "Fenerli, yıldızlı bir iftar davetiyesi; aileye, dostlara ve iş arkadaşlarına gönder."
+    }
+   },
+   "baby": {
+    "label": "Bebek",
+    "slug": "bebek-mevludu-davetiyesi",
+    "title": "Bebek Mevlüdü Davetiyesi",
+    "n1": "Bebeğin adı",
+    "n2": "",
+    "top": "",
+    "host": "Bebeğimiz için düzenlediğimiz mevlüde sizleri de davet ediyoruz",
+    "msg": "Mutluluğumuzu sizinle paylaşmak ve dualarınızı almak isteriz.",
+    "pt": "baby",
+    "seo": {
+     "title": "Dijital Bebek Mevlüdü ve Diş Buğdayı Davetiyesi",
+     "h1": "Bebek mevlüdü davetiyesi",
+     "desc": "Bebek mevlüdü, diş buğdayı veya baby shower için ücretsiz hareketli dijital davetiye; tarih, yer ve WhatsApp ile katılım onayı.",
+     "intro": "Bebek mevlüdü, diş buğdayı ya da hoş geldin bebek partisi için yumuşak renkli bir davetiye."
+    }
+   },
+   "party": {
+    "label": "Etkinlik",
+    "slug": "parti-davetiyesi",
+    "title": "Davetiye",
+    "n1": "Etkinliğin adı",
+    "n2": "",
+    "top": "",
+    "host": "Sizleri de aramızda görmek isteriz",
+    "msg": "Bu özel günümüzde katılımınız bizi mutlu edecektir.",
+    "pt": "confetti",
+    "seo": {
+     "title": "Dijital Parti ve Etkinlik Davetiyesi: Ücretsiz",
+     "h1": "Her etkinlik için davetiye",
+     "desc": "Her türlü parti, açılış ve toplantı için ücretsiz hareketli dijital davetiye; tarih, yer, geri sayım ve katılım onayı.",
+     "intro": "Açılış, aile toplantısı, sünnet ya da arkadaş partisi; her etkinlik için linkle davetiye."
+    }
+   }
+  }
+ },
+ "en": {
+  "nav": "Invitations",
+  "hub": {
+   "slug": "invitation",
+   "title": "Free Online Invitation Maker: Send by Link",
+   "h1": "Create an online invitation",
+   "desc": "Make a free animated online invitation for a wedding, engagement, birthday, graduation or iftar, with date, venue, a live countdown and WhatsApp RSVP. Send it as a link.",
+   "intro": "Pick the occasion, add the names, date and place, and get a link to send on WhatsApp. When guests open it, an ornate gate swings open and the invitation appears with a countdown, a map button and RSVP."
+  },
+  "l": {
+   "type": "Occasion",
+   "n1": "Name",
+   "host": "Invitation line",
+   "date": "Date",
+   "time": "Time",
+   "venue": "Venue (hall name or address)",
+   "map": "Google Maps link (optional)",
+   "msg": "Invitation text",
+   "phone": "WhatsApp number for RSVP (optional)",
+   "phonePh": "e.g. 905xxxxxxxxx",
+   "photo": "Photo link (optional)",
+   "photoPh": "https://…",
+   "make": "Create invitation link",
+   "ready": "Your invitation link is ready",
+   "copy": "Copy link",
+   "copied": "Link copied",
+   "send": "Send on WhatsApp",
+   "openIt": "Open invitation",
+   "preview": "Preview",
+   "share": "You're invited 💌 Open the invitation:",
+   "tap": "Tap to open your invitation",
+   "need": "Add the name and date first",
+   "days": "days",
+   "hours": "hrs",
+   "mins": "min",
+   "secs": "sec",
+   "left": "Counting down",
+   "today": "The big day is today 🎉",
+   "past": "This event has ended. Thank you to everyone who came 🤍",
+   "at": "at",
+   "mapBtn": "Map",
+   "cal": "Add to calendar",
+   "yes": "I'll be there",
+   "no": "Can't make it",
+   "yesMsg": "I'm happy to confirm I'll attend 🤍",
+   "noMsg": "Sorry, I can't make it. Wishing you a wonderful day 🤍",
+   "shareBtn": "Share invitation",
+   "makeOwn": "Make your own",
+   "invalid": "This invitation link is incomplete or old.",
+   "inviteFor": "Invitation",
+   "optional": "More options",
+   "hijri": false,
+   "stepsH": "How it works",
+   "steps": [
+    "Choose the occasion and add the names, date, time and venue.",
+    "Tap \"Create invitation link\", then copy it or send it straight to WhatsApp.",
+    "Guests open the link, the gate opens and the invitation appears with a countdown, map and RSVP."
+   ],
+   "faqH": "FAQ",
+   "faq": [
+    [
+     "Is it free?",
+     "Yes, completely free with no sign-up."
+    ],
+    [
+     "Where is my data stored?",
+     "Only inside the link itself. Nothing is sent to our servers, so only people with the link can see the invitation."
+    ],
+    [
+     "How do guests RSVP?",
+     "If you add a WhatsApp number, guests see \"I'll be there\" and \"Can't make it\" buttons that message you directly."
+    ],
+    [
+     "Can I edit it after sending?",
+     "The link is fixed. If you change something, create a new link and send it."
+    ]
+   ]
+  },
+  "types": {
+   "wedding": {
+    "label": "Wedding",
+    "slug": "invitation-wedding",
+    "title": "Wedding Invitation",
+    "n1": "Groom's name",
+    "n2": "Bride's name",
+    "top": "",
+    "host": "Together with their families, invite you to celebrate their wedding",
+    "msg": "Join us as we begin our forever. Your presence would mean the world to us.",
+    "pt": "petal",
+    "seo": {
+     "title": "Free Online Wedding Invitation: Animated, Sent by Link",
+     "h1": "Online wedding invitation",
+     "desc": "Create a free animated online wedding invitation with names, date, venue, live countdown, map and WhatsApp RSVP.",
+     "intro": "An elegant wedding invitation that opens through an ornate gate with falling petals. Send it to every guest with one link."
+    }
+   },
+   "engagement": {
+    "label": "Engagement",
+    "slug": "invitation-engagement",
+    "title": "Engagement Party",
+    "n1": "First name",
+    "n2": "Second name",
+    "top": "",
+    "host": "Please join us to celebrate the engagement of",
+    "msg": "We said yes! Come celebrate the start of our story with us.",
+    "pt": "petal",
+    "seo": {
+     "title": "Free Online Engagement Invitation by Link",
+     "h1": "Online engagement invitation",
+     "desc": "Make a free animated engagement party invitation with names, date, venue, countdown and WhatsApp RSVP.",
+     "intro": "A soft, elegant engagement invitation to send to family and friends by link."
+    }
+   },
+   "henna": {
+    "label": "Henna night",
+    "slug": "invitation-henna",
+    "title": "Henna Night",
+    "n1": "Bride's name",
+    "n2": "",
+    "top": "",
+    "host": "You're warmly invited to the henna night of",
+    "msg": "An evening of music, henna and laughter. It won't be complete without you.",
+    "pt": "henna",
+    "seo": {
+     "title": "Free Online Henna Night Invitation",
+     "h1": "Henna night invitation",
+     "desc": "Create a free animated henna night invitation with the bride's name, date, venue and countdown. Send it on WhatsApp.",
+     "intro": "A henna-red and gold invitation for the bride's henna night."
+    }
+   },
+   "birthday": {
+    "label": "Birthday",
+    "slug": "invitation-birthday",
+    "title": "Birthday Party",
+    "n1": "Birthday person's name",
+    "n2": "",
+    "top": "",
+    "host": "You're invited to the birthday party of",
+    "msg": "Cake, laughs and good memories. The best gift is you being there!",
+    "pt": "party",
+    "seo": {
+     "title": "Free Online Birthday Invitation: Animated, by Link",
+     "h1": "Online birthday invitation",
+     "desc": "Make a free animated birthday party invitation for kids or adults, with balloons, date, venue, countdown and RSVP.",
+     "intro": "A fun birthday invitation with floating balloons, great for kids' parties too."
+    }
+   },
+   "graduation": {
+    "label": "Graduation",
+    "slug": "invitation-graduation",
+    "title": "Graduation Party",
+    "n1": "Graduate's name",
+    "n2": "",
+    "top": "",
+    "host": "Please join us in celebrating the graduation of",
+    "msg": "Years of hard work, one proud day. We'd love you to be there.",
+    "pt": "grad",
+    "seo": {
+     "title": "Free Online Graduation Party Invitation",
+     "h1": "Online graduation invitation",
+     "desc": "Create a free animated graduation party invitation with name, date, venue, countdown and WhatsApp RSVP.",
+     "intro": "A sleek black and gold graduation invitation."
+    }
+   },
+   "iftar": {
+    "label": "Iftar",
+    "slug": "invitation-iftar",
+    "title": "Iftar Invitation",
+    "n1": "Host (e.g. The … family)",
+    "n2": "",
+    "top": "Ramadan Mubarak",
+    "host": "warmly invite you to break the fast together",
+    "msg": "Ramadan tables are better shared. Join us for iftar, and may your fasts be accepted.",
+    "pt": "ramadan",
+    "seo": {
+     "title": "Free Online Iftar Invitation by Link",
+     "h1": "Iftar invitation",
+     "desc": "Make a free animated iftar invitation with lanterns and crescent, iftar time, venue and WhatsApp RSVP.",
+     "intro": "A lantern-lit iftar invitation to send to family, friends and colleagues."
+    }
+   },
+   "baby": {
+    "label": "Baby",
+    "slug": "invitation-baby",
+    "title": "Baby Celebration",
+    "n1": "Baby's name",
+    "n2": "",
+    "top": "",
+    "host": "Please join us to welcome our little one",
+    "msg": "Our hearts are full. Come share our joy and meet the newest member of the family.",
+    "pt": "baby",
+    "seo": {
+     "title": "Free Online Baby Shower and Aqiqah Invitation",
+     "h1": "Baby shower and aqiqah invitation",
+     "desc": "Create a free animated baby shower or aqiqah invitation with the baby's name, date, venue and WhatsApp RSVP.",
+     "intro": "A soft invitation for a baby shower, welcome party or aqiqah."
+    }
+   },
+   "party": {
+    "label": "Event",
+    "slug": "invitation-party",
+    "title": "You're Invited",
+    "n1": "Event name",
+    "n2": "",
+    "top": "",
+    "host": "We'd love to see you at",
+    "msg": "Your presence would make this occasion even more special.",
+    "pt": "confetti",
+    "seo": {
+     "title": "Free Online Party and Event Invitation",
+     "h1": "Invitation for any event",
+     "desc": "Make a free animated invitation for any party, opening or gathering, with date, venue, countdown and RSVP.",
+     "intro": "An invitation for any occasion: an opening, a family gathering or a party with friends."
+    }
+   }
+  }
+ }
+}

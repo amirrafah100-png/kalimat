@@ -392,3 +392,73 @@ canvas.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 .ivinfo details p{margin:6px 0 0;color:var(--muted)}
 .ivlinks{display:flex;flex-wrap:wrap;gap:8px}
 .ivlinks a{padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px}
+
+/* ===== الهيدر الجديد، القائمة، والرئيسية ===== */
+.top-in{gap:8px}
+.hbtn{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:11px;border:1px solid rgba(239,232,214,.14);background:rgba(239,232,214,.06);color:var(--nightInk);cursor:pointer;padding:0}
+.hbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hbtn:hover{background:rgba(239,232,214,.12)}
+.hbtn:focus-visible,.lsel summary:focus-visible{outline:2px solid var(--goldL);outline-offset:2px}
+.hact{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.hact .tash span{display:none}
+@media (min-width:600px){.hact .tash span{display:inline}}
+.lsel{position:relative}
+.lsel summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px;border-radius:11px;border:1px solid rgba(239,232,214,.14);background:rgba(239,232,214,.06);color:var(--nightInk);font:500 13px var(--ui);cursor:pointer}
+.lsel summary::-webkit-details-marker{display:none}
+.lsel summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media (max-width:420px){.lsel summary span{display:none}.lsel summary{width:40px;padding:0;justify-content:center}}
+.lsel .langs{position:absolute;inset-inline-end:0;top:46px;z-index:30;display:flex;flex-direction:column;gap:2px;min-width:150px;margin:0;padding:6px;border-radius:12px;background:var(--night);border:1px solid rgba(217,178,90,.25);box-shadow:0 20px 40px -16px rgba(0,0,0,.6);font-size:14px}
+.lsel .langs a{padding:9px 12px}
+.mark span{white-space:nowrap}
+.bar a{font-size:13.5px;padding:7px 12px}
+.bar .pt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar .pt[aria-current]{background:var(--goldL);color:var(--night2)}
+/* القائمة الجانبية */
+html.noscroll{overflow:hidden}
+.menu{margin:0;margin-inline-start:auto;width:min(420px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;background:var(--paper);color:var(--ink)}
+.menu::backdrop{background:rgba(8,12,22,.55);backdrop-filter:blur(2px)}
+@media (prefers-reduced-motion:no-preference){.menu[open]{animation:msl .28s cubic-bezier(.2,.9,.3,1)}@keyframes msl{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}[dir=rtl] .menu[open]{animation-name:msr}@keyframes msr{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}}
+.menu{margin-inline-start:0;margin-inline-end:auto}
+.m-in{display:flex;flex-direction:column;gap:6px;padding:0 16px 30px;min-height:100%}
+.m-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -16px 6px;padding:10px 16px;background:var(--night2);color:var(--nightInk)}
+.m-head b{font:600 17px var(--ui)}
+.menu .search{margin-top:6px}
+.menu .results{position:static;margin-top:6px;max-height:none}
+.menu h3{margin:16px 0 8px;font:600 13px var(--ui);color:var(--muted);letter-spacing:.02em}
+.mtools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt{display:flex;align-items:center;gap:9px;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 14px/1.35 var(--ui)}
+.mt svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mchips{display:flex;flex-wrap:wrap;gap:7px}
+.mchips a{text-decoration:none;padding:7px 12px;border-radius:999px;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--c1,var(--goldL))}
+.mlangs{display:flex;flex-wrap:wrap;gap:8px}
+.mlangs a{text-decoration:none;padding:8px 14px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
+.mlangs a[aria-current]{background:var(--night);color:var(--goldL);border-color:var(--night)}
+/* نتائج البحث: الأقسام أولًا */
+.results a.rpg{display:flex;align-items:center;gap:8px;background:var(--goldBg)}
+.results a.rpg b{font:600 15px/1.5 var(--ui);display:inline}
+.results a.rpg small{flex:none;padding:2px 8px;border-radius:6px;background:var(--night);color:var(--goldL);font-size:11px}
+/* الرئيسية */
+.pop{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;font-size:13px;color:var(--nightSoft)}
+.pop a{text-decoration:none;color:var(--nightInk);padding:6px 11px;border-radius:999px;background:rgba(239,232,214,.08);border:1px solid rgba(239,232,214,.16)}
+.pop a:hover{background:rgba(217,178,90,.18);color:var(--goldL)}
+.intents{margin-top:26px}
+.intents h2{font:600 19px/1.3 var(--ui);margin:0 0 12px}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:760px){.igrid{grid-template-columns:repeat(3,1fr)}}
+.intent{display:flex;flex-direction:column;gap:4px;padding:16px 14px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.intent:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(8,12,22,.35)}
+.intent .ii{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--night);margin-bottom:6px}
+.intent .ii svg{width:22px;height:22px;fill:none;stroke:var(--goldL);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intent b{font:600 16px/1.35 var(--ui)}
+.intent small{font-size:13px;line-height:1.5;color:var(--muted)}
+.intent[data-k=inv]{background:linear-gradient(150deg,#163A30,#0B211B);color:#FCF8EE;border-color:transparent}
+.intent[data-k=inv] small{color:rgba(252,248,238,.75)}
+.intent[data-k=inv] .ii{background:rgba(232,196,106,.16)}
+/* زر للأعلى */
+.totop{position:fixed;inset-inline-end:16px;bottom:18px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--goldLine);background:var(--night);color:var(--goldL);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.totop[hidden]{display:none}
+.totop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.intro{overflow:visible}
+.intro::before{border-radius:inherit}
+.intro .results{z-index:25}

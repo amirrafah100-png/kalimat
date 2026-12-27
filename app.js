@@ -293,6 +293,20 @@
     const v = inp.value.trim().toLocaleLowerCase(); document.querySelectorAll("[data-n]").forEach((a) => { a.hidden = v && !a.dataset.n.toLocaleLowerCase().includes(v); });
   }));
 
+  // ---------- القائمة، البحث، للأعلى ----------
+  { const menu = document.getElementById("menu");
+    const openMenu = (focusSearch) => { if (!menu) return; menu.showModal(); document.documentElement.classList.add("noscroll"); if (focusSearch) setTimeout(() => menu.querySelector("[data-search] input")?.focus(), 60); };
+    document.querySelector("[data-menu]")?.addEventListener("click", () => openMenu(false));
+    document.querySelector("[data-find]")?.addEventListener("click", () => { const hs = document.querySelector(".intro [data-search] input"); if (hs) { hs.scrollIntoView({ behavior: "smooth", block: "center" }); hs.focus({ preventScroll: true }); } else openMenu(true); });
+    if (menu) {
+      menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest("[data-close]")) menu.close(); });
+      menu.addEventListener("close", () => document.documentElement.classList.remove("noscroll"));
+    }
+    const ls = document.querySelector(".lsel"); if (ls) document.addEventListener("click", (e) => { if (!ls.contains(e.target)) ls.open = false; });
+    const tt = document.querySelector("[data-totop]");
+    if (tt) { let on = false; addEventListener("scroll", () => { const s = scrollY > 900; if (s !== on) { on = s; tt.hidden = !s; } }, { passive: true }); tt.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" })); }
+  }
+
   // ---------- فهرس البحث ----------
   let IDX = null;
   const loadIdx = async () => { if (IDX) return IDX; try { IDX = await (await fetch(K.index)).json(); } catch { IDX = []; } return IDX; };
@@ -308,8 +322,10 @@
         const q = norm(inp.value.trim());
         if (q.length < 2) { out.hidden = true; return; }
         const idx = await loadIdx(); const words = q.split(/\s+/);
-        const hits = idx.filter(([t, , nav]) => { const s = norm(t + " " + nav); return words.every((w) => s.includes(w)); }).slice(0, 25);
-        out.innerHTML = hits.length ? hits.map(([t, u, nav]) => `<a href="${escH(u)}"><b>${escH(t)}</b><small>${escH(nav)}</small></a>`).join("") : `<p>${escH(K.ui.none)}</p>`;
+        const ok = ([t, , nav, , pg, x]) => { const s = norm(pg ? t + " " + x : t + " " + nav); return words.every((w) => s.includes(w)); };
+        const pages = idx.filter((x) => x[4] && ok(x)).slice(0, 6), quotes = idx.filter((x) => !x[4] && ok(x)).slice(0, 25 - pages.length);
+        const hits = pages.concat(quotes);
+        out.innerHTML = hits.length ? hits.map(([t, u, nav, , pg]) => pg ? `<a class="rpg" href="${escH(u)}"><small>${escH(nav)}</small><b>${escH(t)}</b></a>` : `<a href="${escH(u)}"><b>${escH(t)}</b><small>${escH(nav)}</small></a>`).join("") : `<p>${escH(K.ui.none)}</p>`;
         out.hidden = false;
       }, 120);
     });
@@ -318,7 +334,8 @@
 
   // ---------- عبارة اليوم (بتتغير كل يوم) ----------
   const qd = document.querySelector("[data-qotd]");
-  if (qd) loadIdx().then((idx) => {
+  if (qd) loadIdx().then((all) => {
+    const idx = all.filter((x) => !x[4]);
     if (!idx.length) return;
     const d = new Date(); const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
     const [t, u, , key] = idx[(day * 7919) % idx.length];

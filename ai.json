@@ -1,0 +1,353 @@
+{
+ "ar": {
+  "slug": "ai-writer",
+  "nav": "اكتبلي ✨",
+  "title": "اكتبلي بالذكاء الاصطناعي: رسائل وردود وشعر بلهجتك مجانًا",
+  "h1": "اكتبلي بالذكاء الاصطناعي",
+  "desc": "احكِ قصتك فيكتب لك الذكاء الاصطناعي رسالة خاصة بك، أو يقترح ردودًا على رسالة وصلتك، أو يحوّل كلامك إلى شعر، بالفصحى والشامي والخليجي والمصري والتركي، ثم يرسمها لوحة فنية.",
+  "intro": "احكِ قصتك بكلماتك، واختر اللهجة، ودع الذكاء الاصطناعي يكتب لك شيئًا لك وحدك، ثم يرسمه لوحة للحالة.",
+  "tabs": [
+   [
+    "write",
+    "اكتبلي رسالة",
+    "احكِ القصة: لمن؟ وما المناسبة؟ وأي تفصيلة مميزة…",
+    "أمي في تركيا وأنا في ألمانيا، وبكرة عيد ميلادها وصرلي سنتين ما شفتها"
+   ],
+   [
+    "reply",
+    "ساعدني بالرد",
+    "الصق الرسالة التي وصلتك هنا…",
+    "مبروك الوظيفة الجديدة، والله تستاهل كل خير"
+   ],
+   [
+    "poem",
+    "حوّل كلامي لشعر",
+    "اكتب فكرتك بكلام عادي…",
+    "اشتقت لبيت جدي وريحة الياسمين بالحارة"
+   ]
+  ],
+  "examples": {
+   "write": [
+    "زوجتي تعبت معي سنة كاملة وبدي أشكرها",
+    "صديقي مسافر بكرة وما بعرف كيف ودّعه",
+    "أبي طلع على التقاعد بعد 30 سنة شغل"
+   ],
+   "reply": [
+    "شو هالجمال الله يحفظك",
+    "أنا زعلان منك لأنك ما سألت عني",
+    "عظّم الله أجركم"
+   ],
+   "poem": [
+    "قهوة الصبح مع أمي",
+    "الغربة وصوت الأذان",
+    "حبيبتي ضحكتها بتصلّح يومي"
+   ]
+  },
+  "dialects": [
+   [
+    "fusha",
+    "فصحى"
+   ],
+   [
+    "shami",
+    "شامي"
+   ],
+   [
+    "khaleeji",
+    "خليجي"
+   ],
+   [
+    "masri",
+    "مصري"
+   ],
+   [
+    "tr",
+    "Türkçe"
+   ],
+   [
+    "en",
+    "English"
+   ]
+  ],
+  "tones": [
+   [
+    "touching",
+    "مؤثر"
+   ],
+   [
+    "romantic",
+    "رومانسي"
+   ],
+   [
+    "funny",
+    "مضحك"
+   ],
+   [
+    "formal",
+    "رسمي"
+   ],
+   [
+    "proud",
+    "فخر"
+   ]
+  ],
+  "l": {
+   "dialect": "اللهجة",
+   "tone": "الطابع",
+   "go": "اكتبلي ✨",
+   "writing": "عم يكتب لك…",
+   "drawing": "عم يرسم لوحتك… (10 ثوانٍ تقريبًا)",
+   "copy": "نسخ",
+   "copied": "تم النسخ",
+   "wa": "واتساب",
+   "draw": "ارسمها لوحة 🎨",
+   "again": "اكتبلي غيرهن",
+   "save": "حفظ الصورة",
+   "share": "مشاركة",
+   "left": "باقي لك اليوم:",
+   "limit": "وصلت للحد اليومي، ارجع بكرة 🌙",
+   "short": "اكتب جملة أوضح شوي",
+   "busy": "الضغط عالي هلق، جرّب بعد دقيقة",
+   "err": "صار خطأ، جرّب مرة تانية",
+   "blocked": "ما فينا نكتب هالطلب، جرّب شي تاني",
+   "soon": "الميزة عم تتجهز وبتشتغل قريبًا ✨",
+   "try": "جرّب:",
+   "privacy": "النص الذي تكتبه يُرسل إلى خدمة ذكاء اصطناعي (Google Gemini) لتوليد الرد فقط، فلا تكتب معلومات حساسة."
+  },
+  "defDialect": "fusha"
+ },
+ "tr": {
+  "slug": "yapay-zeka-yaz",
+  "nav": "Bana yaz ✨",
+  "title": "Yapay Zekâ ile Mesaj, Cevap ve Şiir Yaz: Ücretsiz",
+  "h1": "Yapay zekâ bana yazsın",
+  "desc": "Hikâyeni anlat; yapay zekâ sana özel bir mesaj yazsın, gelen mesaja cevap önersin ya da sözlerini şiire çevirsin. Türkçe, Arapça ve İngilizce, üstelik resim olarak.",
+  "intro": "Hikâyeni kendi kelimelerinle anlat, dili seç; yapay zekâ sadece sana özel bir şey yazsın ve onu durum için bir tabloya dönüştürsün.",
+  "tabs": [
+   [
+    "write",
+    "Mesaj yaz",
+    "Kime? Hangi vesileyle? Özel bir detay…",
+    "Annem Türkiye'de, ben Almanya'dayım; yarın doğum günü ve iki yıldır göremedim"
+   ],
+   [
+    "reply",
+    "Cevap bul",
+    "Sana gelen mesajı buraya yapıştır…",
+    "Yeni işin hayırlı olsun, sen her şeyin en güzelini hak ediyorsun"
+   ],
+   [
+    "poem",
+    "Şiire çevir",
+    "Fikrini sade cümlelerle yaz…",
+    "Dedemin evini ve bahçedeki yaseminleri özledim"
+   ]
+  ],
+  "examples": {
+   "write": [
+    "Eşim bir yıl boyunca bana çok destek oldu, teşekkür etmek istiyorum",
+    "Arkadaşım yarın yurtdışına gidiyor",
+    "Babam 30 yıl çalıştıktan sonra emekli oldu"
+   ],
+   "reply": [
+    "Maşallah çok güzel olmuşsun",
+    "Bana kırgınım çünkü hiç aramadın",
+    "Başınız sağ olsun"
+   ],
+   "poem": [
+    "Annemle sabah kahvesi",
+    "Gurbet ve ezan sesi",
+    "Sevdiğimin gülüşü günümü düzeltiyor"
+   ]
+  },
+  "dialects": [
+   [
+    "tr",
+    "Türkçe"
+   ],
+   [
+    "fusha",
+    "Arapça (Fusha)"
+   ],
+   [
+    "shami",
+    "Şam lehçesi"
+   ],
+   [
+    "khaleeji",
+    "Körfez"
+   ],
+   [
+    "masri",
+    "Mısır"
+   ],
+   [
+    "en",
+    "English"
+   ]
+  ],
+  "tones": [
+   [
+    "touching",
+    "Duygusal"
+   ],
+   [
+    "romantic",
+    "Romantik"
+   ],
+   [
+    "funny",
+    "Komik"
+   ],
+   [
+    "formal",
+    "Resmî"
+   ],
+   [
+    "proud",
+    "Gururlu"
+   ]
+  ],
+  "l": {
+   "dialect": "Dil",
+   "tone": "Ton",
+   "go": "Bana yaz ✨",
+   "writing": "Senin için yazıyor…",
+   "drawing": "Tablon çiziliyor… (yaklaşık 10 saniye)",
+   "copy": "Kopyala",
+   "copied": "Kopyalandı",
+   "wa": "WhatsApp",
+   "draw": "Tabloya çevir 🎨",
+   "again": "Başka yaz",
+   "save": "Resmi kaydet",
+   "share": "Paylaş",
+   "left": "Bugün kalan hakkın:",
+   "limit": "Günlük sınıra ulaştın, yarın tekrar gel 🌙",
+   "short": "Biraz daha açık yaz",
+   "busy": "Şu an yoğunluk var, bir dakika sonra dene",
+   "err": "Bir hata oldu, tekrar dene",
+   "blocked": "Bu isteği yazamıyoruz, başka bir şey dene",
+   "soon": "Bu özellik hazırlanıyor, yakında çalışacak ✨",
+   "try": "Dene:",
+   "privacy": "Yazdığın metin yalnızca cevap üretmek için bir yapay zekâ hizmetine (Google Gemini) gönderilir; hassas bilgi yazma."
+  },
+  "defDialect": "tr"
+ },
+ "en": {
+  "slug": "ai-writer",
+  "nav": "Write for me ✨",
+  "title": "AI Writer: Personal Messages, Replies and Poems, Free",
+  "h1": "Let AI write it for you",
+  "desc": "Tell your story and AI writes a message just for you, suggests replies to a message you got, or turns your words into a poem, then paints it as artwork for your status.",
+  "intro": "Tell your story in your own words, pick the language, and let AI write something that's only yours, then turn it into artwork.",
+  "tabs": [
+   [
+    "write",
+    "Write a message",
+    "Who is it for? What's the occasion? Any special detail…",
+    "My mom lives in Turkey and I'm in Germany. It's her birthday tomorrow and I haven't seen her in two years"
+   ],
+   [
+    "reply",
+    "Help me reply",
+    "Paste the message you received…",
+    "Congrats on the new job, you deserve all the best"
+   ],
+   [
+    "poem",
+    "Turn it into a poem",
+    "Write your idea in plain words…",
+    "I miss my grandfather's house and the jasmine in the street"
+   ]
+  ],
+  "examples": {
+   "write": [
+    "My wife supported me through a hard year and I want to thank her",
+    "My best friend is moving abroad tomorrow",
+    "My dad retired after 30 years of work"
+   ],
+   "reply": [
+    "You look amazing today",
+    "I'm upset you never checked on me",
+    "So sorry for your loss"
+   ],
+   "poem": [
+    "Morning coffee with my mom",
+    "Living abroad and missing home",
+    "Her laugh fixes my whole day"
+   ]
+  },
+  "dialects": [
+   [
+    "en",
+    "English"
+   ],
+   [
+    "tr",
+    "Türkçe"
+   ],
+   [
+    "fusha",
+    "Arabic (MSA)"
+   ],
+   [
+    "shami",
+    "Levantine"
+   ],
+   [
+    "khaleeji",
+    "Gulf"
+   ],
+   [
+    "masri",
+    "Egyptian"
+   ]
+  ],
+  "tones": [
+   [
+    "touching",
+    "Heartfelt"
+   ],
+   [
+    "romantic",
+    "Romantic"
+   ],
+   [
+    "funny",
+    "Funny"
+   ],
+   [
+    "formal",
+    "Formal"
+   ],
+   [
+    "proud",
+    "Proud"
+   ]
+  ],
+  "l": {
+   "dialect": "Language",
+   "tone": "Tone",
+   "go": "Write for me ✨",
+   "writing": "Writing for you…",
+   "drawing": "Painting your artwork… (about 10 seconds)",
+   "copy": "Copy",
+   "copied": "Copied",
+   "wa": "WhatsApp",
+   "draw": "Paint it 🎨",
+   "again": "Write new ones",
+   "save": "Save image",
+   "share": "Share",
+   "left": "Left today:",
+   "limit": "You've reached today's limit. Come back tomorrow 🌙",
+   "short": "Please write a bit more",
+   "busy": "It's busy right now, try again in a minute",
+   "err": "Something went wrong, try again",
+   "blocked": "We can't write that one, try something else",
+   "soon": "This feature is getting ready and will be live soon ✨",
+   "try": "Try:",
+   "privacy": "Your text is sent to an AI service (Google Gemini) only to generate the result. Please don't include sensitive information."
+  },
+  "defDialect": "en"
+ }
+}

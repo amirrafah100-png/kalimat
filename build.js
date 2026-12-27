@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -126,16 +126,18 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
+const AI = JSON.parse(fs.readFileSync(SRC("content", "ai.json"), "utf8"));
+const aiFor = (lk) => AI[INV_HOST[lk]];
 const INV = JSON.parse(fs.readFileSync(SRC("content", "invite.json"), "utf8"));
 const INV_HOST = { ar: "ar", khaleeji: "ar", tr: "tr", en: "en" };
 const invFor = (lk) => INV[INV_HOST[lk]];
@@ -170,7 +172,7 @@ const LEGAL = {
 <h2>البيانات التي نجمعها</h2><p>لا نطلب منك إنشاء حساب، ولا نجمع اسمك أو بريدك الإلكتروني أو رقم هاتفك. النصوص التي تكتبها في صانع البطاقات أو بطاقة التهنئة تُعالج داخل متصفحك فقط، وبطاقة التهنئة تُحفظ داخل الرابط نفسه ولا تُرسل إلى خوادمنا.</p>
 <h2>ملفات تعريف الارتباط والإعلانات</h2><p>نعرض إعلانات من Google AdSense. تستخدم Google ومورّدون آخرون ملفات تعريف الارتباط (Cookies) لعرض الإعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. يتيح استخدام Google لملفات تعريف الارتباط الإعلانية لها ولشركائها عرض إعلانات لك بناءً على زياراتك لمواقعنا و/أو مواقع أخرى على الإنترنت.</p>
 <p>يمكنك إيقاف الإعلانات المخصّصة من <a href="https://adssettings.google.com" rel="nofollow">إعدادات الإعلانات في Google</a>، أو إيقاف ملفات تعريف الارتباط لدى مورّدين آخرين عبر <a href="https://www.aboutads.info" rel="nofollow">aboutads.info</a>. لمعرفة المزيد راجع <a href="https://policies.google.com/technologies/ads" rel="nofollow">كيف تستخدم Google ملفات تعريف الارتباط في الإعلانات</a>.</p>
-<h2>التخزين المحلي</h2><p>نحفظ في متصفحك بعض التفضيلات فقط، مثل إظهار التشكيل أو الخط المختار للصور، ويمكنك حذفها بمسح بيانات المتصفح.</p>
+<h2>أداة «اكتبلي» بالذكاء الاصطناعي</h2><p>عند استخدام أداة «اكتبلي»، يُرسل النص الذي تكتبه إلى خدمة Google Gemini لتوليد الرسائل، ويُرسل وصف قصير للصورة إلى Cloudflare Workers AI لرسم اللوحة. لا نحفظ هذا النص في موقعنا، لكن مزوّد الخدمة قد يعالجه وفق سياساته، لذلك لا تكتب فيه معلومات حساسة.</p><h2>التخزين المحلي</h2><p>نحفظ في متصفحك بعض التفضيلات فقط، مثل إظهار التشكيل أو الخط المختار للصور، ويمكنك حذفها بمسح بيانات المتصفح.</p>
 <h2>الإحصاءات</h2><p>قد نستخدم أدوات إحصاء تعرض أعداد الزيارات بشكل مجمّع، دون التعرّف على هويتك.</p>
 <h2>التواصل</h2><p>لأي سؤال عن الخصوصية: ${MAIL || "من صفحة تواصل معنا"}.</p>`],
     terms: ["شروط الاستخدام", `<p>باستخدامك موقع «${esc(CFG.nameAr)}» فإنك توافق على الشروط التالية:</p>
@@ -179,13 +181,13 @@ const LEGAL = {
   },
   tr: {
     about: ["Hakkımızda", `<p>${esc(CFG.nameTr)}, özel günler ve günlük duygular için özenle yazılmış kısa sözler ve tebrik mesajları sunan bağımsız bir sitedir: Ramazan ve bayramlar, cuma, günaydın ve iyi geceler, aşk, anne ve baba, dostluk, mezuniyet ve doğum günleri.</p><p>Site Türkçe, Arapça, Körfez Arapçası ve İngilizce bölümlerden oluşur. Sözler ekibimiz tarafından yazılır ve yayından önce gözden geçirilir.</p><h2>Ne sunuyoruz?</h2><ul><li>Özgün kısa sözler ve hazır cevaplar.</li><li>Ücretsiz araçlar: tek dokunuşla kopyalama, durum için resim ve video, linkle gönderilen hareketli tebrik kartı ve kısa bir test.</li></ul><p>Bir hata görürsen ya da sahibi belli bir söz fark edersen bize yaz; düzeltir, kaynak ekler ya da kaldırırız.</p>`],
-    privacy: ["Gizlilik politikası", `<p>Son güncelleme: Aralık 2026.</p><h2>Topladığımız veriler</h2><p>Üyelik istemiyoruz; adını, e-postanı veya telefonunu toplamıyoruz. Kart yapıcıya ve tebrik kartına yazdığın metinler yalnızca tarayıcında işlenir; tebrik kartı linkin içinde saklanır ve sunucularımıza gönderilmez.</p><h2>Çerezler ve reklamlar</h2><p>Google AdSense reklamları gösteriyoruz. Google dahil üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığın önceki ziyaretlere göre reklam göstermek için çerez kullanır. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam göstermesini sağlar.</p><p>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" rel="nofollow">Google Reklam Ayarları</a> üzerinden kapatabilirsin. Ayrıntılar: <a href="https://policies.google.com/technologies/ads" rel="nofollow">Google reklam politikası</a>.</p><h2>Yerel depolama</h2><p>Tarayıcında yalnızca bazı tercihleri (ör. resim yazı tipi) saklarız.</p><h2>İletişim</h2><p>${MAIL || "İletişim sayfası"}</p>`],
+    privacy: ["Gizlilik politikası", `<p>Son güncelleme: Aralık 2026.</p><h2>Topladığımız veriler</h2><p>Üyelik istemiyoruz; adını, e-postanı veya telefonunu toplamıyoruz. Kart yapıcıya ve tebrik kartına yazdığın metinler yalnızca tarayıcında işlenir; tebrik kartı linkin içinde saklanır ve sunucularımıza gönderilmez.</p><h2>Çerezler ve reklamlar</h2><p>Google AdSense reklamları gösteriyoruz. Google dahil üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığın önceki ziyaretlere göre reklam göstermek için çerez kullanır. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam göstermesini sağlar.</p><p>Kişiselleştirilmiş reklamları <a href="https://adssettings.google.com" rel="nofollow">Google Reklam Ayarları</a> üzerinden kapatabilirsin. Ayrıntılar: <a href="https://policies.google.com/technologies/ads" rel="nofollow">Google reklam politikası</a>.</p><h2>Yapay zekâ aracı</h2><p>"Bana yaz" aracını kullandığında yazdığın metin mesaj üretmek için Google Gemini'ye, resim için kısa bir sahne açıklaması Cloudflare Workers AI'ya gönderilir. Bu metni sitemizde saklamayız; ancak hizmet sağlayıcı kendi politikalarına göre işleyebilir. Hassas bilgi yazma.</p><h2>Yerel depolama</h2><p>Tarayıcında yalnızca bazı tercihleri (ör. resim yazı tipi) saklarız.</p><h2>İletişim</h2><p>${MAIL || "İletişim sayfası"}</p>`],
     terms: ["Kullanım koşulları", `<ul><li>Sözleri kişisel kullanım için (tebrik mesajları, sosyal medya durumları) kopyalayıp paylaşabilirsin.</li><li>Site içeriğinin toplu olarak başka bir sitede yeniden yayımlanması yazılı izin olmadan yasaktır.</li><li>Kart yapıcıda ve tebrik kartlarında yazdığın metinlerden sen sorumlusun; rahatsız etmek veya hakaret için kullanılamaz.</li><li>İçeriği ve bu koşulları istediğimiz zaman güncelleyebiliriz.</li></ul>`],
     contact: ["İletişim", `<p>Görüş, söz önerisi, düzeltme veya kaldırma talebi için bize yaz.</p><p><b>E-posta:</b> ${MAIL || "yakında"}</p><p>Genellikle 2–3 iş günü içinde cevap veririz.</p>`],
   },
   en: {
     about: ["About", `<p>${esc(CFG.nameEn)} is an independent site with short, carefully written quotes and wishes for the moments people want to say something: Ramadan and Eid, Fridays, good morning and good night, love, mothers and fathers, friendship, graduation and birthdays, plus classical Arabic poetry credited to its poets.</p><p>The site has Arabic, Gulf Arabic, Turkish and English sections. Our team writes the quotes and reviews them before publishing.</p><h2>What we offer</h2><ul><li>Original short quotes and ready replies.</li><li>Free tools: one-tap copy, status images and videos, animated greeting cards sent by link, and a short quiz.</li></ul><p>If you spot a mistake or a quote with a known author, write to us and we'll correct it, credit it or remove it.</p>`],
-    privacy: ["Privacy policy", `<p>Last updated: December 2026.</p><h2>Data we collect</h2><p>We don't ask you to sign up and we don't collect your name, email or phone number. Text you type into the card maker or greeting cards is processed in your browser only; greeting cards are stored inside the link itself and never sent to our servers.</p><h2>Cookies and ads</h2><p>We show ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.</p><p>You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>, or opt out of other vendors' cookies at <a href="https://www.aboutads.info" rel="nofollow">aboutads.info</a>. More: <a href="https://policies.google.com/technologies/ads" rel="nofollow">how Google uses cookies in advertising</a>.</p><h2>Local storage</h2><p>We store only a few preferences in your browser, such as your chosen image font.</p><h2>Contact</h2><p>${MAIL || "See our contact page"}</p>`],
+    privacy: ["Privacy policy", `<p>Last updated: December 2026.</p><h2>Data we collect</h2><p>We don't ask you to sign up and we don't collect your name, email or phone number. Text you type into the card maker or greeting cards is processed in your browser only; greeting cards are stored inside the link itself and never sent to our servers.</p><h2>Cookies and ads</h2><p>We show ads from Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet.</p><p>You can opt out of personalized advertising in <a href="https://adssettings.google.com" rel="nofollow">Google Ads Settings</a>, or opt out of other vendors' cookies at <a href="https://www.aboutads.info" rel="nofollow">aboutads.info</a>. More: <a href="https://policies.google.com/technologies/ads" rel="nofollow">how Google uses cookies in advertising</a>.</p><h2>AI writer</h2><p>When you use the AI writer, your text is sent to Google Gemini to generate messages, and a short scene description is sent to Cloudflare Workers AI to paint the artwork. We don't store this text on our site, but the provider may process it under its own policies, so please don't include sensitive information.</p><h2>Local storage</h2><p>We store only a few preferences in your browser, such as your chosen image font.</p><h2>Contact</h2><p>${MAIL || "See our contact page"}</p>`],
     terms: ["Terms of use", `<ul><li>You may copy and share quotes for personal use, such as greetings and social media statuses.</li><li>Republishing the site's content in bulk on another website requires written permission.</li><li>You are responsible for text you write in the card maker and greeting cards; it may not be used to harass or insult anyone.</li><li>We may update the content and these terms at any time.</li></ul>`],
     contact: ["Contact", `<p>We'd love to hear from you: feedback, a quote suggestion, a correction or a removal request.</p><p><b>Email:</b> ${MAIL || "coming soon"}</p><p>We usually reply within 2–3 business days.</p>`],
   },
@@ -195,6 +197,7 @@ const legalUrl = (lk, k) => `${L[L[lk].legal || lk].base}${LEGAL_SLUG[k]}.html`;
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Serif:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap";
 const I = {
+  spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   hands: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21v-4l-3-4V7.5a1.5 1.5 0 0 1 3 0V12M16 21v-4l3-4V7.5a1.5 1.5 0 0 0-3 0V12"/><path d="M8 12l2.5 2.5M16 12l-2.5 2.5M12 3v3M9.5 4.5l1 1.5M14.5 4.5l-1 1.5"/></svg>',
@@ -216,6 +219,7 @@ const I = {
 // روابط الأقسام الرئيسية (للقائمة، الشريط، والرئيسية)
 function linkFor(lk, key) {
   const l = L[lk];
+  if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
   if (key === "inv") return `${invBase(lk)}${invFor(lk).hub.slug}.html`;
   if (key.startsWith("inv:")) { const t = invFor(lk).types[key.slice(4)]; return t ? `${invBase(lk)}${t.slug}.html` : null; }
   if (key === "card") return `${l.base}card.html`;
@@ -228,12 +232,12 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
-const ACTIVE_OF = { inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -254,7 +258,7 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
   const hl = alts ? Object.entries(alts).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join("") : "";
   const topics = ORDER.filter((k) => C[lk][k]);
   const U = UX[lk];
-  const bar = U.intents.map(([k, t]) => { const u = linkFor(lk, k); if (!u) return ""; const cur = (ACTIVE_OF[k] && ACTIVE_OF[k] === active) || (k.startsWith("t:") && k.slice(2) === active) || (k === "duas" && active === "duas"); return `<a class="pt" href="${u}"${cur ? ' aria-current="page"' : ""}>${icoFor(k)}${esc(t)}</a>`; }).join("");
+  const bar = U.intents.map(([k, t]) => { const u = linkFor(lk, k); if (!u) return ""; const cur = (ACTIVE_OF[k] && ACTIVE_OF[k] === active) || (k.startsWith("t:") && k.slice(2) === active) || (k === "duas" && active === "duas"); return `<a class="pt${k === "ai" ? " hot" : ""}" href="${u}"${cur ? ' aria-current="page"' : ""}>${icoFor(k)}${esc(k === "ai" ? aiFor(lk).nav : t)}</a>`; }).join("");
   const showTash = tash || lk === "ar";
   const K = { dir: l.dir, lang: l.lang, home: `${BASE}${l.base}`, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none, preparing: vidFor(lk)[1], noVideo: vidFor(lk)[2] }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
   return `<!doctype html>
@@ -374,6 +378,28 @@ ${groupsN.map(([g, label]) => `<section class="group"><h2>${esc(label)}</h2><div
 ${secs}
 <nav class="others"><h2>${esc(H.nav)}</h2><div class="nchips">${near}</div></nav>` }));
     }
+  }
+
+  // «اكتبلي» بالذكاء الاصطناعي
+  if (INV_HOST[lk] === lk) {
+    const X = AI[lk], u = `${l.base}${X.slug}.html`;
+    const data = `;window.__AI=${JSON.stringify({ l: X.l, tabs: X.tabs, examples: X.examples, defDialect: X.defDialect, endpoint: CFG.aiEndpoint || "", domain: SHOWN })}`;
+    const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.h1, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
+    write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "ai", extra: data, schema: faqLd,
+      body: `<section class="aihero"><div class="aiglow" aria-hidden="true"></div><h1>${I.spark}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p></section>
+<section class="aibox" data-ai>
+<div class="aitabs" role="tablist">${X.tabs.map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${k === "write"}">${esc(t)}</button>`).join("")}</div>
+<label class="aita"><textarea rows="4" maxlength="700" placeholder="${esc(X.tabs[0][2])}"></textarea></label>
+<div class="ai-ex"></div>
+<p class="mk-l">${esc(X.l.dialect)}</p><div class="aichips">${X.dialects.map(([k, t]) => `<button type="button" data-d="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
+<div class="ai-tone"><p class="mk-l">${esc(X.l.tone)}</p><div class="aichips">${X.tones.map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>
+<button type="button" class="aigo" data-go>${I.spark}<span>${esc(X.l.go)}</span></button>
+<p class="ai-left"></p><p class="ai-st" hidden></p>
+<div class="ai-out" aria-live="polite"></div>
+<p class="ai-priv">${esc(X.l.privacy)}</p>
+</section>
+<dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-orb"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
+<script src="/assets/ai.js?v=${V_AI}" defer></script>` }));
   }
 
   // الدعوات الإلكترونية (العربي والخليجي بيشتركوا بصفحات العربي)
@@ -513,7 +539,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

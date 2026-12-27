@@ -1,0 +1,11 @@
+name: Test AI worker
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://kalimat.mohamad10235.workers.dev
+          echo "== write"; curl -s -X POST $U/write -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"mode":"reply","text":"مبروك الوظيفة الجديدة، والله تستاهل","dialect":"shami"}' | head -c 1500; echo
+          echo "== image"; curl -s -X POST $U/image -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"scene":"calm sea at sunrise, soft golden light"}' | head -c 120; echo
+          echo "== bad origin"; curl -s -o /dev/null -w '%{http_code}\n' -X POST $U/write -H 'Origin: https://evil.com' -H 'Content-Type: application/json' -d '{"text":"hello"}'

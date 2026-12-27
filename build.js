@@ -8,6 +8,9 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "site");
 // الملفات ممكن تكون بجذر الريبو مباشرة (الأسهل للرفع من الموبايل)، أو بمجلدي content و assets
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
+// رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
+const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -265,18 +268,18 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
 ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(CFG.googleSiteVerification)}">` : ""}${CFG.adsenseClient ? `<meta name="google-adsense-account" content="${esc(CFG.adsenseClient)}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(CFG.adsenseClient)}" crossorigin="anonymous"></script>` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=${V_CSS}">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head>
 <body class="${l.serif}"${color ? ` data-c="${color}"` : ""}${tash ? ' data-tash="on"' : ""}>
-<header class="top"><div class="wrap top-in"><button type="button" class="hbtn" data-menu aria-label="${esc(U.menu)}" aria-controls="menu">${I.menu}</button><a class="mark" href="${l.base}"><img class="logo" src="/favicon.svg" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><div class="hact">${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}<button type="button" class="hbtn" data-find aria-label="${esc(U.search)}">${I.search}</button><details class="lsel"><summary aria-label="${esc(U.langs)}">${I.globe}<span>${l.label}</span></summary><nav class="langs" aria-label="Language">${nav}</nav></details></div></div>
+<header class="top"><div class="wrap top-in"><button type="button" class="hbtn" data-menu aria-label="${esc(U.menu)}" aria-controls="menu">${I.menu}</button><a class="mark" href="${l.base}"><img class="logo" src="/favicon.svg?v=${V_ICO}" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><div class="hact">${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}<button type="button" class="hbtn" data-find aria-label="${esc(U.search)}">${I.search}</button><details class="lsel"><summary aria-label="${esc(U.langs)}">${I.globe}<span>${l.label}</span></summary><nav class="langs" aria-label="Language">${nav}</nav></details></div></div>
 <nav class="bar" aria-label="${esc(U.menu)}"><div class="wrap bar-in">${bar}</div></nav></header>
 <main class="wrap">${body}</main>
-<footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><img class="logo" src="/favicon.svg" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
+<footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><img class="logo" src="/favicon.svg?v=${V_ICO}" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
 <dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div>${fontRow(lk)}<canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button type="button" class="vid" data-a="video">${I.play}${vidFor(lk)[0]}</button><button value="close">${l.ui.close}</button></div></form></dialog>
 ${menuHtml(lk)}<button type="button" class="totop" data-totop aria-label="${esc(U.top)}" hidden>${I.up}</button>
 <div class="toast" role="status" aria-live="polite"></div>
-<script>window.__K=${JSON.stringify(K)}${extra || ""}</script><script src="/assets/app.js" defer></script>
+<script>window.__K=${JSON.stringify(K)}${extra || ""}</script><script src="/assets/app.js?v=${V_APP}" defer></script>
 </body></html>`;
 }
 
@@ -377,7 +380,7 @@ ${secs}
     const V = INV[lk], Lv = V.l;
     const types = Object.fromEntries(Object.entries(V.types).map(([k, t]) => [k, { title: t.title, n1: t.n1, n2: t.n2, host: t.host, msg: t.msg, top: t.top, pt: t.pt, label: t.label }]));
     const ivData = `;window.__INV=${JSON.stringify({ l: Lv, types, lang: l.lang.split("-")[0], home: `${BASE}${l.base}` })}`;
-    const ivJs = `<script src="/assets/invite.js" defer></script>`;
+    const ivJs = `<script src="/assets/invite.js?v=${V_INV}" defer></script>`;
     const tIcon = (k) => `<span class="ti" data-ti="${k}"></span>`;
     const maker = (type) => `<section class="ivmk" data-inv-make data-type="${type}" data-it="${type}">
 <div class="ivmk-form">

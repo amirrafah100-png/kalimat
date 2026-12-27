@@ -16,17 +16,30 @@ const SHOWN = `${CFG.domain}${BASE}`;
 
 // المجموعات وترتيب المواضيع
 const GROUPS = [
+  ["season", ["isra", "shaban", "kandil", "firstramadan", "qadr"]],
   ["trending", ["bio", "classy", "deep", "funny"]],
   ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
   ["moments", ["wedding", "birthday", "graduation", "sad"]],
+  ["duas", ["duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["long", "proverbs"]],
 ];
+const TASH_ON = new Set(["isra", "shaban", "firstramadan", "qadr", "duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]
 const COLORS = {
+  isra: ["#3D2C8D", "#221858", "#F3D78A"],
+  shaban: ["#14532D", "#0A3019", "#E8D48A"],
+  qadr: ["#1E1B4B", "#0F0D2E", "#FDE68A"],
+  duas: ["#115E59", "#073B38", "#F2E2B3"],
+  sick: ["#0E7490", "#084B5E", "#CFF4FC"],
+  dead: ["#334155", "#1B2433", "#E2E8F0"],
+  parents: ["#7C3A5C", "#4A2136", "#F9D7E8"],
+  rizq: ["#3F6212", "#253B09", "#ECFCCB"],
+  travel: ["#1D4ED8", "#122F85", "#DBEAFE"],
+  exam: ["#6D28D9", "#3F1683", "#EDE9FE"],
   ramadan: ["#0E5C55", "#083B37", "#E9C46A"],
   eid: ["#1F5D8C", "#123A59", "#F4D58D"],
   newyear: ["#2B2F7A", "#16184A", "#F2D98C"],
@@ -51,7 +64,7 @@ const COLORS = {
   funny: ["#C2410C", "#7C2D12", "#FED7AA"],
 };
 
-const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا 🔥" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
+const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { season: "مواسم قريبة 🌙", duas: "أدعية وتعزية 🤲", occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا 🔥" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
 const L = {
   ar: {
     lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar", ui: UI_AR,
@@ -70,7 +83,7 @@ const L = {
   },
   tr: {
     lang: "tr", dir: "ltr", base: "/tr/", hreflang: "tr", name: CFG.nameTr, label: "Türkçe", serif: "lat",
-    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler 🔥" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
+    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { season: "Kandil ve Ramazan 🌙", duas: "Dua ve taziye 🤲", occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler 🔥" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
     homeTitle: `${CFG.nameTr}: Kısa Sözler ve Mesajlar, Durum İçin Resimli`,
     homeDesc: "Bayram, cuma, günaydın, iyi geceler, aşk, anne, baba, düğün ve doğum günü için 350'den fazla kısa söz. Kopyala ya da durum resmi olarak indir.",
     homeH1: "Her an için kısa sözler",
@@ -78,7 +91,7 @@ const L = {
   },
   en: {
     lang: "en", dir: "ltr", base: "/en/", hreflang: "en", name: CFG.nameEn, label: "English", serif: "lat",
-    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending 🔥" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
+    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { season: "Coming up 🌙", duas: "Prayers 🤲", occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending 🔥" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
     homeTitle: `${CFG.nameEn}: Short Quotes and Wishes, Ready to Copy or Share as an Image`,
     homeDesc: "Over 350 short wishes and quotes for Eid, Ramadan, Jummah, good morning, love, mom, dad, weddings and birthdays. Copy in one tap or save as a status image.",
     homeH1: "Short quotes for every moment",
@@ -197,9 +210,9 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${ORIGIN}${url}">${hl}
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}"><meta property="og:site_name" content="${esc(l.name)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}"><meta property="og:site_name" content="${esc(l.name)}"><meta property="og:image" content="${ORIGIN}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og-image.png">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#161B26">
 ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(CFG.googleSiteVerification)}">` : ""}${CFG.adsenseClient ? `<meta name="google-adsense-account" content="${esc(CFG.adsenseClient)}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(CFG.adsenseClient)}" crossorigin="anonymous"></script>` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
@@ -207,10 +220,10 @@ ${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="$
 ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : ""}
 </head>
 <body class="${l.serif}"${color ? ` data-c="${color}"` : ""}${tash ? ' data-tash="on"' : ""}>
-<header class="top"><div class="wrap top-in"><a class="mark" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><nav class="langs" aria-label="Language">${nav}</nav>${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}</div>
+<header class="top"><div class="wrap top-in"><a class="mark" href="${l.base}"><img class="logo" src="/favicon.svg" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><nav class="langs" aria-label="Language">${nav}</nav>${showTash ? `<button type="button" class="tash" data-tash aria-pressed="true" title="إظهار التشكيل أو إخفاؤه">${I.tash}<span>التشكيل</span></button>` : ""}</div>
 <nav class="bar" aria-label="${l.ui.topics}"><div class="wrap bar-in">${bar}</div></nav></header>
 <main class="wrap">${body}</main>
-<footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
+<footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><img class="logo" src="/favicon.svg" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
 <dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div>${fontRow(lk)}<canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button type="button" class="vid" data-a="video">${I.play}${vidFor(lk)[0]}</button><button value="close">${l.ui.close}</button></div></form></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
 <script>window.__K=${JSON.stringify(K)}${extra || ""}</script><script src="/assets/app.js" defer></script>
@@ -224,7 +237,8 @@ const searchBox = (l) => `<div class="search" data-search><label class="sbox">${
 
 const altsFor = (key) => {
   const a = {}; for (const k of LANGS) if (L[k].hreflang && C[k][key]) a[L[k].hreflang] = catUrl(k, key);
-  a["x-default"] = catUrl("ar", key); return a;
+  if (Object.keys(a).length < 2) return null;
+  a["x-default"] = C.ar[key] ? catUrl("ar", key) : Object.values(a)[0]; return a;
 };
 const homeAlts = () => { const a = {}; for (const k of LANGS) if (L[k].hreflang) a[L[k].hreflang] = L[k].base; a["x-default"] = "/"; return a; };
 
@@ -243,7 +257,7 @@ for (const lk of LANGS) {
   const tile = (k) => { const c = C[lk][k]; return `<a class="tile" data-c="${k}" href="${catUrl(lk, k)}"><span class="tn">${esc(c.nav)}</span><span class="tq">${esc(c.quotes[0])}</span><span class="tc">${l.ui.count(c.quotes.length)}</span></a>`; };
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section class="group"><h2>${esc(l.ui.groups[g])}</h2><div class="tiles">${list.map(tile).join("")}</div></section>` : ""; }).join("");
   const first = cats[0], fq = C[lk][first].quotes[0];
-  const site = { "@context": "https://schema.org", "@type": "WebSite", name: l.name, url: `${ORIGIN}${l.base}`, inLanguage: l.lang };
+  const site = [{ "@context": "https://schema.org", "@type": "WebSite", name: l.name, alternateName: ["كلمات", "SözKalimat", "sozkalimat.com"], url: `${ORIGIN}${l.base}`, inLanguage: l.lang }, { "@context": "https://schema.org", "@type": "Organization", name: "SözKalimat", url: `${ORIGIN}/`, logo: `${ORIGIN}/icon-512.png` }];
   write(path.join(l.base, "index.html"), layout(lk, { url: l.base, title: l.homeTitle, desc: l.homeDesc, alts: l.hreflang ? homeAlts() : null, schema: site,
     body: `<section class="intro"><h1>${esc(l.homeH1)}</h1><p>${esc(l.homeIntro)} <span class="nb">${l.ui.count(total)}</span></p>${searchBox(l)}</section>
 <section class="qotd" data-qotd data-c="${first}"><h2>${l.ui.qotd}</h2><figure class="q" id="qotd"><blockquote>${esc(fq)}</blockquote>${acts(l)}</figure><a class="qsrc" href="${catUrl(lk, first)}">${esc(C[lk][first].h1)}</a></section>
@@ -361,7 +375,7 @@ ${secs}
     const c = C[lk][k], url = catUrl(lk, k);
     const others = cats.filter((x) => x !== k).map((x) => `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("");
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
-    write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
+    write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
 <section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>
 <section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i)).join("")}</section>
@@ -379,7 +393,9 @@ pages.pop();
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 if (CFG.adsenseClient) write("ads.txt", `google.com, ${CFG.adsenseClient.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
-write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#161B26"/><text x="32" y="45" font-size="36" text-anchor="middle" fill="#F2C14E" font-family="serif" font-weight="700">ك</text></svg>`);
+write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2942"/><stop offset="1" stop-color="#0E1322"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98321"/><stop offset=".45" stop-color="#E2AE3F"/><stop offset="1" stop-color="#F6D77B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bg)"/><rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="#E2AE3F" stroke-opacity=".35" stroke-width="1"/><g transform="translate(9.68,102.99) scale(0.10704,-0.10704)"><path d="M307 503Q270 503 248.0 527.5Q226 552 226 594Q226 642 244.5 677.0Q263 712 293.5 744.0Q324 776 359 814L368 810Q346 784 328.0 765.0Q310 746 299.0 728.5Q288 711 288 689Q288 672 298.0 663.0Q308 654 322.5 648.5Q337 643 351.5 636.0Q366 629 376.0 616.0Q386 603 386 579Q386 544 364.0 523.5Q342 503 307 503ZM112 503Q75 503 53.0 527.5Q31 552 31 594Q31 642 49.5 677.0Q68 712 98.5 744.0Q129 776 164 814L173 810Q151 784 133.0 765.0Q115 746 104.0 728.5Q93 711 93 689Q93 672 103.0 663.0Q113 654 127.5 648.5Q142 643 156.5 636.0Q171 629 181.0 616.0Q191 603 191 579Q191 544 169.0 523.5Q147 503 112 503Z" fill="url(#gd)"/></g></svg>`);
+for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "og-image.png"]) { const src = SRC("assets", f); if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, f)); }
+write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 for (const f of ["style.css", "app.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));

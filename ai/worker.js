@@ -58,20 +58,22 @@ async function write(req, env, h) {
     contents: [{ role: "user", parts: [{ text: prompt(b.mode, text, b.dialect, b.tone) }] }],
     generationConfig: { temperature: 1, maxOutputTokens: 900, responseMimeType: "application/json", responseSchema: SCHEMA },
   };
-  const models = [env.GEMINI_MODEL || "gemini-flash-latest", env.GEMINI_FALLBACK || "gemini-flash-lite-latest"];
+  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"].filter(Boolean))];
+  const tried = [];
   for (const m of models) {
     const r = await gemini(env, m, body);
-    if (!r.ok) { if (r.status === 429 || r.status === 404 || r.status >= 500) continue; return json({ error: "ai", status: r.status }, h, 502); }
+    if (!r.ok) { let msg = ""; try { msg = (await r.json())?.error?.message || ""; } catch {} tried.push(`${m}:${r.status}:${msg.slice(0, 90)}`); continue; }
     const d = await r.json();
     const raw = d?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
     try {
       const o = JSON.parse(raw);
       const items = (o.items || []).map((s) => String(s).trim()).filter(Boolean).slice(0, 3);
-      if (items.length) return json({ items, scene: String(o.scene || "").slice(0, 300) }, h);
+      if (items.length) return json({ items, scene: String(o.scene || "").slice(0, 300), model: m }, h);
     } catch {}
     if (d?.promptFeedback?.blockReason || d?.candidates?.[0]?.finishReason === "SAFETY") return json({ error: "blocked" }, h, 422);
+    tried.push(`${m}:empty`);
   }
-  return json({ error: "busy" }, h, 503);
+  return json({ error: "busy", tried }, h, 503);
 }
 
 async function image(req, env, h) {

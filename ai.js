@@ -37,7 +37,10 @@
   sync();
 
   async function call(path, body) {
-    const r = await fetch(A.endpoint.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), path === "/image" ? 45000 : 30000);
+    let r;
+    try { r = await fetch(A.endpoint.replace(/\/$/, "") + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ac.signal }); }
+    catch { throw new Error("busy"); } finally { clearTimeout(to); }
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "err");
     return d;

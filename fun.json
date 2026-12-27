@@ -1,0 +1,128 @@
+{
+  "ar": {
+    "card": {
+      "nav": "بطاقة برابط",
+      "title": "بطاقة تهنئة برابط: أرسل بطاقة متحركة باسم من تحب",
+      "h1": "أرسل بطاقة تهنئة برابط",
+      "desc": "اصنع بطاقة تهنئة متحركة باسم من تحب لعيد الميلاد ورمضان والعيد والحب والاعتذار، وأرسلها رابطًا بالواتساب. مجانًا وبدون تسجيل.",
+      "intro": "اكتب الاسم والرسالة، وخذ رابطًا ترسله بالواتساب. حين يفتحه، تنفتح له بطاقة متحركة باسمه.",
+      "l": { "theme": "المناسبة", "to": "اسم الشخص", "msg": "رسالتك", "from": "اسمك (اختياري)", "make": "أنشئ رابط البطاقة", "ready": "الرابط جاهز", "copy": "نسخ الرابط", "copied": "تم نسخ الرابط", "send": "أرسل بالواتساب", "openIt": "افتح البطاقة", "share": "عندك بطاقة مني 💌 افتحها:", "tap": "اضغط لفتح البطاقة", "fromW": "مع حبّي،", "makeOwn": "اصنع بطاقتك", "reply": "رُدّ ببطاقة", "invalid": "الرابط ناقص أو قديم. اصنع بطاقة جديدة.", "forYou": "بطاقة لـ", "toPh": "مثلًا: سارة", "fromPh": "مثلًا: محمد", "needTo": "اكتب اسم الشخص أولًا" },
+      "themes": {
+        "birthday": ["عيد ميلاد", "عيد ميلاد سعيد", "كل عام وأنت بخير يا {n}، وعمرك كله فرح. أتمنى أن تكون سنتك الجديدة أجمل سنواتك."],
+        "ramadan": ["رمضان", "رمضان كريم", "مبارك عليك الشهر يا {n}، تقبّل الله صيامك وقيامك، ولا تنسني من دعائك."],
+        "eid": ["عيد", "عيد مبارك", "عيدك مبارك يا {n}، وكل عام وأنت بخير. تقبّل الله منا ومنك."],
+        "love": ["حب", "إلى قلبي", "يا {n}، وجودك في حياتي أجمل ما حدث لي. أحبك."],
+        "apology": ["اعتذار", "آسف من القلب", "يا {n}، أعرف أنني أخطأت، ومكانك عندي أكبر من أي زعل. سامحني."],
+        "graduation": ["تخرج", "مبروك التخرج", "ألف مبروك يا {n}، تعبك ما راح على الفاضي. فخورون بك، والقادم أجمل."],
+        "baby": ["مولود", "مبروك المولود", "مبروك يا {n}، جعله الله من الذرية الصالحة، وقرّة عين لكم."],
+        "thanks": ["شكر", "شكرًا لك", "يا {n}، شكرًا لأنك موجود، ولكل شيء جميل فعلته لأجلي."]
+      }
+    },
+    "quiz": {
+      "nav": "اختبار",
+      "title": "اختبار: ما العبارة التي تصفك؟ اكتشف شخصيتك في 6 أسئلة",
+      "h1": "ما العبارة التي تصفك؟",
+      "desc": "اختبار شخصية سريع من 6 أسئلة: اكتشف العبارة التي تصفك، واحصل على صورة باسمك لتشاركها مع أصحابك.",
+      "intro": "6 أسئلة خفيفة، وفي النهاية عبارة تشبهك مع صورة باسمك. جاوب بصراحة!",
+      "l": { "name": "اكتب اسمك", "namePh": "اسمك", "start": "ابدأ الاختبار", "q": "سؤال", "of": "من", "you": "أنت", "img": "صورة النتيجة", "share": "شارك الاختبار", "again": "أعد الاختبار", "shareText": "طلعت نتيجتي بالاختبار: {r} 😄 جرّب أنت:" },
+      "qs": [
+        ["أول شيء تفعله حين تستيقظ؟", ["أشرب قهوتي بهدوء", "أرى رسائل من أحبهم", "أكتب خطة يومي", "خمس دقائق نوم إضافية… تصير نصف ساعة"]],
+        ["صديقك حزين، ماذا تفعل؟", ["أسمعه دون كلام كثير", "أكتب له رسالة طويلة من القلب", "أساعده ليجد حلًّا", "أضحكه حتى ينسى"]],
+        ["أي لون يشبهك؟", ["الأسود أو الكحلي", "الوردي أو الأحمر", "الذهبي", "البرتقالي أو الأصفر"]],
+        ["ماذا تضع حالة غالبًا؟", ["لا شيء، أحب الخصوصية", "أغنية أو كلام حب", "عبارة تحفيزية", "شيء مضحك"]],
+        ["لو ربحت رحلة، إلى أين؟", ["بيت هادئ في الجبل", "مدينة رومانسية على البحر", "مدينة كبيرة مليئة بالفرص", "مدينة ملاهي!"]],
+        ["كيف يصفك الناس بكلمة؟", ["رزين", "حنون", "عنيد", "خفيف دم"]]
+      ],
+      "res": [
+        ["الهادئ الواثق", "أنا الهدوء الذي يخيف.", "قليل الكلام، كثير الفهم. حضورك يكفي، ولا تحتاج أن ترفع صوتك ليسمعك أحد.", "classy"],
+        ["القلب الحنون", "قلبي يعرف طريقه، حتى حين تضيع الكلمات.", "تحب بصدق، وتعطي بلا حساب. الناس تشعر معك بالأمان.", "love"],
+        ["الطموح العنيد", "أمشي ببطء، لكني لا أتوقف.", "عندك هدف، ولا شيء يوقفك. تتعب اليوم لتفرح غدًا.", "motivation"],
+        ["خفيف الدم", "أنا لا أتأخر، الوقت هو الذي يمشي بسرعة.", "ضحكتك معدية، ووجودك يغيّر مزاج المكان كله.", "funny"]
+      ]
+    }
+  },
+  "tr": {
+    "card": {
+      "nav": "Linkli kart",
+      "title": "Linkli Tebrik Kartı: Sevdiğine Hareketli Kart Gönder",
+      "h1": "Linkle tebrik kartı gönder",
+      "desc": "Doğum günü, Ramazan, bayram, aşk ve özür için sevdiğinin adıyla hareketli tebrik kartı yap, WhatsApp'tan link olarak gönder. Ücretsiz, üyeliksiz.",
+      "intro": "İsmi ve mesajını yaz, WhatsApp'tan göndereceğin linki al. Açtığında adına hareketli bir kart açılır.",
+      "l": { "theme": "Konu", "to": "Kişinin adı", "msg": "Mesajın", "from": "Senin adın (isteğe bağlı)", "make": "Kart linkini oluştur", "ready": "Link hazır", "copy": "Linki kopyala", "copied": "Link kopyalandı", "send": "WhatsApp'tan gönder", "openIt": "Kartı aç", "share": "Sana bir kartım var 💌 Aç:", "tap": "Kartı açmak için dokun", "fromW": "Sevgiyle,", "makeOwn": "Kendi kartını yap", "reply": "Kartla cevap ver", "invalid": "Link eksik ya da eski. Yeni bir kart yap.", "forYou": "Kart:", "toPh": "örneğin: Ayşe", "fromPh": "örneğin: Mehmet", "needTo": "Önce kişinin adını yaz" },
+      "themes": {
+        "birthday": ["Doğum günü", "İyi ki doğdun", "İyi ki doğdun {n}! Yeni yaşın sana sağlık, huzur ve bol kahkaha getirsin."],
+        "ramadan": ["Ramazan", "Hayırlı Ramazanlar", "Ramazanın mübarek olsun {n}, oruçların ve duaların kabul olsun."],
+        "eid": ["Bayram", "İyi bayramlar", "Bayramın mübarek olsun {n}, nice sağlıklı ve mutlu bayramlara."],
+        "love": ["Aşk", "Kalbime", "{n}, hayatımdaki en güzel şey sensin. Seni seviyorum."],
+        "apology": ["Özür", "Kalpten özür dilerim", "{n}, hata yaptığımı biliyorum; yerin her kırgınlıktan büyük. Beni affet."],
+        "graduation": ["Mezuniyet", "Tebrikler mezun", "Tebrikler {n}! Emeğin boşa gitmedi, seninle gurur duyuyoruz."],
+        "baby": ["Bebek", "Hoş geldin bebek", "Tebrikler {n}! Allah analı babalı büyütsün, hayırlı evlat olsun."],
+        "thanks": ["Teşekkür", "Teşekkürler", "{n}, iyi ki varsın; benim için yaptığın her güzel şey için teşekkürler."]
+      }
+    },
+    "quiz": {
+      "nav": "Test",
+      "title": "Test: Seni Hangi Söz Anlatıyor? 6 Soruda Öğren",
+      "h1": "Seni hangi söz anlatıyor?",
+      "desc": "6 soruluk hızlı kişilik testi: seni anlatan sözü bul, adına özel resmi arkadaşlarınla paylaş.",
+      "intro": "6 kısa soru, sonunda sana benzeyen bir söz ve adına özel bir resim. Dürüst cevap ver!",
+      "l": { "name": "Adını yaz", "namePh": "Adın", "start": "Teste başla", "q": "Soru", "of": "/", "you": "Sen", "img": "Sonuç resmi", "share": "Testi paylaş", "again": "Tekrar çöz", "shareText": "Testte sonucum: {r} 😄 Sen de dene:" },
+      "qs": [
+        ["Uyanınca ilk ne yaparsın?", ["Sakince kahvemi içerim", "Sevdiklerimin mesajlarına bakarım", "Günümü planlarım", "Beş dakika daha uyurum… yarım saat olur"]],
+        ["Arkadaşın üzgün, ne yaparsın?", ["Az konuşur, dinlerim", "Kalpten uzun bir mesaj yazarım", "Çözüm bulmasına yardım ederim", "Unutana kadar güldürürüm"]],
+        ["Sana hangi renk benziyor?", ["Siyah ya da lacivert", "Pembe ya da kırmızı", "Altın", "Turuncu ya da sarı"]],
+        ["Durumuna genelde ne koyarsın?", ["Hiçbir şey, gizliliği severim", "Şarkı ya da aşk sözü", "Motivasyon sözü", "Komik bir şey"]],
+        ["Bir tatil kazansan nereye?", ["Dağda sessiz bir ev", "Deniz kenarında romantik bir şehir", "Fırsat dolu büyük bir şehir", "Lunapark!"]],
+        ["İnsanlar seni tek kelimeyle nasıl anlatır?", ["Ağırbaşlı", "Şefkatli", "İnatçı", "Komik"]]
+      ],
+      "res": [
+        ["Sakin ve özgüvenli", "Sessizliğim, sesimden güçlüdür.", "Az konuşur, çok anlarsın. Varlığın yeter; duyulmak için sesini yükseltmezsin.", "classy"],
+        ["Şefkatli kalp", "Kalbim yolunu bilir, kelimeler kaybolsa da.", "Gerçekten seversin ve hesapsız verirsin. İnsanlar yanında kendini güvende hisseder.", "love"],
+        ["İnatçı hayalperest", "Yavaş yürürüm ama durmam.", "Bir hedefin var ve hiçbir şey seni durduramaz. Bugün yorulursun, yarın sevinirsin.", "motivation"],
+        ["Neşe kaynağı", "Ben geç kalmam, zaman hızlı geçer.", "Kahkahan bulaşıcı; girdiğin her yerin havası değişir.", "funny"]
+      ]
+    }
+  },
+  "en": {
+    "card": {
+      "nav": "Card link",
+      "title": "Send a Greeting Card by Link: Animated Card With Their Name",
+      "h1": "Send a greeting card by link",
+      "desc": "Make an animated greeting card with your loved one's name for birthdays, Ramadan, Eid, love or apologies, and send it as a WhatsApp link. Free, no sign-up.",
+      "intro": "Type their name and your message, and get a link to send on WhatsApp. When they open it, an animated card opens with their name.",
+      "l": { "theme": "Occasion", "to": "Their name", "msg": "Your message", "from": "Your name (optional)", "make": "Create card link", "ready": "Your link is ready", "copy": "Copy link", "copied": "Link copied", "send": "Send on WhatsApp", "openIt": "Open the card", "share": "I made you a card 💌 Open it:", "tap": "Tap to open your card", "fromW": "With love,", "makeOwn": "Make your own card", "reply": "Reply with a card", "invalid": "This link is incomplete or old. Make a new card.", "forYou": "A card for", "toPh": "e.g. Sarah", "fromPh": "e.g. Adam", "needTo": "Type their name first" },
+      "themes": {
+        "birthday": ["Birthday", "Happy birthday", "Happy birthday, {n}! May your new year be the best one yet."],
+        "ramadan": ["Ramadan", "Ramadan Kareem", "Ramadan Mubarak, {n}. May your fasts and prayers be accepted."],
+        "eid": ["Eid", "Eid Mubarak", "Eid Mubarak, {n}! May Allah accept from us and from you."],
+        "love": ["Love", "To my heart", "{n}, you're the best thing that ever happened to me. I love you."],
+        "apology": ["Sorry", "I'm truly sorry", "{n}, I know I was wrong. You matter more to me than any argument. Please forgive me."],
+        "graduation": ["Graduation", "Congrats, grad", "Congratulations, {n}! All that hard work paid off. We're so proud of you."],
+        "baby": ["New baby", "Welcome, little one", "Congratulations, {n}! Wishing your little one a life full of love and health."],
+        "thanks": ["Thank you", "Thank you", "{n}, thank you for being you, and for every kind thing you've done for me."]
+      }
+    },
+    "quiz": {
+      "nav": "Quiz",
+      "title": "Quiz: Which Quote Describes You? Find Out in 6 Questions",
+      "h1": "Which quote describes you?",
+      "desc": "A quick 6-question personality quiz: find the quote that describes you and get an image with your name to share.",
+      "intro": "Six quick questions, then a quote that fits you and an image with your name. Answer honestly!",
+      "l": { "name": "Your name", "namePh": "Your name", "start": "Start the quiz", "q": "Question", "of": "of", "you": "You are", "img": "Result image", "share": "Share the quiz", "again": "Take it again", "shareText": "My quiz result: {r} 😄 Try it:" },
+      "qs": [
+        ["First thing you do when you wake up?", ["Sip my coffee in peace", "Check messages from people I love", "Plan my day", "Five more minutes… that become thirty"]],
+        ["Your friend is sad. What do you do?", ["Listen without saying much", "Write them a long message from the heart", "Help them find a solution", "Make them laugh until they forget"]],
+        ["Which color feels like you?", ["Black or navy", "Pink or red", "Gold", "Orange or yellow"]],
+        ["What do you usually post as your status?", ["Nothing, I like privacy", "A song or love quote", "A motivational quote", "Something funny"]],
+        ["You win a trip. Where to?", ["A quiet cabin in the mountains", "A romantic city by the sea", "A big city full of opportunities", "A theme park!"]],
+        ["How do people describe you in one word?", ["Composed", "Caring", "Stubborn", "Hilarious"]]
+      ],
+      "res": [
+        ["Calm and confident", "My silence is louder than my voice.", "You say little and understand a lot. Your presence is enough; you never need to raise your voice.", "classy"],
+        ["The caring heart", "My heart knows the way, even when words get lost.", "You love honestly and give without counting. People feel safe around you.", "love"],
+        ["The stubborn dreamer", "Slow steps, never stopping.", "You have a goal and nothing stops you. Tired today, proud tomorrow.", "motivation"],
+        ["The ray of sunshine", "I'm never late; time just moves too fast.", "Your laugh is contagious, and you change the mood of every room.", "funny"]
+      ]
+    }
+  }
+}

@@ -83,7 +83,69 @@
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
+  async function openImg(text, color) { target = null; cur = text; curColor = color; fmt = "story"; syncFmt(); syncFonts(); dlg.showModal(); await draw(); }
   function syncFmt() { dlg.querySelectorAll("[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === fmt))); }
+
+  // ---------- فيديو للحالة: الكلمات بتطلع وحدة وحدة ----------
+  function pickMime() {
+    if (!window.MediaRecorder) return null;
+    for (const m of ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]) if (MediaRecorder.isTypeSupported(m)) return m;
+    return null;
+  }
+  async function makeVideo(btn) {
+    const mime = pickMime(); if (!mime) { toast(K.ui.noVideo); return; }
+    const label = btn.innerHTML; btn.disabled = true; btn.textContent = K.ui.preparing;
+    try {
+      const W = 720, H = fmt === "story" ? 1280 : 720, S = W / 1080;
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const ctx = c.getContext("2d");
+      const [c1, c2, c3] = (K.colors && K.colors[curColor]) || ["#161B26", "#0B0E14", "#F2C14E"];
+      const ar = K.serif === "ar", F = FONTS[curFont] || FONTS[ar ? "naskh" : "serif"];
+      if (F.extra) loadExtra();
+      try { await Promise.all([document.fonts.load(`${F.w} 60px ${F.fam}`), document.fonts.load(`500 22px "Readex Pro"`)]); } catch {}
+      const parts = cur.split("\n"), poet = parts.find((x) => x.startsWith("— ")), body = parts.filter((x) => !x.startsWith("— "));
+      ctx.direction = K.dir || "ltr"; ctx.textBaseline = "middle";
+      const maxW = W - 200 * S, maxH = H * (fmt === "story" ? 0.56 : 0.6);
+      let size = (ar ? 84 : 72) * S, ls, lh;
+      for (; size >= 30 * S; size -= 3 * S) { ctx.font = `${F.w} ${size}px ${F.fam}`; lh = size * F.lh; ls = body.flatMap((b) => lines(ctx, b, maxW)); if (ls.length * lh <= maxH) break; }
+      const top = H / 2 - ((ls.length - 1) * lh) / 2;
+      // مواقع الكلمات
+      const words = []; const sp = ctx.measureText(" ").width;
+      ls.forEach((line, li) => {
+        const ws = line.split(/\s+/), lw = ctx.measureText(line).width;
+        let x = ar ? W / 2 + lw / 2 : W / 2 - lw / 2;
+        for (const w of ws) { const ww = ctx.measureText(w).width; words.push({ w, x, y: top + li * lh }); x += ar ? -(ww + sp) : ww + sp; }
+      });
+      const step = Math.min(0.32, Math.max(0.12, 3.2 / words.length)), reveal = words.length * step + 0.4, hold = 2.6, total = reveal + hold;
+      const stream = c.captureStream(30); const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3e6 }); const chunks = [];
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      const done = new Promise((r) => (rec.onstop = r));
+      rec.start();
+      const t0 = performance.now();
+      await new Promise((resolve) => {
+        const frame = () => {
+          const t = (performance.now() - t0) / 1000;
+          const g = ctx.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          const gx = W * (0.75 - 0.25 * Math.sin(t / 2.2)), gy = H * (0.2 + 0.08 * Math.cos(t / 1.7));
+          const rg = ctx.createRadialGradient(gx, gy, 0, gx, gy, W * 0.9); rg.addColorStop(0, "rgba(255,255,255,.12)"); rg.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+          ctx.save(); ctx.globalAlpha = Math.min(1, t / 0.5) * 0.9; ctx.fillStyle = c3; ctx.textAlign = "center"; ctx.direction = "ltr"; ctx.font = `600 ${Math.round(size * 2.2)}px "Noto Serif",serif`; ctx.fillText(ar ? "”" : "“", W / 2, top - lh / 2 - size * 0.9); ctx.restore();
+          ctx.font = `${F.w} ${size}px ${F.fam}`; ctx.direction = K.dir || "ltr"; ctx.textAlign = ar ? "right" : "left"; ctx.fillStyle = "#fff";
+          words.forEach((o, i) => { const a = Math.max(0, Math.min(1, (t - 0.3 - i * step) / 0.35)); if (!a) return; ctx.globalAlpha = a; ctx.fillText(o.w, o.x, o.y + (1 - a) * 18 * S); });
+          ctx.globalAlpha = 1;
+          if (poet) { const a = Math.max(0, Math.min(1, (t - reveal) / 0.5)); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.fillStyle = c3; ctx.font = `${F.w} ${Math.round(size * 0.55)}px ${F.fam}`; ctx.fillText(poet, W / 2, top + ls.length * lh + size * 0.2); ctx.globalAlpha = 1; }
+          ctx.textAlign = "center"; ctx.direction = "ltr"; ctx.font = `500 ${Math.round(30 * S)}px "Readex Pro",sans-serif`; ctx.globalAlpha = 0.75; ctx.fillStyle = "#fff"; ctx.fillText(K.domain || location.host, W / 2, H - (fmt === "story" ? 150 : 80) * S); ctx.globalAlpha = 1;
+          if (t < total) requestAnimationFrame(frame); else resolve();
+        };
+        frame();
+      });
+      rec.stop(); await done;
+      const type = mime.split(";")[0], ext = type.includes("mp4") ? "mp4" : "webm";
+      const b = new Blob(chunks, { type }), name = "kalimaty-" + Date.now() + "." + ext, file = new File([b], name, { type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    } catch (err) { toast(K.ui.noVideo); }
+    finally { btn.disabled = false; btn.innerHTML = label; }
+  }
+  window.__kalimatVideo = makeVideo;
 
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest("button[data-a]"); if (!btn) return;
@@ -94,8 +156,9 @@
       if (navigator.share) { try { await navigator.share({ text: t + "\n" + u }); } catch {} }
       else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank", "noopener");
     }
-    else if (a === "img") { target = null; cur = textOf(btn); curColor = colorOf(btn); fmt = "story"; syncFmt(); syncFonts(); dlg.showModal(); await draw(); }
+    else if (a === "img") openImg(textOf(btn), colorOf(btn));
     else if (a === "save") save();
+    else if (a === "video") { target = null; makeVideo(btn); }
   });
   dlg && dlg.addEventListener("click", async (e) => {
     const f = e.target.closest("[data-f]"); if (f) { fmt = f.dataset.f; syncFmt(); await draw(); }
@@ -129,10 +192,100 @@
       const f = e.target.closest("[data-mf]"); if (f) { mfmt = f.dataset.mf; mk.querySelectorAll("[data-mf]").forEach((b) => b.setAttribute("aria-pressed", String(b === f))); redraw(); }
       const ff = e.target.closest("[data-ff]"); if (ff) { curFont = ff.dataset.ff; try { localStorage.setItem("ff", curFont); } catch {} syncFonts(); redraw(); }
       if (e.target.closest("[data-msave]")) { target = mcv; save(); }
+      const mv = e.target.closest("[data-mvideo]"); if (mv) { await redraw(); makeVideo(mv); }
     });
     const q = new URLSearchParams(location.search).get("t"); if (q) ta.value = q;
     syncFonts();
     redraw();
+  }
+
+  // ---------- بطاقة التهنئة برابط ----------
+  const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const dec = (s) => { try { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch { return null; } };
+  const FX = { birthday: ["🎉", "🎈", "🎂", "✨"], ramadan: ["🌙", "✨", "⭐", "🏮"], eid: ["🎉", "✨", "🌟", "🎁"], love: ["💖", "❤️", "🌹", "✨"], apology: ["🤍", "🕊️", "🌸"], graduation: ["🎓", "⭐", "🎉"], baby: ["👶", "🍼", "💙", "🧸"], thanks: ["🌸", "💐", "✨"] };
+  const TC = { birthday: "birthday", ramadan: "ramadan", eid: "eid", love: "love", apology: "sad", graduation: "graduation", baby: "siblings", thanks: "friendship" };
+  const CD = window.__CARD;
+  const mkLinkFor = (o) => location.origin + K.home + "c.html#" + enc(o);
+  const cm = document.querySelector("[data-card-make]");
+  if (cm && CD) {
+    const to = cm.querySelector("[name=to]"), msg = cm.querySelector("[name=msg]"), from = cm.querySelector("[name=from]"), out = cm.querySelector(".cres");
+    let theme = "birthday", edited = false;
+    const qs = new URLSearchParams(location.search); if (qs.get("t") && CD.themes[qs.get("t")]) theme = qs.get("t"); if (qs.get("to")) to.value = qs.get("to");
+    const fillMsg = () => { if (!edited) msg.value = CD.themes[theme][2].split("{n}").join(to.value.trim() || "…"); };
+    const syncT = () => { cm.querySelectorAll("[data-theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.theme === theme))); cm.dataset.c = TC[theme]; fillMsg(); };
+    cm.addEventListener("click", async (e) => {
+      const tb = e.target.closest("[data-theme]"); if (tb) { theme = tb.dataset.theme; syncT(); }
+      if (e.target.closest("[data-make]")) {
+        if (!to.value.trim()) { toast(CD.l.needTo); to.focus(); return; }
+        const link = mkLinkFor({ t: theme, n: to.value.trim().slice(0, 40), m: msg.value.trim().slice(0, 600), f: from.value.trim().slice(0, 40) });
+        out.hidden = false; out.querySelector("input").value = link;
+        out.querySelector("[data-wa]").href = "https://wa.me/?text=" + encodeURIComponent(CD.l.share + "\n" + link);
+        out.querySelector("[data-open]").href = link; out.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (e.target.closest("[data-copylink]")) { if (await copy(out.querySelector("input").value)) toast(CD.l.copied); }
+    });
+    msg.addEventListener("input", () => (edited = true));
+    to.addEventListener("input", fillMsg);
+    syncT();
+  }
+  const cvw = document.querySelector("[data-card-view]");
+  if (cvw && CD) {
+    const d = dec(location.hash.slice(1));
+    if (!d || !CD.themes[d.t] || !d.n) { cvw.querySelector(".cbad").hidden = false; cvw.querySelector(".env").hidden = true; }
+    else {
+      cvw.dataset.c = TC[d.t]; document.body.dataset.c = TC[d.t];
+      const T = CD.themes[d.t];
+      cvw.querySelector(".ec-em").textContent = FX[d.t][0];
+      cvw.querySelector(".ec-title").textContent = T[1];
+      cvw.querySelector(".ec-to").textContent = d.n;
+      cvw.querySelector(".env-to").textContent = d.n;
+      cvw.querySelector(".ec-msg").textContent = d.m || T[2].split("{n}").join(d.n);
+      const fr = cvw.querySelector(".ec-from"); if (d.f) fr.textContent = CD.l.fromW + " " + d.f; else fr.hidden = true;
+      cvw.querySelector("[data-reply]").href = K.home + "card.html?t=" + encodeURIComponent(d.t) + (d.f ? "&to=" + encodeURIComponent(d.f) : "");
+      document.title = CD.l.forYou + " " + d.n + " 💌";
+      const env = cvw.querySelector(".env");
+      const open = () => {
+        env.classList.add("open");
+        setTimeout(() => { env.hidden = true; cvw.querySelector(".ecard").hidden = false; cvw.querySelector(".ec-acts").hidden = false; burst(FX[d.t]); }, 650);
+      };
+      env.addEventListener("click", open); env.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") open(); });
+    }
+  }
+  function burst(em) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = document.createElement("canvas"); c.className = "fx"; document.body.appendChild(c);
+    const ctx = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+    const rs = () => { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }; rs();
+    const P = Array.from({ length: 46 }, () => ({ x: Math.random() * c.width, y: -Math.random() * c.height * 0.6, v: (1.2 + Math.random() * 2.2) * dpr, s: (18 + Math.random() * 18) * dpr, r: Math.random() * 6, w: (Math.random() - 0.5) * 0.04, e: em[Math.floor(Math.random() * em.length)] }));
+    const t0 = performance.now();
+    const f = () => { const t = performance.now() - t0; ctx.clearRect(0, 0, c.width, c.height); ctx.globalAlpha = t > 5000 ? Math.max(0, 1 - (t - 5000) / 1200) : 1;
+      for (const p of P) { p.y += p.v; p.r += p.w; p.x += Math.sin(p.r) * 0.8 * dpr; ctx.font = `${p.s}px serif`; ctx.fillText(p.e, p.x, p.y); }
+      if (t < 6200) requestAnimationFrame(f); else c.remove(); };
+    f();
+  }
+
+  // ---------- الاختبار ----------
+  const qz = document.querySelector("[data-quiz]"), QD = window.__QUIZ;
+  if (qz && QD) {
+    const st = qz.querySelector(".qz-stage"); let name = "", i = 0, score = [0, 0, 0, 0];
+    const escQ = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const showQ = () => {
+      const [q, opts] = QD.qs[i];
+      st.innerHTML = `<p class="qz-n">${QD.l.q} ${i + 1} ${QD.l.of} ${QD.qs.length}</p><div class="qz-bar"><span style="width:${(i / QD.qs.length) * 100}%"></span></div><h2>${escQ(q)}</h2><div class="qz-opts">${opts.map((o, k) => `<button type="button" data-o="${k}">${escQ(o)}</button>`).join("")}</div>`;
+    };
+    const showR = () => {
+      const best = score.indexOf(Math.max(...score)), [type, phrase, desc, col] = QD.res[best];
+      qz.dataset.c = col;
+      st.innerHTML = `<div class="qz-res"><p class="qz-you">${escQ(name)}${K.serif === "ar" ? "، " : ", "}${QD.l.you}:</p><h2>${escQ(type)}</h2><blockquote>${escQ(phrase)}</blockquote><p>${escQ(desc)}</p>
+<div class="qz-acts"><button type="button" class="pri" data-qimg>${QD.l.img}</button><button type="button" data-qshare>${QD.l.share}</button><button type="button" data-qagain>${QD.l.again}</button></div></div>`;
+      st.querySelector("[data-qimg]").onclick = () => openImg(`${phrase}\n— ${name}: ${type}`, col);
+      st.querySelector("[data-qshare]").onclick = async () => { const u = location.origin + location.pathname, t = QD.l.shareText.replace("{r}", type); if (navigator.share) { try { await navigator.share({ text: t + "\n" + u }); } catch {} } else window.open("https://wa.me/?text=" + encodeURIComponent(t + "\n" + u), "_blank", "noopener"); };
+      st.querySelector("[data-qagain]").onclick = () => { i = 0; score = [0, 0, 0, 0]; delete qz.dataset.c; showQ(); };
+    };
+    qz.addEventListener("click", (e) => {
+      if (e.target.closest("[data-qstart]")) { name = (qz.querySelector("[data-qname]").value.trim() || "…").slice(0, 30); showQ(); }
+      const o = e.target.closest("[data-o]"); if (o) { score[+o.dataset.o]++; i++; i < QD.qs.length ? showQ() : showR(); }
+    });
   }
 
   // فلترة الأسماء

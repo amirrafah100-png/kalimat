@@ -103,6 +103,10 @@ const C = Object.fromEntries(LANGS.map((k) => {
 
 const POETRY = JSON.parse(fs.readFileSync(SRC("content", "poetry.json"), "utf8"));
 const REPLIES = JSON.parse(fs.readFileSync(SRC("content", "replies.json"), "utf8"));
+const FUN = JSON.parse(fs.readFileSync(SRC("content", "fun.json"), "utf8"));
+const funFor = (lk) => FUN[lk] || FUN[L[lk].legal || "ar"] || FUN.ar;
+const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "متصفحك لا يدعم حفظ الفيديو، جرّب Chrome."], tr: ["Video", "Video hazırlanıyor…", "Tarayıcın video kaydetmeyi desteklemiyor, Chrome'u dene."], en: ["Video", "Preparing video…", "Your browser can't save video. Try Chrome."] };
+const vidFor = (lk) => VID[lk] || VID.ar;
 const NAMES = JSON.parse(fs.readFileSync(SRC("content", "names.json"), "utf8"));
 const NAME_HOST = { ar: "ar", khaleeji: "ar", tr: "tr" }; // صفحات الأسماء العربية مشتركة للعربي والخليجي
 const nameHub = (lk) => NAME_HOST[lk] ? `${L[NAME_HOST[lk]].base}${NAMES[NAME_HOST[lk]].hub.slug}.html` : null;
@@ -149,12 +153,15 @@ const I = {
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
   feather: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-6 0-12 4-13 12l-3 4"/><path d="M7 16c5 0 9-3 11-8"/><path d="M9 12h6"/></svg>',
   tash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16"/><path d="M8 6l3-2"/><path d="M14 10l3-2"/><circle cx="7" cy="14" r="1"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></svg>',
+  quiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>',
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
 };
 
-function layout(lk, { url, title, desc, body, alts, color, schema, active, tash }) {
+function layout(lk, { url, title, desc, body, alts, color, schema, active, tash, noindex, extra }) {
   const l = L[lk];
-  pages.push(url);
+  if (!noindex) pages.push(url);
   const nav = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
   const hl = alts ? Object.entries(alts).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${ORIGIN}${u}">`).join("") : "";
   const topics = ORDER.filter((k) => C[lk][k]);
@@ -164,14 +171,17 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash 
   const rpLink = R ? `<a class="pt" href="${l.base}${R.hub.slug}.html"${active === "replies" ? ' aria-current="page"' : ""}>${I.share}${esc(R.hub.nav)}</a>` : "";
   const nh = nameHub(lk);
   const nmLink = nh ? `<a class="pt" href="${nh}"${active === "names" ? ' aria-current="page"' : ""}>${I.feather}${esc(NAMES[NAME_HOST[lk]].hub.nav)}</a>` : "";
-  const bar = poetLink + rpLink + nmLink + mkLink + topics.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}"${k === active ? ' aria-current="page"' : ""}>${esc(C[lk][k].nav)}</a>`).join("");
+  const FU = funFor(lk);
+  const cdLink = `<a class="pt" href="${l.base}card.html"${active === "card" ? ' aria-current="page"' : ""}>${I.gift}${esc(FU.card.nav)}</a>`;
+  const qzLink = `<a class="pt" href="${l.base}quiz.html"${active === "quiz" ? ' aria-current="page"' : ""}>${I.quiz}${esc(FU.quiz.nav)}</a>`;
+  const bar = cdLink + qzLink + poetLink + rpLink + nmLink + mkLink + topics.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}"${k === active ? ' aria-current="page"' : ""}>${esc(C[lk][k].nav)}</a>`).join("");
   const showTash = tash || lk === "ar";
-  const K = { dir: l.dir, lang: l.lang, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
+  const K = { dir: l.dir, lang: l.lang, home: `${BASE}${l.base}`, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none, preparing: vidFor(lk)[1], noVideo: vidFor(lk)[2] }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
   return `<!doctype html>
 <html lang="${l.lang}" dir="${l.dir}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex">' : ""}
 <link rel="canonical" href="${ORIGIN}${url}">${hl}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}"><meta property="og:site_name" content="${esc(l.name)}">
 <meta name="theme-color" content="#FFFFFF">
@@ -187,9 +197,9 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 <nav class="bar" aria-label="${l.ui.topics}"><div class="wrap bar-in">${bar}</div></nav></header>
 <main class="wrap">${body}</main>
 <footer class="foot"><div class="wrap"><a class="mark fm" href="${l.base}"><span class="logo" aria-hidden="true">${l.serif === "ar" ? "ك" : "K"}</span><span>${esc(l.name)}</span></a><h2>${l.ui.topics}</h2><nav class="ft">${topics.map((k) => `<a href="${catUrl(lk, k)}">${esc(C[lk][k].h1)}</a>`).join("")}${POET_LANGS.includes(lk) ? POETRY.themes.map((t) => `<a href="${poetUrl(t.slug)}">${esc(t.h1)}</a>`).join("") : ""}</nav><nav class="fl">${["about", "privacy", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)}</p></div></footer>
-<dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div>${fontRow(lk)}<canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button value="close">${l.ui.close}</button></div></form></dialog>
+<dialog class="img" id="imgdlg"><form method="dialog" class="dlg"><div class="fmt"><button type="button" data-f="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-f="square" aria-pressed="false">${l.ui.square}</button></div>${fontRow(lk)}<canvas id="cv" width="1080" height="1920"></canvas><p class="hint">${l.ui.imgHint}</p><div class="row"><button type="button" class="pri" data-a="save">${l.ui.save}</button><button type="button" class="vid" data-a="video">${I.play}${vidFor(lk)[0]}</button><button value="close">${l.ui.close}</button></div></form></dialog>
 <div class="toast" role="status" aria-live="polite"></div>
-<script>window.__K=${JSON.stringify(K)}</script><script src="/assets/app.js" defer></script>
+<script>window.__K=${JSON.stringify(K)}${extra || ""}</script><script src="/assets/app.js" defer></script>
 </body></html>`;
 }
 
@@ -223,7 +233,7 @@ for (const lk of LANGS) {
   write(path.join(l.base, "index.html"), layout(lk, { url: l.base, title: l.homeTitle, desc: l.homeDesc, alts: l.hreflang ? homeAlts() : null, schema: site,
     body: `<section class="intro"><h1>${esc(l.homeH1)}</h1><p>${esc(l.homeIntro)} <span class="nb">${l.ui.count(total)}</span></p>${searchBox(l)}</section>
 <section class="qotd" data-qotd data-c="${first}"><h2>${l.ui.qotd}</h2><figure class="q" id="qotd"><blockquote>${esc(fq)}</blockquote>${acts(l)}</figure><a class="qsrc" href="${catUrl(lk, first)}">${esc(C[lk][first].h1)}</a></section>
-${groups}<div class="tools">${REPLIES[lk] ? `<a class="tool" href="${l.base}${REPLIES[lk].hub.slug}.html">${I.share}<b>${esc(REPLIES[lk].hub.h1)}</b></a>` : ""}${nameHub(lk) ? `<a class="tool" href="${nameHub(lk)}">${I.feather}<b>${esc(NAMES[NAME_HOST[lk]].hub.h1)}</b></a>` : ""}</div><a class="mkcta" href="${l.base}maker.html">${I.img}<span><b>${esc(l.ui.mk.h1)}</b><small>${esc(l.ui.mk.intro)}</small></span></a>${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(POETRY.hub.h1)}</h2><div class="ptiles">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${esc(t.verses[0][2])}</span></a>`).join("")}</div></section>` : ""}` }));
+${groups}<div class="tools"><a class="tool hot" href="${l.base}card.html">${I.gift}<b>${esc(funFor(lk).card.h1)}</b></a><a class="tool hot" href="${l.base}quiz.html">${I.quiz}<b>${esc(funFor(lk).quiz.h1)}</b></a>${REPLIES[lk] ? `<a class="tool" href="${l.base}${REPLIES[lk].hub.slug}.html">${I.share}<b>${esc(REPLIES[lk].hub.h1)}</b></a>` : ""}${nameHub(lk) ? `<a class="tool" href="${nameHub(lk)}">${I.feather}<b>${esc(NAMES[NAME_HOST[lk]].hub.h1)}</b></a>` : ""}</div><a class="mkcta" href="${l.base}maker.html">${I.img}<span><b>${esc(l.ui.mk.h1)}</b><small>${esc(l.ui.mk.intro)}</small></span></a>${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(POETRY.hub.h1)}</h2><div class="ptiles">${POETRY.themes.map((t) => `<a class="ptile" data-c="${t.color}" href="${poetUrl(t.slug)}"><span class="tn">${esc(t.nav)}</span><span class="pv">${esc(t.verses[0][0])}<br>${esc(t.verses[0][1])}</span><span class="tc">${esc(t.verses[0][2])}</span></a>`).join("")}</div></section>` : ""}` }));
 
   // الردود الجاهزة
   if (REPLIES[lk]) {
@@ -271,6 +281,35 @@ ${secs}
     }
   }
 
+  // بطاقة برابط + الاختبار
+  { const FU = funFor(lk), CA = FU.card, Lb = CA.l;
+    const cardData = `;window.__CARD=${JSON.stringify({ l: Lb, themes: CA.themes })}`;
+    const curl = `${l.base}card.html`;
+    write(curl, layout(lk, { url: curl, title: `${CA.title} | ${l.name}`, desc: CA.desc, active: "card", extra: cardData, color: "birthday",
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(CA.nav)}</span></nav>
+<section class="hero"><h1>${esc(CA.h1)}</h1><p>${esc(CA.intro)}</p></section>
+<section class="cmake" data-card-make>
+<p class="mk-l">${esc(Lb.theme)}</p><div class="themes">${Object.entries(CA.themes).map(([k, t]) => `<button type="button" data-theme="${k}" aria-pressed="false">${t[0]}</button>`).join("")}</div>
+<label class="fld"><span>${esc(Lb.to)}</span><input name="to" maxlength="40" placeholder="${esc(Lb.toPh)}" autocomplete="off"></label>
+<label class="fld"><span>${esc(Lb.msg)}</span><textarea name="msg" rows="4" maxlength="600"></textarea></label>
+<label class="fld"><span>${esc(Lb.from)}</span><input name="from" maxlength="40" placeholder="${esc(Lb.fromPh)}" autocomplete="off"></label>
+<button type="button" class="mk-save" data-make>${I.gift}<span>${esc(Lb.make)}</span></button>
+<div class="cres" hidden><p class="mk-l">${esc(Lb.ready)} ✨</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lb.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lb.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lb.openIt)}</a></div></div>
+</section>` }));
+    const vurl = `${l.base}c.html`;
+    write(vurl, layout(lk, { url: vurl, title: `${CA.h1} | ${l.name}`, desc: CA.desc, noindex: true, extra: cardData,
+      body: `<section class="cview" data-card-view>
+<div class="env" role="button" tabindex="0"><div class="env-back"></div><div class="env-flap"></div><div class="env-front"><span class="env-seal">${l.serif === "ar" ? "ك" : "K"}</span><b class="env-to"></b><small>${esc(Lb.tap)}</small></div></div>
+<article class="ecard" hidden><div class="ec-em"></div><p class="ec-title"></p><h1 class="ec-to"></h1><p class="ec-msg"></p><p class="ec-from"></p></article>
+<div class="ec-acts" hidden><a class="mk-save" href="${l.base}card.html">${I.gift}<span>${esc(Lb.makeOwn)}</span></a><a class="ec-reply" data-reply href="${l.base}card.html">${esc(Lb.reply)}</a></div>
+<p class="cbad" hidden>${esc(Lb.invalid)} <a href="${l.base}card.html">${esc(Lb.makeOwn)}</a></p>
+</section>` }));
+    const QZ = FU.quiz, qurl = `${l.base}quiz.html`;
+    write(qurl, layout(lk, { url: qurl, title: `${QZ.title} | ${l.name}`, desc: QZ.desc, active: "quiz", extra: `;window.__QUIZ=${JSON.stringify({ l: QZ.l, qs: QZ.qs, res: QZ.res })}`,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(QZ.nav)}</span></nav>
+<section class="quiz" data-quiz><div class="qz-stage"><h1>${esc(QZ.h1)}</h1><p>${esc(QZ.intro)}</p><label class="fld"><span>${esc(QZ.l.name)}</span><input data-qname maxlength="30" placeholder="${esc(QZ.l.namePh)}" autocomplete="off"></label><button type="button" class="mk-save" data-qstart>${I.quiz}<span>${esc(QZ.l.start)}</span></button></div></section>` }));
+  }
+
   // صانع البطاقات
   { const m = l.ui.mk, url = `${l.base}maker.html`;
     const cols = ["love", "mother", "ramadan", "eid", "birthday", "night", "morning", "wedding", "friendship", "long"];
@@ -281,7 +320,7 @@ ${secs}
 <p class="mk-l">${m.color}</p><div class="swatches">${cols.map((c, i) => `<button type="button" data-col="${c}" data-c="${c}" aria-pressed="${i === 0}" aria-label="${c}"></button>`).join("")}</div>
 <p class="mk-l">${lk === "tr" ? "Yazı tipi" : lk === "en" ? "Font" : "الخط"}</p>${fontRow(lk)}
 <p class="mk-l">${m.size}</p><div class="fmt"><button type="button" data-mf="story" aria-pressed="true">${l.ui.status}</button><button type="button" data-mf="square" aria-pressed="false">${l.ui.square}</button></div>
-<button type="button" class="mk-save" data-msave>${I.img}<span>${l.ui.save}</span></button></div>
+<button type="button" class="mk-save" data-msave>${I.img}<span>${l.ui.save}</span></button><button type="button" class="mk-save vid" data-mvideo>${I.play}<span>${vidFor(lk)[0]}</span></button></div>
 <canvas class="mk-cv" width="1080" height="1920"></canvas></section>` })); }
 
   // صفحات القصائد (عربي فقط)

@@ -555,3 +555,11 @@ html.noscroll{overflow:hidden}
   .f-col ul{grid-template-columns:1fr;gap:7px;padding:0}
   .f-bot{flex-direction:row;justify-content:space-between;align-items:center}
 }
+/* إصلاح تمدد صانع الدعوة على الشاشات الصغيرة */
+.ivmk{grid-template-columns:minmax(0,1fr)}
+.ivmk-form,.ivmk-pv{min-width:0}
+.ivrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ivrow:has(.f-b[hidden]){grid-template-columns:minmax(0,1fr)}
+.fld{min-width:0}
+.fld input,.fld textarea{width:100%;min-width:0;box-sizing:border-box}
+@media (min-width:860px){.ivmk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}

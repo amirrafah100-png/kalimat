@@ -287,3 +287,6 @@ canvas.fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-
 .qz-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .qz-acts button{height:42px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 14px var(--ui);cursor:pointer}
 .qz-acts .pri{background:#fff;color:var(--c2);border-color:#fff}
+.legal h2{font:600 19px/1.4 var(--ui);margin:22px 0 6px}
+.legal ul{padding-inline-start:20px}
+.legal li{margin:4px 0}

@@ -307,6 +307,9 @@
     if (tt) { let on = false; addEventListener("scroll", () => { const s = scrollY > 900; if (s !== on) { on = s; tt.hidden = !s; } }, { passive: true }); tt.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" })); }
   }
 
+  // الفوتر: الأقسام مفتوحة على الشاشات الكبيرة
+  if (matchMedia("(min-width: 760px)").matches) document.querySelectorAll(".f-col").forEach((d) => (d.open = true));
+
   // ---------- فهرس البحث ----------
   let IDX = null;
   const loadIdx = async () => { if (IDX) return IDX; try { IDX = await (await fetch(K.index)).json(); } catch { IDX = []; } return IDX; };

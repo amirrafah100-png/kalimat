@@ -524,3 +524,34 @@ html.noscroll{overflow:hidden}
 .intent[data-k=ai] .ii{background:rgba(233,196,106,.18)}
 .intent[data-k=ai] .ii svg{fill:#E9C46A;stroke:none}
 .bar .pt svg path{vector-effect:non-scaling-stroke}
+
+/* ===== الفوتر الجديد ===== */
+.foot{padding:34px 0 28px;margin-top:40px;border-top:1px solid rgba(217,178,90,.18)}
+.f-top{display:grid;gap:22px}
+.f-brand p{margin:10px 0 14px;max-width:38ch;line-height:1.8;color:var(--nightSoft)}
+.f-brand .fm{margin:0}
+.f-langs{display:flex;flex-wrap:wrap;gap:6px}
+.f-langs a{text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(239,232,214,.16);color:var(--nightInk)}
+.f-langs a[aria-current]{background:var(--goldL);border-color:var(--goldL);color:var(--night2)}
+.f-cols{display:grid;gap:0;border-top:1px solid rgba(239,232,214,.08)}
+.f-col{border-bottom:1px solid rgba(239,232,214,.08)}
+.f-col summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 2px;cursor:pointer;font:600 14.5px var(--ui);color:var(--nightInk)}
+.f-col summary::-webkit-details-marker{display:none}
+.f-col summary::after{content:"";width:8px;height:8px;border-inline-end:1.6px solid var(--goldL);border-bottom:1.6px solid var(--goldL);transform:rotate(45deg);transition:transform .2s;margin-inline-end:4px}
+.f-col[open] summary::after{transform:rotate(-135deg)}
+.f-col ul{list-style:none;margin:0;padding:0 2px 14px;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.f-col a{text-decoration:none;font-size:14px;color:var(--nightSoft)}
+.f-col a:hover{color:var(--goldL)}
+.f-bot{display:flex;flex-direction:column;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(239,232,214,.08)}
+.f-bot .fl{border:0;padding:0;gap:6px 18px}
+.f-bot .fl a{color:var(--nightSoft);font-size:13px}
+.f-bot p{margin:0;font-size:12.5px;color:rgba(239,232,214,.5)}
+@media (min-width:760px){
+  .f-top{grid-template-columns:260px 1fr;gap:40px}
+  .f-cols{grid-template-columns:repeat(4,1fr);gap:26px 24px;border:0}
+  .f-col{border:0}
+  .f-col summary{padding:0 0 10px;pointer-events:none;color:var(--goldL);font-size:13px}
+  .f-col summary::after{display:none}
+  .f-col ul{grid-template-columns:1fr;gap:7px;padding:0}
+  .f-bot{flex-direction:row;justify-content:space-between;align-items:center}
+}

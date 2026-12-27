@@ -77,12 +77,17 @@ async function write(req, env, h) {
 async function image(req, env, h) {
   const b = await req.json().catch(() => ({}));
   const scene = String(b.scene || "soft golden light, calm sea at sunset").replace(/[^\w\s,.'-]/g, " ").slice(0, 300);
-  const out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-    prompt: `${scene}. Vertical composition, cinematic, soft light, high detail, no text, no letters, no watermark.`,
-    steps: 4, width: 576, height: 1024, seed: Math.floor(Math.random() * 1e9),
-  });
-  if (!out?.image) return json({ error: "img" }, h, 502);
-  return json({ image: out.image }, h);
+  let out;
+  try {
+    out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
+      prompt: `${scene}. Vertical portrait composition, cinematic, soft light, high detail, no text, no letters, no watermark.`,
+      steps: 4, seed: Math.floor(Math.random() * 1e9),
+    });
+  } catch (e) { return json({ error: "img", detail: String(e && e.message || e).slice(0, 200) }, h, 502); }
+  let img = out && out.image;
+  if (!img && out instanceof ReadableStream) { const buf = new Uint8Array(await new Response(out).arrayBuffer()); let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000)); img = btoa(s); }
+  if (!img) return json({ error: "img", detail: "empty" }, h, 502);
+  return json({ image: img }, h);
 }
 
 export default {

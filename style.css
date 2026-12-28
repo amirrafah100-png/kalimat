@@ -563,3 +563,15 @@ html.noscroll{overflow:hidden}
 .fld{min-width:0}
 .fld input,.fld textarea{width:100%;min-width:0;box-sizing:border-box}
 @media (min-width:860px){.ivmk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+/* زر «اكتبلي» داخل البطاقة والدعوة */
+.aifill{display:flex;flex-direction:column;gap:8px;margin-top:-4px}
+.aifill-b{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:0;cursor:pointer;color:#fff;font:600 13.5px var(--ui);background:linear-gradient(120deg,#5B3FD6,#2B88D8)}
+.aifill-b svg{width:16px;height:16px;fill:#FFE9A8;stroke:none}
+.aifill-b.busy{opacity:.7}
+.aisug{display:flex;flex-direction:column;gap:6px}
+.aisug-l,.aisug-w{margin:0;font-size:12.5px;color:var(--muted)}
+.aisug-w::after{content:"…"}
+.aisug-l::after{content:none}
+.aisug-i{text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 14.5px/1.7 var(--qa);cursor:pointer}
+.lat .aisug-i{font-family:var(--ui)}
+.aisug-i.on{border-color:#7C5CFF;box-shadow:0 0 0 3px rgba(124,92,255,.15)}

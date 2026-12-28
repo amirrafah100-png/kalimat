@@ -35,6 +35,8 @@ function prompt(mode, text, dialect, tone) {
   const D = DIALECTS[dialect] || DIALECTS.fusha, T = TONES[tone] || TONES.touching;
   const rules = `Write ONLY in ${D}. Be original: avoid clichés and famous quotes. Use concrete, modern, specific details from the user's situation. Keep each item under 60 words. No hashtags, no emojis except at most one at the end. Never include hate, sexual content, insults, threats or anything harmful; if the request asks for that, return gentle, kind items instead.`;
   if (mode === "reply") return `Someone received this message and needs replies they can send back:\n"""${text}"""\nWrite 3 different replies: 1) warm and kind, 2) clever and smart, 3) light and funny (still polite). ${rules}`;
+  if (mode === "card") return `Write 3 different short greeting-card messages for this:\n"""${text}"""\nAddress the recipient by name if a name is given and sign naturally if a sender is given. Max 45 words each. ${rules}`;
+  if (mode === "invite") return `Write 3 different short, elegant invitation texts inviting guests to this event:\n"""${text}"""\nWarm and welcoming; do not repeat the date, time or venue (they are shown separately). Max 35 words each. ${rules}`;
   if (mode === "poem") return `Turn this idea into short poetry:\n"""${text}"""\nWrite 3 different short poems of 2 to 4 lines each, with rhyme. Separate lines with " / ". Tone: ${T}. ${rules}`;
   return `Write a personal message for this situation:\n"""${text}"""\nWrite 3 different versions. Tone: ${T}. Address the person directly when it fits. ${rules}`;
 }

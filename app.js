@@ -310,6 +310,35 @@
   // الفوتر: الأقسام مفتوحة على الشاشات الكبيرة
   if (matchMedia("(min-width: 760px)").matches) document.querySelectorAll(".f-col").forEach((d) => (d.open = true));
 
+  // ---------- «اكتبلي» داخل البطاقة والدعوة ----------
+  document.querySelectorAll("[data-aifill]").forEach((box) => {
+    const A = K.ai || {}, kind = box.dataset.aifill, form = box.closest("[data-card-make],[data-inv-make]");
+    const ta = form && form.querySelector(kind === "card" ? "[name=msg]" : "[name=x]");
+    const btn = box.querySelector(".aifill-b"), sug = box.querySelector(".aisug");
+    if (!A.ep || !ta) { box.hidden = true; return; }
+    const day = new Date().toISOString().slice(0, 10);
+    const used = () => { try { const o = JSON.parse(localStorage.getItem("ai_used") || "{}"); return o.d === day ? o : { d: day, txt: 0, img: 0 }; } catch { return { d: day, txt: 0, img: 0 }; } };
+    const val = (n) => (form.querySelector(`[name=${n}]`)?.value || "").trim();
+    const ctx = () => {
+      if (kind === "card") return `Occasion: ${form.querySelector("[data-theme][aria-pressed=true]")?.textContent || ""}. To: ${val("to") || "-"}. From: ${val("from") || "-"}.`;
+      return `Event: ${form.querySelector("button[data-type][aria-pressed=true]")?.textContent || ""}. Names: ${[val("a"), val("b")].filter(Boolean).join(" & ") || "-"}. Date: ${val("d") || "-"} ${val("tm")}. Venue: ${val("v") || "-"}.`;
+    };
+    btn.addEventListener("click", async () => {
+      const u = used(); if (u.txt >= 15) { toast(A.limit); return; }
+      btn.disabled = true; btn.classList.add("busy"); sug.hidden = false; sug.innerHTML = `<p class="aisug-w">${A.wait}</p>`;
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
+      try {
+        const r = await fetch(A.ep.replace(/\/$/, "") + "/write", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: kind, text: ctx(), dialect: A.d, tone: "touching" }), signal: ac.signal });
+        const d = await r.json(); if (!r.ok || !d.items) throw 0;
+        u.txt++; try { localStorage.setItem("ai_used", JSON.stringify(u)); } catch {}
+        sug.innerHTML = `<p class="aisug-l">${A.pick}</p>`;
+        d.items.forEach((t) => { const b = document.createElement("button"); b.type = "button"; b.className = "aisug-i"; b.dir = "auto"; b.textContent = t; b.onclick = () => { ta.value = t; ta.dispatchEvent(new Event("input", { bubbles: true })); sug.querySelectorAll(".aisug-i").forEach((x) => x.classList.toggle("on", x === b)); }; sug.appendChild(b); });
+        btn.querySelector("span").textContent = A.more;
+      } catch { sug.innerHTML = `<p class="aisug-w">${A.err}</p>`; }
+      finally { clearTimeout(to); btn.disabled = false; btn.classList.remove("busy"); }
+    });
+  });
+
   // ---------- فهرس البحث ----------
   let IDX = null;
   const loadIdx = async () => { if (IDX) return IDX; try { IDX = await (await fetch(K.index)).json(); } catch { IDX = []; } return IDX; };

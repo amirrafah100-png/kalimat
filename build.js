@@ -138,6 +138,12 @@ const UX = {
 UX.khaleeji = UX.ar;
 const AI = JSON.parse(fs.readFileSync(SRC("content", "ai.json"), "utf8"));
 const aiFor = (lk) => AI[INV_HOST[lk]];
+const AIFILL = {
+  ar: { card: "اكتبلي التهنئة بالذكاء الاصطناعي", invite: "اكتبلي نص الدعوة بالذكاء الاصطناعي", wait: "عم يكتب", pick: "اختر صيغة، وبتقدر تعدّل عليها:", err: "ما زبط هلق، جرّب بعد شوي", limit: "وصلت للحد اليومي، ارجع بكرة", more: "غيرهن" },
+  tr: { card: "Tebriği yapay zekâ yazsın", invite: "Davet metnini yapay zekâ yazsın", wait: "Yazıyor", pick: "Birini seç, sonra düzenleyebilirsin:", err: "Şu an olmadı, biraz sonra dene", limit: "Günlük sınıra ulaştın, yarın tekrar dene", more: "Başka" },
+  en: { card: "Let AI write the message", invite: "Let AI write the invitation", wait: "Writing", pick: "Pick one, then edit it if you like:", err: "Didn't work right now, try again shortly", limit: "You've reached today's limit, try tomorrow", more: "More" },
+};
+const aiFillBtn = (lk, kind) => `<div class="aifill" data-aifill="${kind}"><button type="button" class="aifill-b">${I.spark}<span>${esc(AIFILL[INV_HOST[lk]][kind])}</span></button><div class="aisug" hidden></div></div>`;
 const INV = JSON.parse(fs.readFileSync(SRC("content", "invite.json"), "utf8"));
 const INV_HOST = { ar: "ar", khaleeji: "ar", tr: "tr", en: "en" };
 const invFor = (lk) => INV[INV_HOST[lk]];
@@ -275,7 +281,7 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
   const U = UX[lk];
   const bar = U.intents.map(([k, t]) => { const u = linkFor(lk, k); if (!u) return ""; const cur = (ACTIVE_OF[k] && ACTIVE_OF[k] === active) || (k.startsWith("t:") && k.slice(2) === active) || (k === "duas" && active === "duas"); return `<a class="pt${k === "ai" ? " hot" : ""}" href="${u}"${cur ? ' aria-current="page"' : ""}>${icoFor(k)}${esc(k === "ai" ? aiFor(lk).nav : t)}</a>`; }).join("");
   const showTash = tash || lk === "ar";
-  const K = { dir: l.dir, lang: l.lang, home: `${BASE}${l.base}`, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none, preparing: vidFor(lk)[1], noVideo: vidFor(lk)[2] }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json` };
+  const K = { dir: l.dir, lang: l.lang, home: `${BASE}${l.base}`, ui: { copied: l.ui.copied, save: l.ui.save, none: l.ui.none, preparing: vidFor(lk)[1], noVideo: vidFor(lk)[2] }, serif: l.serif, domain: SHOWN, colors: COLORS, index: `${BASE}${l.base}search.json`, ai: { ep: CFG.aiEndpoint || "", d: { ar: "fusha", khaleeji: "khaleeji", tr: "tr", en: "en" }[lk], ...AIFILL[INV_HOST[lk]] } };
   return `<!doctype html>
 <html lang="${l.lang}" dir="${l.dir}">
 <head>
@@ -432,8 +438,9 @@ ${secs}
 <div class="ivrow"><label class="fld"><span>${esc(Lv.date)}</span><input name="d" type="date"></label><label class="fld"><span>${esc(Lv.time)}</span><input name="tm" type="time"></label></div>
 <label class="fld"><span>${esc(Lv.venue)}</span><input name="v" maxlength="140" autocomplete="off"></label>
 <label class="fld"><span>${esc(Lv.host)}</span><input name="h" maxlength="160" autocomplete="off"></label>
-<details class="ivmore"><summary>${esc(Lv.optional)}</summary>
 <label class="fld"><span>${esc(Lv.msg)}</span><textarea name="x" rows="3" maxlength="500"></textarea></label>
+${aiFillBtn(lk, "invite")}
+<details class="ivmore"><summary>${esc(Lv.optional)}</summary>
 <label class="fld"><span>${lk === "ar" ? "سطر أعلى الدعوة (آية، بسملة…)" : lk === "tr" ? "Üst satır (isteğe bağlı)" : "Top line (optional)"}</span><input name="o" maxlength="200" autocomplete="off"></label>
 <label class="fld"><span>${esc(Lv.map)}</span><input name="m" type="url" dir="ltr" placeholder="https://maps.app.goo.gl/…" autocomplete="off"></label>
 <label class="fld"><span>${esc(Lv.phone)}</span><input name="p" type="tel" dir="ltr" placeholder="${esc(Lv.phonePh)}" autocomplete="off"></label>
@@ -476,6 +483,7 @@ ${maker(type)}${info(type)}${ivJs}` }));
 <p class="mk-l">${esc(Lb.theme)}</p><div class="themes">${Object.entries(CA.themes).map(([k, t]) => `<button type="button" data-theme="${k}" aria-pressed="false">${t[0]}</button>`).join("")}</div>
 <label class="fld"><span>${esc(Lb.to)}</span><input name="to" maxlength="40" placeholder="${esc(Lb.toPh)}" autocomplete="off"></label>
 <label class="fld"><span>${esc(Lb.msg)}</span><textarea name="msg" rows="4" maxlength="600"></textarea></label>
+${aiFillBtn(lk, "card")}
 <label class="fld"><span>${esc(Lb.from)}</span><input name="from" maxlength="40" placeholder="${esc(Lb.fromPh)}" autocomplete="off"></label>
 <button type="button" class="mk-save" data-make>${I.gift}<span>${esc(Lb.make)}</span></button>
 <div class="cres" hidden><p class="mk-l">${esc(Lb.ready)}</p><input readonly dir="ltr"><div class="cres-b"><button type="button" data-copylink>${esc(Lb.copy)}</button><a data-wa target="_blank" rel="noopener">${esc(Lb.send)}</a><a data-open target="_blank" rel="noopener">${esc(Lb.openIt)}</a></div></div>

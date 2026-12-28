@@ -8,23 +8,22 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import json, urllib.request, time
-          L = json.load(open("tools/duas_plain.json", encoding="utf-8"))
-          chunks, cur = [], []
-          for i, l in enumerate(L):
-              if sum(len(x) for _, x in cur) + len(l) > 1500: chunks.append(cur); cur = []
-              cur.append((i, l))
-          if cur: chunks.append(cur)
-          for ch in chunks:
-              body = json.dumps({"mode": "tashkeel", "lang": "ar", "text": "\n".join(x for _, x in ch)}).encode()
+          import json, urllib.request, time, os
+          src = "tools/duas_retry.json" if os.path.exists("tools/duas_retry.json") else "tools/duas_plain.json"
+          raw = json.load(open(src, encoding="utf-8"))
+          items = raw if raw and isinstance(raw[0], list) else list(enumerate(raw))
+          SEP = " ⁂ "
+          for s0 in range(0, len(items), 8):
+              ch = items[s0:s0 + 8]
+              body = json.dumps({"mode": "tashkeel", "lang": "ar", "text": SEP.join(x for _, x in ch)}).encode()
+              out = ""
               for attempt in range(3):
                   try:
                       req = urllib.request.Request("https://kalimat.mohamad10235.workers.dev/lang", data=body, headers={"Origin": "https://sozkalimat.com", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (kalimat-ci)"})
-                      out = json.load(urllib.request.urlopen(req, timeout=60)).get("text", "")
-                      break
+                      out = json.load(urllib.request.urlopen(req, timeout=60)).get("text", ""); break
                   except Exception as e:
-                      out = ""; print("ERR", repr(e)[:200]); time.sleep(5)
-              res = [x.strip() for x in out.split("\n") if x.strip()]
+                      print("ERR", repr(e)[:200]); time.sleep(8)
+              res = [x.strip() for x in out.replace("\n", " ").split("⁂") if x.strip()]
               print("TK", json.dumps({"ids": [i for i, _ in ch], "res": res}, ensure_ascii=False))
               time.sleep(2)
           PY

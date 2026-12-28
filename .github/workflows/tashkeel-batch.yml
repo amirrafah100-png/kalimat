@@ -19,11 +19,11 @@ jobs:
               body = json.dumps({"mode": "tashkeel", "lang": "ar", "text": "\n".join(x for _, x in ch)}).encode()
               for attempt in range(3):
                   try:
-                      req = urllib.request.Request("https://kalimat.mohamad10235.workers.dev/lang", data=body, headers={"Origin": "https://sozkalimat.com", "Content-Type": "application/json"})
+                      req = urllib.request.Request("https://kalimat.mohamad10235.workers.dev/lang", data=body, headers={"Origin": "https://sozkalimat.com", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (kalimat-ci)"})
                       out = json.load(urllib.request.urlopen(req, timeout=60)).get("text", "")
                       break
                   except Exception as e:
-                      out = ""; time.sleep(5)
+                      out = ""; print("ERR", repr(e)[:200]); time.sleep(5)
               res = [x.strip() for x in out.split("\n") if x.strip()]
               print("TK", json.dumps({"ids": [i for i, _ in ch], "res": res}, ensure_ascii=False))
               time.sleep(2)

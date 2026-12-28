@@ -136,7 +136,7 @@
   // واجهة
   const $ = (s) => root.querySelector(s);
   const inp = $("[data-kh-name]"), sub = $("[data-kh-sub]"), grid = $("[data-kh-grid]"), big = $("[data-kh-big]"), kr = $("[data-kh-kash]");
-  inp.value = st.name;
+  inp.value = "";
   const thumbs = STYLES.map((s) => { const b = document.createElement("button"); b.type = "button"; b.className = "kh-th"; b.dataset.s = s; b.setAttribute("aria-pressed", s === st.style); b.innerHTML = `<canvas></canvas><span>${K.styles[s]}</span>`; grid.appendChild(b); return b; });
   let raf = 0;
   const draw = (all = true) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (all) thumbs.forEach((b) => render(b.firstChild, b.dataset.s, 0.3)); render(big, st.style, 1); root.classList.toggle("story", st.size === "story"); }); };

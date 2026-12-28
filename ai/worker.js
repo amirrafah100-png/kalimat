@@ -45,11 +45,13 @@ function prompt(mode, text, dialect, tone) {
 const SCHEMA = { type: "OBJECT", properties: { items: { type: "ARRAY", items: { type: "STRING" } }, scene: { type: "STRING" } }, required: ["items", "scene"] };
 const SYSTEM = "You are a gifted writer of greetings, replies and short poems for an Arabic/Turkish/English quotes website. Also return 'scene': one short English description (max 25 words) of a beautiful, text-free, photorealistic or painterly background image that matches the mood (no people's faces, no text, no letters).";
 
-async function gemini(env, model, body) {
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(body),
-  });
-  return r;
+async function gemini(env, model, body, ms = 22000) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try {
+    return await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY }, body: JSON.stringify(body), signal: ac.signal,
+    });
+  } catch { return new Response("{}", { status: 504 }); } finally { clearTimeout(t); }
 }
 
 async function write(req, env, h) {
@@ -61,7 +63,7 @@ async function write(req, env, h) {
     contents: [{ role: "user", parts: [{ text: prompt(b.mode, text, b.dialect, b.tone) }] }],
     generationConfig: { temperature: 1, maxOutputTokens: 900, responseMimeType: "application/json", responseSchema: SCHEMA },
   };
-  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest", "gemini-2.5-flash"].filter(Boolean))];
+  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest", "gemini-3.5-flash"].filter(Boolean))];
   const tried = [];
   for (const m of models) {
     const r = await gemini(env, m, body);
@@ -123,7 +125,7 @@ async function langTool(req, env, h, ip) {
   const task = langTask(b.mode, text, lang, b.style); if (!task) return json({ error: "mode" }, h, 400);
   const [schema, temp, prompt] = task;
   const body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: temp, maxOutputTokens: 4000, responseMimeType: "application/json", responseSchema: schema } };
-  const models = [...new Set([env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"].filter(Boolean))];
+  const models = [...new Set([env.GEMINI_LANG_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash"].filter(Boolean))];
   const tried = [];
   for (const m of models) {
     const r = await gemini(env, m, body);

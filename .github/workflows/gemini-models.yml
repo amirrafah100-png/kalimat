@@ -1,0 +1,11 @@
+# عرض نماذج Gemini المتاحة لمفتاح الموقع (بدون طباعة المفتاح)
+name: Gemini models
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.GEMINI_KEY }}
+        run: |
+          curl -s "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200" -H "x-goog-api-key: $K" | python3 -c "import sys,json;[print(m['name'],m.get('supportedGenerationMethods')) for m in json.load(sys.stdin).get('models',[]) if 'generateContent' in m.get('supportedGenerationMethods',[])]"

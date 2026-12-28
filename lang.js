@@ -21,8 +21,8 @@
     out.hidden = false;
     if (mode === "irab" || mode === "parse") {
       if (!d.rows || !d.rows.length) { out.innerHTML = `<p class="calc-err">${esc(d.note || L.empty)}</p>`; return; }
-      out.dataset.copy = d.rows.map((r) => `${r.w}: ${r.i}`).join("\n") + (d.note ? `\n${d.note}` : "");
-      out.innerHTML = `<div class="lt-rows">${d.rows.map((r) => `<div class="lt-row"><b>${esc(r.w)}</b><span>${esc(r.i)}</span></div>`).join("")}</div>${d.note ? `<p class="lt-note">${esc(d.note)}</p>` : ""}<div class="lt-actions">${copyBtn(true)}</div>`;
+      out.dataset.copy = (d.text ? d.text + "\n\n" : "") + d.rows.map((r) => `${r.w}: ${r.i}`).join("\n") + (d.note ? `\n${d.note}` : "");
+      out.innerHTML = `${mode === "irab" && d.text ? `<div class="lt-card tk lt-voc"><small>${esc(L.voweled)}</small><p class="lt-txt">${esc(d.text)}</p>${copyBtn()}</div>` : ""}<div class="lt-rows">${d.rows.map((r) => `<div class="lt-row"><b>${esc(r.w)}</b><span>${esc(r.i)}</span></div>`).join("")}</div>${d.note ? `<p class="lt-note">${esc(d.note)}</p>` : ""}<div class="lt-actions">${copyBtn(true)}</div>`;
     } else if (mode === "proof") {
       out.dataset.copy = d.text || "";
       out.innerHTML = `<div class="lt-card"><p class="lt-txt">${esc(d.text)}</p>${copyBtn()}</div>${d.fixes && d.fixes.length ? `<h3>${esc(L.fixes.replace("{n}", d.fixes.length))}</h3><ul class="lt-fixes">${d.fixes.map((f) => `<li><del>${esc(f.from)}</del><ins>${esc(f.to)}</ins><small>${esc(f.why)}</small></li>`).join("")}</ul>` : `<p class="lt-note">${esc(L.noErr)}</p>`}`;

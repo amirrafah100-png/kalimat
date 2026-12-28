@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_SC = VER("sc.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -134,13 +134,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -202,6 +202,60 @@ const SKYT = {
     stepsH: "How to see the sky on the night you were born", steps: ["Enter your birth date and time if you know it (otherwise leave 9 PM).", "Pick the city you were born in, or tap «My location».", "Choose the star map or the moon, the colors and size, then save or share."], faqH: "FAQ", faq: [["Is this really the sky from that night?", "Yes. Star and moon positions are calculated astronomically from a real star catalogue for your date, time and city."], ["What if I don't know my birth time?", "Leave it at 9 PM. The moon phase barely changes within a day, and the stars turn slowly with the hours."], ["Why isn't the moon on my map?", "It was below the horizon at that hour. Choose «The moon that night» to see its phase."], ["Can I print it as a gift?", "Yes. Pick the poster size and save the image; it works for small and medium prints."]] },
 };
 const skyFor = (lk) => SKYT[INV_HOST[lk]];
+const SCR = {
+  ar: { l: { from: "من: {n}", to: "إلى: {n}", scratch: "اخدش هنا بإصبعك", scratchSub: "امسح الطبقة لتعرف السر", boy: "ولد!", girl: "بنت!", genderLine: "مبروك، الله يتمّم على خير", eidyours: "عيديتك", copied: "تم النسخ", all: "اكشف الكل", own: "اعمل رسالتك السرّية", reply: "ردّ عليه برسالة سرّية", bad: "الرابط غير مكتمل أو انقطع عند النسخ.", gen: "اصنع الرابط", ready: "الرابط جاهز! ابعته واتركه يكتشف السر", copy: "نسخ الرابط", wa: "واتساب", share: "مشاركة", preview: "جرّبها بنفسك" },
+    f: { type: "المناسبة", a: "اسم اللي رح تبعتله", f: "اسمك", q: "جملة على البطاقة قبل الخدش", s: "السر المخفي تحت الخدش", m: "مبلغ العيدية أو الهدية", g: "المولود" },
+    types: {
+      secret: { label: "سر / مفاجأة", teaser: "عندي إلك سر… اخدشه لتعرفه", secretPh: "اكتب السر هون…", waText: "عندي إلك سر 🤫 افتح الرابط واخدش لتعرفه" },
+      pregnancy: { label: "إعلان حمل", teaser: "عندي خبر رح يغيّر حياتنا…", secretPh: "مثلًا: رح تصير بابا ❤️", waText: "عندي خبر مهم إلك، افتح واخدش 🤍" },
+      gender: { label: "كشف جنس المولود", teaser: "ولد ولا بنت؟ اخدش لتعرف!", secretPh: "", waText: "ولد ولا بنت؟ 👶 افتح الرابط واخدش لتعرف" },
+      love: { label: "طلب زواج / حب", teaser: "في سؤال بقلبي من زمان…", secretPh: "مثلًا: بتقبلي تكوني شريكة عمري؟", waText: "في شي بدي قلك ياه ❤️ افتح واخدش" },
+      eid: { label: "عيدية", teaser: "عيدك مبارك! عيديتك مخبّاية هون…", secretPh: "رسالة مع العيدية (اختياري)", waText: "عيدك مبارك 🌙 عيديتك بالرابط، اخدش لتشوفها" },
+      birthday: { label: "عيد ميلاد", teaser: "كل عام وأنت بخير! في مفاجأة إلك…", secretPh: "مثلًا: هديتك بانتظارك بالسيارة 🎁", waText: "عيد ميلاد سعيد 🎂 في مفاجأة إلك بالرابط" },
+      sorry: { label: "اعتذار / مصالحة", teaser: "في كلمة ما عرفت قولها بوجهك…", secretPh: "مثلًا: سامحني، اشتقتلك كتير", waText: "في كلمة إلك، افتح الرابط واخدش 🤍" },
+    },
+    pages: {
+      secret: { slug: "risala-sirriya", nav: "رسالة سرّية بالخدش", title: "رسالة سرّية بالخدش: مفاجأة برابط يكشفها بإصبعه (مجانًا)", h1: "رسالة سرّية بالخدش", desc: "اكتب سرًّا أو مفاجأة، وابعت رابطًا يفتحه الشخص ويخدش الشاشة بإصبعه حتى يظهر السر: إعلان حمل، طلب زواج، اعتذار، مفاجأة عيد ميلاد. مجانًا وبدون تسجيل.", intro: "اكتب السر، وابعت الرابط على واتساب. اللي بيفتحه بيشوف بطاقة مغطّاة بطبقة ذهبية، بيخدشها بإصبعه شوي شوي حتى يبيّن السر، وبعدها احتفال.", type: "secret" },
+      eid: { slug: "eidiya-elektroniya", nav: "عيدية إلكترونية", title: "عيدية إلكترونية بالخدش: ابعت عيدية برابط مع رسالة (مجانًا)", h1: "عيدية إلكترونية بالخدش", desc: "ابعت عيدية العيد برابط: المبلغ أو الهدية مخبّأ تحت طبقة ذهبية يخدشها بإصبعه، مع رسالة تهنئة واحتفال. لعيد الفطر وعيد الأضحى، مجانًا.", intro: "اكتب مبلغ العيدية أو الهدية ورسالة قصيرة، وابعت الرابط للأولاد والأهل. بيخدشوا الشاشة ليكتشفوا عيديتهم.", type: "eid" },
+      gender: { slug: "kashf-jins-al-mawloud", nav: "كشف جنس المولود", title: "كشف جنس المولود بالخدش: بطاقة ولد ولا بنت برابط (مجانًا)", h1: "كشف جنس المولود", desc: "فاجئ الأهل والأصحاب: ابعت رابطًا يخدشونه بإصبعهم ليعرفوا إذا المولود ولد أو بنت، مع احتفال باللون الأزرق أو الوردي. مجانًا.", intro: "اختر ولد أو بنت، واكتب اسمك، وابعت الرابط للعيلة. ولا حدا بيعرف قبل ما يخدش.", type: "gender" },
+    },
+    stepsH: "كيف تشتغل؟", steps: ["اختر المناسبة واكتب السر أو العيدية.", "اضغط «اصنع الرابط» وابعته على واتساب.", "اللي بيفتحه بيخدش الطبقة بإصبعه حتى يظهر السر، وبعدها احتفال صغير."], faqH: "أسئلة شائعة", faq: [["هل حدا غير المرسل إليه بيقدر يشوف السر؟", "السر محفوظ داخل الرابط نفسه وما بينحفظ عندنا، فاللي معه الرابط بس بيشوفه. لا تكتب معلومات حساسة."], ["هل العيدية فلوس حقيقية؟", "لا، هي بطاقة تهنئة بتكشف المبلغ أو الهدية اللي رح تعطيها بنفسك."], ["ما بيقدر يخدش؟", "في زر «اكشف الكل» تحت البطاقة."]] },
+  tr: { l: { from: "Gönderen: {n}", to: "Alıcı: {n}", scratch: "Parmağınla kazı", scratchSub: "Sırrı görmek için katmanı sil", boy: "Erkek!", girl: "Kız!", genderLine: "Tebrikler, Allah hayırlı uzun ömür versin", eidyours: "Bayram harçlığın", copied: "Kopyalandı", all: "Hepsini aç", own: "Kendi gizli mesajını yap", reply: "Gizli mesajla cevap ver", bad: "Bağlantı eksik ya da kopyalarken bozulmuş.", gen: "Bağlantıyı oluştur", ready: "Bağlantı hazır! Gönder, sırrı kendisi keşfetsin", copy: "Bağlantıyı kopyala", wa: "WhatsApp", share: "Paylaş", preview: "Kendin dene" },
+    f: { type: "Konu", a: "Alıcının adı", f: "Senin adın", q: "Kazımadan önce görünen cümle", s: "Kazıyınca çıkacak sır", m: "Harçlık tutarı ya da hediye", g: "Bebek" },
+    types: {
+      secret: { label: "Sır / sürpriz", teaser: "Sana bir sırrım var… kazı ve öğren", secretPh: "Sırrını buraya yaz…", waText: "Sana bir sırrım var 🤫 bağlantıyı aç ve kazı" },
+      pregnancy: { label: "Hamilelik müjdesi", teaser: "Hayatımızı değiştirecek bir haberim var…", secretPh: "Örneğin: Baba oluyorsun ❤️", waText: "Sana önemli bir haberim var, aç ve kazı 🤍" },
+      gender: { label: "Cinsiyet sürprizi", teaser: "Kız mı, erkek mi? Kazı ve öğren!", secretPh: "", waText: "Kız mı erkek mi? 👶 bağlantıyı aç ve kazı" },
+      love: { label: "Evlilik teklifi / aşk", teaser: "Kalbimde uzun zamandır bir soru var…", secretPh: "Örneğin: Benimle evlenir misin?", waText: "Sana söylemek istediğim bir şey var ❤️ aç ve kazı" },
+      eid: { label: "Bayram harçlığı", teaser: "Bayramın mübarek! Harçlığın burada saklı…", secretPh: "Harçlıkla birlikte mesaj (isteğe bağlı)", waText: "Bayramın mübarek 🌙 harçlığın bağlantıda, kazı ve gör" },
+      birthday: { label: "Doğum günü", teaser: "İyi ki doğdun! Sana bir sürprizim var…", secretPh: "Örneğin: Hediyen arabada seni bekliyor 🎁", waText: "İyi ki doğdun 🎂 bağlantıda sana bir sürpriz var" },
+      sorry: { label: "Özür / barışma", teaser: "Yüzüne söyleyemediğim bir söz var…", secretPh: "Örneğin: Özür dilerim, seni çok özledim", waText: "Sana bir sözüm var, bağlantıyı aç ve kazı 🤍" },
+    },
+    pages: {
+      secret: { slug: "gizli-mesaj", nav: "Kazı kazan gizli mesaj", title: "Kazı Kazan Gizli Mesaj: Bağlantıyla Sürpriz Gönder (Ücretsiz)", h1: "Kazı kazan gizli mesaj", desc: "Bir sır ya da sürpriz yaz, bağlantıyı gönder; karşı taraf ekranı parmağıyla kazıdıkça mesaj ortaya çıksın: hamilelik müjdesi, evlilik teklifi, özür, doğum günü sürprizi. Ücretsiz.", intro: "Sırrını yaz ve bağlantıyı WhatsApp'tan gönder. Açan kişi altın bir katmanla kaplı kartı parmağıyla kazıyarak sırrı yavaş yavaş görür, sonra kutlama başlar.", type: "secret" },
+      eid: { slug: "bayram-harcligi", nav: "Dijital bayram harçlığı", title: "Dijital Bayram Harçlığı: Kazı Kazan Kartla Harçlık Gönder (Ücretsiz)", h1: "Dijital bayram harçlığı", desc: "Bayram harçlığını bağlantıyla gönder: tutar ya da hediye altın katmanın altında saklı, çocuklar parmağıyla kazıyarak bulsun. Ramazan ve Kurban Bayramı için ücretsiz.", intro: "Harçlık tutarını ya da hediyeyi ve kısa bir mesaj yaz, bağlantıyı çocuklara ve aileye gönder. Kazıyarak harçlıklarını bulsunlar.", type: "eid" },
+      gender: { slug: "bebek-cinsiyeti-surprizi", nav: "Bebek cinsiyeti sürprizi", title: "Bebek Cinsiyeti Sürprizi: Kazı Kazan Kartla Kız mı Erkek mi (Ücretsiz)", h1: "Bebek cinsiyeti sürprizi", desc: "Aileni şaşırt: bağlantıyı açıp ekranı kazıyınca bebeğin kız mı erkek mi olduğu mavi ya da pembe bir kutlamayla ortaya çıksın. Ücretsiz.", intro: "Kız ya da erkek seç, adını yaz ve bağlantıyı aileye gönder. Kimse kazımadan öğrenemez.", type: "gender" },
+    },
+    stepsH: "Nasıl çalışır?", steps: ["Konuyu seç, sırrı ya da harçlığı yaz.", "«Bağlantıyı oluştur»a dokun ve WhatsApp'tan gönder.", "Açan kişi katmanı parmağıyla kazır, sır ortaya çıkar ve kutlama başlar."], faqH: "Sık sorulan sorular", faq: [["Sırrı başkası görebilir mi?", "Sır bağlantının içinde saklıdır, bizde kaydedilmez; bağlantıya sahip olan görür. Hassas bilgi yazma."], ["Harçlık gerçek para mı?", "Hayır, vereceğin tutarı ya da hediyeyi gösteren bir tebrik kartıdır."], ["Kazıyamıyorsa?", "Kartın altında «Hepsini aç» düğmesi var."]] },
+  en: { l: { from: "From: {n}", to: "To: {n}", scratch: "Scratch here", scratchSub: "Rub the foil to reveal the secret", boy: "It's a boy!", girl: "It's a girl!", genderLine: "Congratulations!", eidyours: "Your Eidi", copied: "Copied", all: "Reveal all", own: "Make your own secret message", reply: "Reply with a secret message", bad: "The link is incomplete or got cut off when copied.", gen: "Create link", ready: "Your link is ready! Send it and let them discover the secret", copy: "Copy link", wa: "WhatsApp", share: "Share", preview: "Try it yourself" },
+    f: { type: "Occasion", a: "Recipient's name", f: "Your name", q: "Line shown before scratching", s: "The secret under the foil", m: "Eidi amount or gift", g: "Baby" },
+    types: {
+      secret: { label: "Secret / surprise", teaser: "I have a secret for you… scratch to find out", secretPh: "Write your secret here…", waText: "I have a secret for you 🤫 open the link and scratch" },
+      pregnancy: { label: "Pregnancy announcement", teaser: "I have news that will change our lives…", secretPh: "e.g. You're going to be a dad ❤️", waText: "I have big news for you, open and scratch 🤍" },
+      gender: { label: "Gender reveal", teaser: "Boy or girl? Scratch to find out!", secretPh: "", waText: "Boy or girl? 👶 open the link and scratch" },
+      love: { label: "Proposal / love", teaser: "There's a question I've wanted to ask for a long time…", secretPh: "e.g. Will you marry me?", waText: "There's something I want to tell you ❤️ open and scratch" },
+      eid: { label: "Eidi", teaser: "Eid Mubarak! Your Eidi is hidden here…", secretPh: "A message with your Eidi (optional)", waText: "Eid Mubarak 🌙 your Eidi is in the link, scratch to see it" },
+      birthday: { label: "Birthday", teaser: "Happy birthday! I have a surprise for you…", secretPh: "e.g. Your gift is waiting in the car 🎁", waText: "Happy birthday 🎂 there's a surprise for you in the link" },
+      sorry: { label: "Apology", teaser: "There's something I couldn't say to your face…", secretPh: "e.g. I'm sorry, I miss you", waText: "I have something to tell you, open and scratch 🤍" },
+    },
+    pages: {
+      secret: { slug: "scratch-message", nav: "Secret scratch message", title: "Secret Scratch-Off Message: Send a Surprise by Link (Free)", h1: "Secret scratch-off message", desc: "Write a secret or surprise and send a link; they scratch the screen with a finger until it's revealed: pregnancy announcement, proposal, apology or birthday surprise. Free, no sign-up.", intro: "Write your secret and send the link on WhatsApp. They see a card covered in gold foil and scratch it away with a finger to reveal your message, then the celebration starts.", type: "secret" },
+      eid: { slug: "digital-eidi", nav: "Digital Eidi card", title: "Digital Eidi: Send Eid Money by Scratch Card Link (Free)", h1: "Digital Eidi scratch card", desc: "Send Eidi with a link: the amount or gift is hidden under gold foil for kids to scratch off, with an Eid message and confetti. For Eid al-Fitr and Eid al-Adha, free.", intro: "Write the Eidi amount or gift and a short message, then send the link to the kids and family. They scratch to find their Eidi.", type: "eid" },
+      gender: { slug: "gender-reveal-scratch-card", nav: "Gender reveal scratch card", title: "Gender Reveal Scratch Card: Boy or Girl by Link (Free)", h1: "Gender reveal scratch card", desc: "Surprise your family: send a link they scratch to find out if it's a boy or a girl, with a blue or pink celebration. Free.", intro: "Pick boy or girl, add your names and send the link to the family. Nobody knows until they scratch.", type: "gender" },
+    },
+    stepsH: "How it works", steps: ["Pick the occasion and write the secret or the Eidi.", "Tap «Create link» and send it on WhatsApp.", "They scratch the foil with a finger, the secret appears and the confetti starts."], faqH: "FAQ", faq: [["Can anyone else see the secret?", "The secret lives inside the link itself and is never stored by us; whoever has the link can see it. Don't write sensitive information."], ["Is the Eidi real money?", "No, it's a greeting card that reveals the amount or gift you'll give yourself."], ["Can't scratch?", "There's a «Reveal all» button under the card."]] },
+};
+const scFor = (lk) => SCR[INV_HOST[lk]];
 const SKY_CITIES = JSON.parse(fs.readFileSync(SRC("content", "sky-cities.json"), "utf8"));
 const VT = {
   ar: { slug: "video-templates", nav: "قوالب فيديو", title: "قوالب فيديو بالصور والاسم: عيد ميلاد، زواج، رمضان، حب (مجانًا)", h1: "قوالب فيديو بصورك", desc: "اصنع فيديو للحالة بصورك واسمك من أكثر من 30 قالبًا متحركًا: عيد ميلاد، زواج وحنة، حب، رمضان وعيد، أم وأب، تخرج، مواليد وذكريات. مجانًا ومن دون رفع صورك.", intro: "اختر قالبًا، أضف حتى 6 صور واسمًا وعبارة، ونجهّز لك فيديو متحركًا للحالة والستوري. كل شيء يحدث على جهازك، وصورك لا تُرفع إلى أي مكان.",
@@ -307,6 +361,7 @@ function linkFor(lk, key) {
   if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
   if (key === "vt") return `${invBase(lk)}${vtFor(lk).slug}.html`;
   if (key === "zk") return `${invBase(lk)}${zkFor(lk).slug}.html`;
+  if (key === "sc") return `${invBase(lk)}${scFor(lk).pages.secret.slug}.html`;
   if (key === "sky") return `${invBase(lk)}${skyFor(lk).slug}.html`;
   if (key === "kh") return `${invBase(lk)}${khFor(lk).slug}.html`;
   if (key === "inv") return `${invBase(lk)}${invFor(lk).hub.slug}.html`;
@@ -321,13 +376,13 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ai", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ai", "sc", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
@@ -349,10 +404,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sky", skyFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["sky", skyFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -369,7 +424,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sky", skyFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["sky", skyFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -542,6 +597,42 @@ ${aiFillBtn(lk, "card")}
 </div></div></section>
 <section class="ivinfo"><h2>${esc(Vv.stepsH)}</h2><ol>${Vv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(Vv.faqH)}</h2>${Vv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <script src="/assets/vid.js?v=${V_VID}" defer></script>` }));
+  }
+
+  // رسالة سرّية بالخدش
+  if (INV_HOST[lk] === lk) {
+    const X = SCR[lk], view = `${l.base}s.html`;
+    const data = `;window.__SC=${JSON.stringify({ l: X.l, types: X.types, lang: lk, dir: l.dir, view })}`;
+    const scJs = `<script src="/assets/sc.js?v=${V_SC}" defer></script>`;
+    for (const P of Object.values(X.pages)) {
+      const u = `${l.base}${P.slug}.html`, others = Object.values(X.pages).filter((x) => x !== P);
+      const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: X.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+      write(u, layout(lk, { url: u, title: `${P.title} | ${l.name}`, desc: P.desc, active: "sc", schema: faqLd, extra: data,
+        body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(P.nav)}</span></nav>
+<section class="hero hsc"><h1>${esc(P.h1)}</h1><p>${esc(P.intro)}</p></section>
+<nav class="sibs">${Object.values(X.pages).map((x) => x === P ? `<span aria-current="page">${esc(x.nav)}</span>` : `<a href="${l.base}${x.slug}.html">${esc(x.nav)}</a>`).join("")}</nav>
+<section class="sc-mk" data-sc-make data-type="${P.type}">
+<p class="mk-l">${esc(X.f.type)}</p><div class="sc-types">${Object.entries(X.types).map(([k, t]) => `<button type="button" data-sc-type="${k}" aria-pressed="${k === P.type}">${esc(t.label)}</button>`).join("")}</div>
+<div class="sc-two"><label class="sky-f"><b>${esc(X.f.a)}</b><input name="a" maxlength="40" autocomplete="off"></label><label class="sky-f"><b>${esc(X.f.f)}</b><input name="f" maxlength="40" autocomplete="off"></label></div>
+<label class="sky-f"><b>${esc(X.f.q)}</b><input name="q" maxlength="120" autocomplete="off"></label>
+<div class="sc-gen" hidden><p class="mk-l">${esc(X.f.g)}</p><div class="sc-types"><button type="button" data-sc-g="boy" aria-pressed="true">${esc(X.l.boy)}</button><button type="button" data-sc-g="girl" aria-pressed="false">${esc(X.l.girl)}</button></div></div>
+<label class="sky-f sc-amt" hidden><b>${esc(X.f.m)}</b><input name="m" maxlength="40" autocomplete="off"></label>
+<label class="sky-f sc-sec"><b>${esc(X.f.s)}</b><textarea name="s" rows="3" maxlength="400"></textarea></label>
+<button type="button" class="sc-go" data-sc-go>${I.gift || ""}<span>${esc(X.l.gen)}</span></button>
+<div class="sc-out" hidden><p>${esc(X.l.ready)}</p><input readonly dir="ltr"><div class="sc-row"><a class="sc-wa" data-sc-wa target="_blank" rel="noopener">${esc(X.l.wa)}</a><button type="button" data-sc-copy>${esc(X.l.copy)}</button><button type="button" data-sc-share>${esc(X.l.share)}</button></div><a class="sc-prev" data-sc-open target="_blank" rel="noopener">${esc(X.l.preview)}</a></div>
+</section>
+<section class="ivinfo"><h2>${esc(X.stepsH)}</h2><ol>${X.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(X.faqH)}</h2>${X.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+${toolsHtml(lk, "sc")}
+${scJs}` }));
+    }
+    write(view, layout(lk, { url: view, title: `${X.pages.secret.h1} | ${l.name}`, desc: X.pages.secret.desc, noindex: true, extra: data,
+      body: `<section class="sc-v" data-sc-view>
+<article class="sc-card" hidden><div class="sc-meta"><span class="sc-to"></span><span class="sc-from"></span></div><p class="sc-q"></p>
+<div class="sc-box"><div class="sc-reveal"></div><canvas class="sc-foil"></canvas></div>
+<button type="button" class="sc-all" data-sc-all>${esc(X.l.all)}</button></article>
+<div class="sc-after" hidden><a class="sc-go" href="${l.base}${X.pages.secret.slug}.html">${esc(X.l.reply)}</a><a class="sc-prev" href="${l.base}${X.pages.eid.slug}.html">${esc(X.pages.eid.nav)}</a></div>
+<p class="cbad sc-bad" hidden>${esc(X.l.bad)} <a href="${l.base}${X.pages.secret.slug}.html">${esc(X.l.own)}</a></p>
+</section>${scJs}` }));
   }
 
   // سماء ليلة ميلادك
@@ -784,7 +875,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

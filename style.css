@@ -687,3 +687,39 @@ html.noscroll{overflow:hidden}
 .sky-info{margin:-4px 0 0;text-align:center;font:500 15px/1.5 var(--ui);color:var(--muted)}
 .sky .kh-act button:first-child{background:var(--night);color:var(--goldL)}
 .aialt{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(201,189,255,.16);border:1px solid rgba(201,189,255,.35);color:#E6E0FF;text-decoration:none;font:600 14px/1.2 var(--ui)}
+/* ===== رسالة سرّية بالخدش ===== */
+.sc-mk{margin-top:14px;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.sc-types{display:flex;flex-wrap:wrap;gap:7px}
+.sc-types button{padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1.2 var(--ui);cursor:pointer}
+.sc-types button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--goldL)}
+.sc-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sc-mk textarea{width:100%;box-sizing:border-box;font:500 16px/1.5 var(--ui);padding:11px 12px;border-radius:12px;border:1.5px solid var(--goldLine);background:transparent;color:var(--ink);resize:vertical}
+.sc-mk .bad{border-color:#D9534F!important;box-shadow:0 0 0 3px rgba(217,83,79,.2)}
+.sc-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#B8862A,#E9C46A);color:#1A1205;font:700 17px/1 var(--ui);cursor:pointer;text-decoration:none;box-sizing:border-box}
+.sc-go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sc-out{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:14px;background:var(--goldBg);border:1px solid var(--goldLine)}
+.sc-out p{margin:0;font:600 15px/1.4 var(--ui)}
+.sc-out input{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:13px;background:var(--card);color:var(--ink)}
+.sc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sc-row a,.sc-row button{display:flex;align-items:center;justify-content:center;padding:11px 6px;border-radius:11px;border:1.5px solid var(--night);background:transparent;color:var(--ink);font:600 14px/1 var(--ui);text-decoration:none;cursor:pointer}
+.sc-row .sc-wa{background:#1FAF5A;border-color:#1FAF5A;color:#fff}
+.sc-prev{display:block;text-align:center;font:600 14px/1.4 var(--ui);color:var(--gold)}
+.sc-v{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px 0}
+.sc-card{width:100%;max-width:420px;box-sizing:border-box;padding:24px 20px 18px;border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,#1F2E5C,#0A1230);color:#F6EED8;box-shadow:0 30px 60px -30px rgba(8,12,22,.8);text-align:center}
+.sc-card[data-t=love]{background:radial-gradient(120% 90% at 50% 0%,#6B1F35,#2A0A15)}
+.sc-card[data-t=eid]{background:radial-gradient(120% 90% at 50% 0%,#0F5A45,#042A20)}
+.sc-card[data-t=gender]{background:radial-gradient(120% 90% at 50% 0%,#3C4A7A,#1A2040)}
+.sc-meta{display:flex;justify-content:space-between;gap:10px;font:500 13px/1.3 var(--ui);opacity:.75}
+.sc-q{font:700 22px/1.5 "Amiri",var(--ui);margin:14px 0 16px}
+.sc-box{position:relative;border-radius:18px;overflow:hidden;min-height:200px;background:#FFFDF6;color:#1A1A2E;display:grid;place-items:center}
+.sc-reveal{padding:22px 18px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.sc-reveal small{font:600 14px/1 var(--ui);color:#8A6A1E}
+.sc-reveal p{margin:0;font:700 21px/1.6 "Amiri",var(--ui)}
+.sc-msg{font-size:23px!important}
+.sc-big{font:700 44px/1.2 "Aref Ruqaa","Playfair Display",serif;color:#B8862A}
+.sc-card[data-g=boy] .sc-big{color:#2F8FE0}.sc-card[data-g=girl] .sc-big{color:#E8558E}
+.sc-foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+.sc-foil.gone{opacity:0}
+.sc-all{margin-top:12px;background:none;border:0;color:inherit;opacity:.6;font:500 13px/1 var(--ui);text-decoration:underline;cursor:pointer}
+.sc-after{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.sc-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}

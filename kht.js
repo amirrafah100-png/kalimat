@@ -65,9 +65,9 @@
   const DRAW = {
     rosette(ctx, W, H, th) {
       const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.43, r0 = R * 0.3, t = txt(1), N = 12;
-      const px = fitPx(ctx, t, R - r0, R * 0.17);
+      const px = fitPx(ctx, t, R - r0, R * 0.3); ctx.font = font(px); const ext = r0 + ctx.measureText(t).width;
       for (let i = 0; i < N; i++) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * 2 * Math.PI / N); if (i % 2) ctx.scale(1, -1); ctx.globalAlpha = i % 2 ? 0.8 : 1; say(ctx, th, t, r0, 0, px, "left"); ctx.restore(); }
-      ringLine(ctx, cx, cy, r0 * 0.86, th, 0.9, 3); ringLine(ctx, cx, cy, R + px * 0.35, th, 0.5, 2);
+      ringLine(ctx, cx, cy, r0 * 0.86, th, 0.9, 3); ringLine(ctx, cx, cy, ext + px * 0.45, th, 0.5, 2);
       ctx.save(); ctx.fillStyle = th.bg[1]; ctx.beginPath(); ctx.arc(cx, cy, r0 * 0.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       ctx.save(); ctx.strokeStyle = th.line; ctx.lineWidth = 2.5; khatam(ctx, cx, cy, r0 * 0.68); ctx.stroke(); ctx.restore();
       const t2 = txt(0); say(ctx, th, t2, cx, cy, fitPx(ctx, t2, r0 * 1.05, r0 * 0.5));
@@ -75,9 +75,9 @@
     },
     mirror(ctx, W, H, th) {
       const cx = W / 2, cy = H * 0.47, t = txt(1);
-      const px = fitPx(ctx, t, W * 0.4, W * 0.25), ov = px * 0.06;
+      const px = fitPx(ctx, t, W * 0.4, W * 0.2), ov = px * 0.06;
       ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = th.line; ctx.lineWidth = 3;
-      const aw = W * 0.43, top = cy - px * 2.1, base = cy + px * 1.05;
+      const aw = W * 0.43, top = Math.max(H / 2 - W * 0.3, cy - px * 1.9), base = cy + px * 1.05;
       ctx.beginPath(); ctx.moveTo(cx - aw, base); ctx.lineTo(cx - aw, cy - px * 0.4); ctx.quadraticCurveTo(cx - aw, top, cx, top - px * 0.5); ctx.quadraticCurveTo(cx + aw, top, cx + aw, cy - px * 0.4); ctx.lineTo(cx + aw, base); ctx.closePath(); ctx.stroke(); ctx.restore();
       say(ctx, th, t, cx - ov, cy, px, "left");
       ctx.save(); ctx.translate(cx, 0); ctx.scale(-1, 1); say(ctx, th, t, -ov, cy, px, "left"); ctx.restore();

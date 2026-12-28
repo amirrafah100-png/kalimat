@@ -16,7 +16,7 @@ const TONES = { touching: "touching and heartfelt", romantic: "romantic", funny:
 
 const hits = new Map(); // حد بسيط لكل IP (ضمن نفس النسخة)
 function limited(ip, kind) {
-  const now = Date.now(), key = ip + ":" + kind, max = kind === "img" ? 6 : 20, win = 3600e3;
+  const now = Date.now(), key = ip + ":" + kind, max = { img: 6, bnew: 10, badd: 15, bget: 300 }[kind] || 20, win = 3600e3;
   const arr = (hits.get(key) || []).filter((t) => now - t < win);
   if (arr.length >= max) return true;
   arr.push(now); hits.set(key, arr);
@@ -95,6 +95,50 @@ async function image(req, env, h) {
   return json({ image: img }, h);
 }
 
+
+// ---------- البطاقة الجماعية (تخزين KV باسم BOARDS) ----------
+const BADW = new Set(["كس", "كسك", "كسمك", "زب", "زبي", "نيك", "نيكك", "سكس", "amk", "aq", "piç", "pic", "sik", "sikerim", "yarrak", "shit", "bitch", "cunt", "dick", "sex"]);
+const BADP = /(شرموط|منيوك|قحب|عرص|ابن ال?متناك|fuck|porn|siktir|orospu|ananı|amına)/i;
+const BAD = { test: (t) => BADP.test(t) || String(t).toLowerCase().split(/[^\p{L}]+/u).some((w) => BADW.has(w)) };
+const LINK = /(https?:\/\/|www\.|\.com|\.net|t\.me|wa\.me|@[a-z0-9_]{3,})/i;
+const rid = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, (b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join(""); };
+const clean = (t, n) => String(t || "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+const pub = (b) => ({ title: b.title, to: b.to, occ: b.occ, from: b.from, lang: b.lang, items: b.items.map(({ id, n, m, c, t }) => ({ id, n, m, c, t })) });
+async function board(req, env, h, ip, op) {
+  if (!env.BOARDS) return json({ error: "storage" }, h, 503);
+  const b = await req.json().catch(() => ({}));
+  if (op === "new") {
+    if (limited(ip, "bnew")) return json({ error: "limit" }, h, 429);
+    const to = clean(b.to, 40), title = clean(b.title, 80), from = clean(b.from, 40);
+    if (!to) return json({ error: "short" }, h, 400);
+    if (BAD.test(to + title + from) || LINK.test(to + title + from)) return json({ error: "bad" }, h, 422);
+    const id = rid(10), key = rid(16), o = { title, to, from, occ: clean(b.occ, 20), lang: clean(b.lang, 5), key, created: Date.now(), items: [] };
+    await env.BOARDS.put("b:" + id, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 400 });
+    return json({ id, key }, h);
+  }
+  const id = String(b.id || "").replace(/[^a-z0-9]/g, "").slice(0, 12);
+  const raw = id && await env.BOARDS.get("b:" + id); if (!raw) return json({ error: "notfound" }, h, 404);
+  const o = JSON.parse(raw);
+  if (op === "get") { if (limited(ip, "bget")) return json({ error: "limit" }, h, 429); return json({ ...pub(o), owner: b.key === o.key }, h); }
+  if (op === "add") {
+    if (limited(ip, "badd")) return json({ error: "limit" }, h, 429);
+    const n = clean(b.n, 30), m = clean(b.m, 300);
+    if (m.length < 2) return json({ error: "short" }, h, 400);
+    if (BAD.test(n + " " + m) || LINK.test(n + " " + m)) return json({ error: "bad" }, h, 422);
+    if (o.items.length >= 80) return json({ error: "full" }, h, 409);
+    o.items.push({ id: rid(6), n, m, c: clean(b.c, 10), t: Date.now() });
+    await env.BOARDS.put("b:" + id, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 400 });
+    return json(pub(o), h);
+  }
+  if (op === "del") {
+    if (b.key !== o.key) return json({ error: "key" }, h, 403);
+    o.items = o.items.filter((x) => x.id !== b.item);
+    await env.BOARDS.put("b:" + id, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 400 });
+    return json({ ...pub(o), owner: true }, h);
+  }
+  return json({ error: "op" }, h, 400);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -106,6 +150,7 @@ export default {
     const ip = req.headers.get("CF-Connecting-IP") || "0";
     const path = new URL(req.url).pathname;
     try {
+      const bm = path.match(/\/board\/(new|get|add|del)$/); if (bm) return await board(req, env, h, ip, bm[1]);
       if (path.endsWith("/image")) { if (limited(ip, "img")) return json({ error: "limit" }, h, 429); return await image(req, env, h); }
       if (limited(ip, "txt")) return json({ error: "limit" }, h, 429);
       return await write(req, env, h);

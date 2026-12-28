@@ -5,6 +5,8 @@ on:
     inputs:
       url: { description: "Page URL", required: true, default: "https://sozkalimat.com/ismak-bil-khat.html" }
       name: { description: "Name to type", required: false, default: "سارة" }
+permissions:
+  contents: write
 jobs:
   shot:
     runs-on: ubuntu-latest
@@ -37,9 +39,8 @@ jobs:
           })();
           JS
           URL="${{ inputs.url }}" NAME="${{ inputs.name }}" node s.js
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: |
-            *.jpg
-            *.png
+      - name: Push shots to the "shots" branch
+        run: |
+          mkdir out && mv *.jpg *.png out/ 2>/dev/null; cd out
+          git init -q -b shots && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm shots
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots

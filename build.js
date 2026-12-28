@@ -26,10 +26,10 @@ const GROUPS = [
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
   ["moments", ["wedding", "birthday", "graduation", "sad"]],
-  ["duas", ["duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
+  ["duas", ["duas", "faraj", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
-const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
+const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "faraj", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]
@@ -115,7 +115,7 @@ const LANGS = Object.keys(L);
 // تحميل المحتوى ودمج الملف الثاني
 const C = Object.fromEntries(LANGS.map((k) => {
   const a = JSON.parse(fs.readFileSync(SRC("content", `${k}.json`), "utf8"));
-  for (let n = 2; n <= 9; n++) {
+  for (let n = 2; n <= 19; n++) {
     const f2 = SRC("content", `${k}-${n}.json`);
     if (!fs.existsSync(f2)) continue;
     const b = JSON.parse(fs.readFileSync(f2, "utf8"));

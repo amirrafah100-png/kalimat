@@ -575,3 +575,16 @@ html.noscroll{overflow:hidden}
 .aisug-i{text-align:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 14.5px/1.7 var(--qa);cursor:pointer}
 .lat .aisug-i{font-family:var(--ui)}
 .aisug-i.on{border-color:#7C5CFF;box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+/* زخرفة الأسماء */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.zk{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:12px}
+.zk-in input{width:100%;box-sizing:border-box;height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px;font:600 20px var(--ui)}
+.zk-in input:focus{outline:0;border-color:var(--goldL);box-shadow:0 0 0 3px rgba(217,178,90,.3)}
+.zk-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.zk-tabs button{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--ui);cursor:pointer}
+.zk-tabs button[aria-selected=true]{background:var(--night);border-color:var(--night);color:var(--goldL)}
+.zk-out{display:grid;gap:8px}
+.zk-i{position:relative;text-align:center;padding:14px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 21px/1.5 system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Math",sans-serif;cursor:pointer;overflow-wrap:anywhere;transition:border-color .15s}
+.zk-i:hover{border-color:var(--goldLine)}
+.zk-i.ok{border-color:#1F9D55;box-shadow:0 0 0 3px rgba(31,157,85,.15)}
+.zk-i.ok::after{content:"✓";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);color:#1F9D55;font-size:16px}

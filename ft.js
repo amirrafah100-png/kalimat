@@ -9,8 +9,8 @@
   async function encode(o) { const raw = new TextEncoder().encode(JSON.stringify(o)); if (window.CompressionStream) { try { return "z" + b64u(await pipe(raw, CompressionStream)); } catch {} } return "j" + b64u(raw); }
   async function decode(s) { try { if (s[0] === "z") return JSON.parse(new TextDecoder().decode(await pipe(unb64u(s.slice(1)), DecompressionStream))); if (s[0] === "j") return JSON.parse(new TextDecoder().decode(unb64u(s.slice(1)))); } catch {} return null; }
 
-  const MAX = 90, isAr = (t) => /[\u0600-\u06FF]/.test(t);
-  let st = { title: K.sample.title, sub: K.sample.sub, tree: JSON.parse(JSON.stringify(K.sample.tree)), layout: "water", theme: "parch", size: "poster" };
+  const AR = (K.lang || "ar") !== "en" && (K.lang || "ar") !== "tr", MAX = 90, isAr = (t) => /[\u0600-\u06FF]/.test(t);
+  let st = { title: K.sample.title, sub: K.sample.sub, tree: JSON.parse(JSON.stringify(K.sample.tree)), layout: "photo", bg: "olive", theme: "parch", size: "poster" };
   const count = (n) => 1 + (n.c || []).reduce((a, x) => a + count(x), 0);
   const depthOf = (n) => 1 + Math.max(0, ...(n.c || []).map(depthOf));
 
@@ -127,7 +127,72 @@
     divider(H - 84, 70);
     ctx.font = `500 16px "Readex Pro",sans-serif`; ctx.fillStyle = soft; ctx.textAlign = "center"; ctx.direction = "ltr"; ctx.fillText(K.domain || "sozkalimat.com", W / 2, H - 58);
   }
+
+  // ---------- شجرة بخلفية مرسومة بالذكاء الاصطناعي ----------
+  const BG = new Map(); let bgBusy = "";
+  function loadBg(key, fresh) {
+    if (BG.has(key) && !fresh) return BG.get(key);
+    if (bgBusy === key + fresh) return null; bgBusy = key + fresh;
+    const stEl = root.querySelector("[data-ft-bgst]"); if (stEl) { stEl.hidden = false; stEl.textContent = L.bgWait; }
+    fetch((K.ep || "").replace(/\/$/, "") + "/treebg", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ s: key, fresh: !!fresh }) })
+      .then((r) => r.json()).then((d) => { if (!d.image) throw new Error(d.error || "img"); const im = new Image(); im.onload = () => { BG.set(key, im); bgBusy = ""; if (stEl) stEl.hidden = true; redraw(); }; im.src = "data:image/jpeg;base64," + d.image; })
+      .catch((e) => { bgBusy = ""; if (stEl) stEl.textContent = e.message === "limit" ? L.bgLimit : L.bgErr; });
+    return null;
+  }
+  function woodSign(ctx, cx, cy, w, h) {
+    const sh = (o) => { ctx.beginPath(); const r = h * 0.28; ctx.moveTo(cx - w / 2 + r + o, cy - h / 2 + o); ctx.quadraticCurveTo(cx, cy - h / 2 - h * 0.12 + o, cx + w / 2 - r - o, cy - h / 2 + o); ctx.quadraticCurveTo(cx + w / 2 - o, cy - h / 2 + o, cx + w / 2 - o, cy - h / 2 + r + o); ctx.lineTo(cx + w / 2 - o + h * 0.12, cy); ctx.lineTo(cx + w / 2 - o, cy + h / 2 - r - o); ctx.quadraticCurveTo(cx + w / 2 - o, cy + h / 2 - o, cx + w / 2 - r - o, cy + h / 2 - o); ctx.quadraticCurveTo(cx, cy + h / 2 + h * 0.12 - o, cx - w / 2 + r + o, cy + h / 2 - o); ctx.quadraticCurveTo(cx - w / 2 + o, cy + h / 2 - o, cx - w / 2 + o, cy + h / 2 - r - o); ctx.lineTo(cx - w / 2 + o - h * 0.12, cy); ctx.lineTo(cx - w / 2 + o, cy - h / 2 + r + o); ctx.quadraticCurveTo(cx - w / 2 + o, cy - h / 2 + o, cx - w / 2 + r + o, cy - h / 2 + o); ctx.closePath(); };
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; const gg = ctx.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); gg.addColorStop(0, "#F6DE97"); gg.addColorStop(0.5, "#B8862A"); gg.addColorStop(1, "#7A5414"); ctx.fillStyle = gg; sh(0); ctx.fill(); ctx.restore();
+    const wg = ctx.createLinearGradient(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2); wg.addColorStop(0, "#6B3E1C"); wg.addColorStop(0.5, "#4A2810"); wg.addColorStop(1, "#5E3416"); ctx.fillStyle = wg; sh(9); ctx.fill();
+    ctx.save(); sh(9); ctx.clip(); let sd = 3; const r2 = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) { const y = cy - h / 2 + r2() * h; ctx.strokeStyle = r2() < 0.5 ? "rgba(0,0,0,.22)" : "rgba(255,200,140,.08)"; ctx.lineWidth = 1 + r2() * 2; ctx.beginPath(); ctx.moveTo(cx - w / 2, y); for (let x = cx - w / 2; x <= cx + w / 2; x += 40) ctx.lineTo(x, y + Math.sin(x * 0.013 + i) * 4); ctx.stroke(); }
+    const vg = ctx.createRadialGradient(cx, cy, h * 0.2, cx, cy, w * 0.6); vg.addColorStop(0, "rgba(255,190,120,.12)"); vg.addColorStop(1, "rgba(0,0,0,.35)"); ctx.fillStyle = vg; ctx.fillRect(cx - w / 2, cy - h / 2 - 20, w, h + 40); ctx.restore();
+    ctx.strokeStyle = "#E9C46A"; ctx.lineWidth = 2; ctx.globalAlpha = 0.85; sh(17); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  function goldText(ctx, t, x, y, px, fam) {
+    ctx.font = `700 ${px}px ${fam}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = isAr(t) ? "rtl" : "ltr";
+    ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillText(t, x + 2, y + 4);
+    const g = ctx.createLinearGradient(0, y - px * 0.6, 0, y + px * 0.6); g.addColorStop(0, "#FFF1BF"); g.addColorStop(0.45, "#E9C46A"); g.addColorStop(1, "#A8761C"); ctx.fillStyle = g; ctx.fillText(t, x, y);
+    ctx.strokeStyle = "rgba(255,248,220,.35)"; ctx.lineWidth = 1; ctx.strokeText(t, x - 1, y - 1);
+  }
+  function drawPhoto(cv, scale) {
+    const W = 1080, H = st.size === "story" ? 1920 : 1350; cv.width = W * scale; cv.height = H * scale;
+    const ctx = cv.getContext("2d"); ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    const im = loadBg(st.bg || "olive");
+    if (!im) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2A3B5C"); g.addColorStop(1, "#C9884A"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = `600 34px "Readex Pro",sans-serif`; ctx.textAlign = "center"; ctx.direction = AR ? "rtl" : "ltr"; ctx.fillText(L.bgWait, W / 2, H / 2); return; }
+    const sc = Math.max(W / im.width, H / im.height), iw = im.width * sc, ih = im.height * sc; ctx.drawImage(im, (W - iw) / 2, (H - ih) * 0.35, iw, ih);
+    const vg = ctx.createLinearGradient(0, H * 0.6, 0, H); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.45)"); ctx.fillStyle = vg; ctx.fillRect(0, H * 0.6, W, H * 0.4);
+    const { me: R, acc } = layoutTree(st.tree), leaves = Math.max(1, acc.x), gens = acc.maxD, story = H > 1400;
+    const C = { x: W / 2, y: H * (story ? 0.4 : 0.42) }, rx = W * 0.41, ry = H * (story ? 0.26 : 0.31), trunk = { x: W / 2, y: H * (story ? 0.6 : 0.66) };
+    const rtl = AR || isAr(st.title) || isAr(R.n.n || "");
+    const A0 = -190 * Math.PI / 180, SPAN = 200 * Math.PI / 180, ang = (n) => { const a = A0 + SPAN * (n.x + 0.5) / leaves; return rtl ? -Math.PI - a : a; };
+    const fr = (d) => gens <= 1 ? 0.72 : 0.38 + 0.6 * (d - 1) / (gens - 1);
+    const all = []; const walk = (n) => { all.push(n); n.kids.forEach(walk); }; walk(R); const items = all.filter((n) => n.d > 0);
+    const byD = {}; all.forEach((n) => (byD[n.d] = (byD[n.d] || 0) + 1)); const nm = (n) => (n.n.n || "").trim() || "…", famOf = (t) => isAr(t) ? '"Amiri",serif' : '"Playfair Display",serif';
+    const fsOf = (n) => Math.max(20, Math.min(n.d === 1 ? 36 : 30, fr(n.d) * rx * SPAN / Math.max(1, byD[n.d]) * 0.3));
+    const P = new Map(); for (const n of all) P.set(n, n.d === 0 ? { ...trunk } : { x: C.x + fr(n.d) * rx * Math.cos(ang(n)), y: C.y + fr(n.d) * ry * Math.sin(ang(n)) });
+    const BX = new Map(items.map((n) => { const f = fsOf(n); ctx.font = `700 ${f}px ${famOf(nm(n))}`; return [n, [Math.min(180, ctx.measureText(nm(n)).width) / 2 + 20, f * 0.8 + 12]]; }));
+    for (let it = 0; it < 100; it++) { let mv = false; for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { const a = P.get(items[i]), b = P.get(items[j]), [wa, ha] = BX.get(items[i]), [wb, hb] = BX.get(items[j]); const ox = wa + wb - Math.abs(a.x - b.x), oy = ha + hb - Math.abs(a.y - b.y); if (ox > 0 && oy > 0) { mv = true; if (ox < oy * 1.4) { const s = (a.x < b.x ? -1 : 1) * ox / 2; a.x += s; b.x -= s; } else { const s = (a.y < b.y ? -1 : 1) * oy / 2; a.y += s; b.y -= s; } } }
+      for (const n of items) { const p = P.get(n), [w, h] = BX.get(n); p.x = Math.max(40 + w, Math.min(W - 40 - w, p.x)); p.y = Math.max(50 + h, Math.min(trunk.y - 70, p.y)); } if (!mv) break; }
+    // خيوط ذهبية بين الأهل والأولاد
+    const thread = (n) => { const p = P.get(n); for (const k of n.kids) { const q = P.get(k); ctx.save(); ctx.strokeStyle = "rgba(0,0,0,.45)"; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.bezierCurveTo(p.x, p.y - Math.abs(q.y - p.y) * 0.5, q.x, q.y + 30, q.x, q.y); ctx.stroke(); const g = ctx.createLinearGradient(p.x, p.y, q.x, q.y); g.addColorStop(0, "#F6DE97"); g.addColorStop(1, "#C99A3A"); ctx.strokeStyle = g; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore(); thread(k); } }; thread(R);
+    // بطاقات الأسماء
+    for (const n of items.sort((a, b) => a.d - b.d)) {
+      const p = P.get(n), f = fsOf(n), t = nm(n), fam = famOf(t); ctx.font = `700 ${f}px ${fam}`; const tw = Math.min(180, ctx.measureText(t).width), w = tw + 30, h = f * 1.5;
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; const gg = ctx.createLinearGradient(0, p.y - h / 2, 0, p.y + h / 2); gg.addColorStop(0, "#F6DE97"); gg.addColorStop(1, "#9C6B12"); ctx.fillStyle = gg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x - w / 2 - 3, p.y - h / 2 - 3, w + 6, h + 6, h / 2 + 3) : ctx.rect(p.x - w / 2 - 3, p.y - h / 2 - 3, w + 6, h + 6); ctx.fill(); ctx.restore();
+      const pg = ctx.createLinearGradient(0, p.y - h / 2, 0, p.y + h / 2); pg.addColorStop(0, "#FFFBEE"); pg.addColorStop(1, "#F1E2BF"); ctx.fillStyle = pg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(p.x - w / 2, p.y - h / 2, w, h, h / 2) : ctx.rect(p.x - w / 2, p.y - h / 2, w, h); ctx.fill();
+      ctx.fillStyle = "#3A2614"; ctx.font = `700 ${Math.min(f, fitFont(ctx, t, 180, f, fam))}px ${fam}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = isAr(t) ? "rtl" : "ltr"; ctx.fillText(t, p.x, p.y + f * 0.05);
+    }
+    // الجد الكبير على الجذع
+    const rn = nm(R), rfam = isAr(rn) ? '"Aref Ruqaa","Amiri",serif' : '"Playfair Display",serif', rpx = fitFont(ctx, rn, 300, 46, rfam); ctx.font = `700 ${rpx}px ${rfam}`; const rw = Math.max(240, ctx.measureText(rn).width + 90);
+    woodSign(ctx, trunk.x, trunk.y, rw, rpx * 1.9); goldText(ctx, rn, trunk.x, trunk.y + rpx * 0.04, rpx, rfam);
+    // لافتة العنوان
+    const t = st.title.trim(), sub = st.sub.trim();
+    if (t) { const fam = isAr(t) ? '"Aref Ruqaa","Amiri",serif' : '"Playfair Display",serif', px = fitFont(ctx, t, W - 300, 84, fam), sh = px * (sub ? 2.3 : 1.85), sy = H - 70 - sh / 2; woodSign(ctx, W / 2, sy, Math.min(W - 90, Math.max(560, (ctx.measureText(t).width || 0) + 220)), sh); goldText(ctx, t, W / 2, sy - (sub ? px * 0.28 : 0) + px * 0.05, px, fam);
+      if (sub) goldText(ctx, sub, W / 2, sy + px * 0.62, 26, '"Readex Pro",sans-serif'); else { ctx.strokeStyle = "#E9C46A"; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(W / 2 - 160, sy + px * 0.66); ctx.lineTo(W / 2 + 160, sy + px * 0.66); ctx.stroke(); ctx.globalAlpha = 1; } }
+    ctx.font = `500 16px "Readex Pro",sans-serif`; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.textAlign = "center"; ctx.direction = "ltr"; ctx.fillText(K.domain || "sozkalimat.com", W / 2, H - 16);
+  }
   function draw(cv, scale) {
+    if (st.layout === "photo") return drawPhoto(cv, scale);
     if (st.layout !== "chart") return drawTree(cv, scale);
     const W = 1080, H = st.size === "story" ? 1920 : 1350; cv.width = W * scale; cv.height = H * scale;
     const ctx = cv.getContext("2d"); ctx.setTransform(scale, 0, 0, scale, 0, 0); const th = THEMES[st.theme];
@@ -197,21 +262,22 @@
   const ti = root.querySelector("[data-ft-title]"), su = root.querySelector("[data-ft-sub]");
   ti.addEventListener("input", () => { st.title = ti.value.slice(0, 50); redraw(); });
   su.addEventListener("input", () => { st.sub = su.value.slice(0, 60); redraw(); });
-  root.addEventListener("click", (e) => { const c = e.target.closest("[data-ft-opt]"); if (!c) return; const [k, v] = c.dataset.ftOpt.split(":"); st[k] = v; root.querySelectorAll(`[data-ft-opt^="${k}:"]`).forEach((x) => x.setAttribute("aria-pressed", x === c)); redraw(); });
+  const rows = () => { root.querySelector(".ft-bgrow").hidden = st.layout !== "photo"; root.querySelector(".ft-colrow").hidden = st.layout === "photo"; };
+  root.addEventListener("click", (e) => { const fz = e.target.closest("[data-ft-fresh]"); if (fz) { const k = st.bg || "olive"; BG.delete(k); loadBg(k, true); return; } const c = e.target.closest("[data-ft-opt]"); if (!c) return; const [k, v] = c.dataset.ftOpt.split(":"); st[k] = v; root.querySelectorAll(`[data-ft-opt^="${k}:"]`).forEach((x) => x.setAttribute("aria-pressed", x === c)); rows(); redraw(); });
   root.querySelector("[data-ft-clear]").addEventListener("click", () => { st.tree = { n: "", c: [] }; st.title = ""; ti.value = ""; renderEd(); redraw(); ed.querySelector("input").focus(); });
 
   const blob = () => new Promise((r) => cv.toBlob(r, "image/png")), fname = () => `family-tree.png`;
   root.querySelector("[data-ft-save]").addEventListener("click", async () => { const b = await blob(); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
   const lk = root.querySelector("[data-ft-link]");
   lk.addEventListener("click", async () => {
-    const url = `${location.origin}${location.pathname}#${await encode({ t: st.title, s: st.sub, r: st.tree, y: st.theme, l: st.layout })}`;
+    const url = `${location.origin}${location.pathname}#${await encode({ t: st.title, s: st.sub, r: st.tree, y: st.theme, l: st.layout, b: st.bg })}`;
     try { if (navigator.share) { await navigator.share({ title: st.title || document.title, text: L.shareText, url }); return; } } catch { return; }
     try { await navigator.clipboard.writeText(url); lk.textContent = L.copied; } catch { prompt("", url); }
   });
 
   (async () => {
-    if (location.hash.length > 2) { const d = await decode(location.hash.slice(1)); if (d && d.r) { st.title = d.t || ""; st.sub = d.s || ""; st.tree = d.r; if (THEMES[d.y]) st.theme = d.y; if (d.l) st.layout = d.l; root.querySelector(".ft-shared").hidden = false; root.querySelectorAll("[data-ft-opt]").forEach((x) => { const [k, v] = x.dataset.ftOpt.split(":"); x.setAttribute("aria-pressed", st[k] === v); }); } }
-    ti.value = st.title; su.value = st.sub; renderEd(); redraw();
+    if (location.hash.length > 2) { const d = await decode(location.hash.slice(1)); if (d && d.r) { st.title = d.t || ""; st.sub = d.s || ""; st.tree = d.r; if (THEMES[d.y]) st.theme = d.y; if (d.l) st.layout = d.l; if (d.b) st.bg = d.b; root.querySelector(".ft-shared").hidden = false; root.querySelectorAll("[data-ft-opt]").forEach((x) => { const [k, v] = x.dataset.ftOpt.split(":"); x.setAttribute("aria-pressed", st[k] === v); }); } }
+    ti.value = st.title; su.value = st.sub; rows(); renderEd(); redraw();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw); setTimeout(redraw, 1500);
   })();
 })();

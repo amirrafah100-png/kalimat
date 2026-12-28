@@ -139,6 +139,28 @@ async function board(req, env, h, ip, op) {
   return json({ error: "op" }, h, 400);
 }
 
+// ---------- خلفيات شجرة العائلة (تُرسم مرة وتُحفظ) ----------
+const TREE_BG = {
+  olive: "A majestic ancient olive tree with a thick twisted gnarled trunk and a very wide, lush, round symmetrical canopy full of green and purple olives, roots over old stones, framed by a rustic stone arch covered in ivy with two lanterns, Mediterranean village with a mosque dome and golden sunset in the background, bougainvillea flowers, ultra detailed, photorealistic, warm golden light, centered composition",
+  fig: "A giant old tree, half olive branches with olives and half fig branches with ripe purple figs, thick twisted trunk, wide symmetrical canopy filling the upper part, standing on rocks beside a calm pond, old stone arch with ivy and lanterns, Levantine village at sunset, ultra detailed, photorealistic, centered composition",
+  oak: "A grand ancient oak tree with a massive trunk and a huge wide symmetrical canopy of golden orange autumn leaves, standing alone on a green hill at sunrise with soft mist, god rays, ultra detailed, cinematic, centered composition",
+  blossom: "A huge ancient cherry blossom tree in full pink bloom with a thick dark trunk and a very wide symmetrical canopy, petals falling, soft dreamy morning light, peaceful garden with stones and a small pond, ultra detailed, centered composition",
+  night: "A magical ancient tree with glowing golden leaves and a wide symmetrical canopy under a deep blue starry night sky with a crescent moon, fireflies, soft glow, fantasy art, ultra detailed, centered composition",
+  courtyard: "A majestic old citrus tree with a wide symmetrical canopy full of oranges in the center of a traditional Damascene courtyard with a marble fountain, jasmine, carved arches and mosaic floor, warm afternoon light, ultra detailed, photorealistic, centered composition",
+};
+async function treeBg(req, env, h, ip) {
+  const b = await req.json().catch(() => ({}));
+  const s = TREE_BG[b.s] ? b.s : "olive", fresh = !!b.fresh, key = `tbg:${s}:v1`;
+  if (!fresh && env.BOARDS) { const c = await env.BOARDS.get(key); if (c) return json({ image: c, cached: true }, h); }
+  if (fresh && limited(ip, "img")) return json({ error: "limit" }, h, 429);
+  let out;
+  try { out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: `${TREE_BG[s]}${fresh ? `, variation ${Math.floor(Math.random() * 1e6)}` : ""}. Leave the lower fifth calm and simple. No text, no letters, no watermark, no people.`, steps: 8 }); }
+  catch (e) { return json({ error: "img", detail: String(e && e.message || e).slice(0, 200) }, h, 502); }
+  const img = out && out.image; if (!img) return json({ error: "img" }, h, 502);
+  if (!fresh && env.BOARDS) await env.BOARDS.put(key, img);
+  return json({ image: img }, h);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -150,6 +172,7 @@ export default {
     const ip = req.headers.get("CF-Connecting-IP") || "0";
     const path = new URL(req.url).pathname;
     try {
+      if (path.endsWith("/treebg")) return await treeBg(req, env, h, ip);
       const bm = path.match(/\/board\/(new|get|add|del)$/); if (bm) return await board(req, env, h, ip, bm[1]);
       if (path.endsWith("/image")) { if (limited(ip, "img")) return json({ error: "limit" }, h, 429); return await image(req, env, h); }
       if (limited(ip, "txt")) return json({ error: "limit" }, h, 429);

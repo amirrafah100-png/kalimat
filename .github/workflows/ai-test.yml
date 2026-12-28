@@ -15,3 +15,4 @@ jobs:
           ID=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('id',''))"); KEY=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('key',''))")
           curl -s -X POST $U/board/add -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"n\":\"CI\",\"m\":\"hello from CI\"}" | head -c 300; echo
           curl -s -X POST $U/board/get -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"key\":\"$KEY\"}" | head -c 300; echo
+          for S in olive fig courtyard oak blossom night; do echo "== treebg $S"; curl -s -m 90 -X POST $U/treebg -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"s\":\"$S\"}" | head -c 120; echo; done

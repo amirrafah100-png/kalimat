@@ -8,3 +8,8 @@ binding = "AI"
 
 [observability]
 enabled = true
+
+# تخزين البطاقات الجماعية
+[[kv_namespaces]]
+binding = "BOARDS"
+id = "615e6fefb75a478f8b34db9472aeb765"

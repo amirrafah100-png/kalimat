@@ -775,3 +775,36 @@ html.noscroll{overflow:hidden}
 .gb-cols button[aria-pressed=true]{border-color:var(--night);box-shadow:0 0 0 2px var(--goldLine)}
 .gb-rules{margin:0;font-size:12px;color:var(--muted);text-align:center}
 .gb-after{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+/* ===== الحاسبات ===== */
+.calc{margin-top:14px;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.calc-sel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.calc-sel.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.calc .sky-f select,.calc .sky-f input{width:100%;box-sizing:border-box;min-width:0;font:600 16px/1.3 var(--ui);padding:11px 10px;border-radius:12px;border:1.5px solid var(--goldLine);background:transparent;color:var(--ink)}
+.calc-out{display:flex;flex-direction:column;gap:10px}
+.calc-big{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 8px;padding:18px 10px;border-radius:16px;background:var(--night);color:var(--goldL)}
+.calc-big b{font:700 44px/1 var(--ui)}.calc-big span{font:500 16px/1 var(--ui);color:var(--nightInk);margin-inline-end:8px}
+.calc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.calc-list li{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.calc-list li span{color:var(--muted)}.calc-list li b{text-align:end}
+.calc-share{align-self:center;padding:10px 18px;border-radius:999px;border:1.5px solid var(--night);background:transparent;color:var(--ink);font:600 14px/1 var(--ui);cursor:pointer}
+.calc-res{margin:0;text-align:center;font:700 26px/1.4 "Amiri",var(--ui);color:var(--gold)}
+.calc-sub{margin:0;text-align:center;font:500 16px/1.4 var(--ui)}
+.calc-note{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center}
+.calc-err{margin:0;text-align:center;color:#C0392B;font-weight:600}
+.bmi-v{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bmi-v b{font:700 52px/1 var(--ui)}.bmi-v span{font:700 18px/1.2 var(--ui)}
+.calc-out[data-cat="0"] .bmi-v span{color:#2F8FE0}.calc-out[data-cat="1"] .bmi-v span{color:#2E9E5B}.calc-out[data-cat="2"] .bmi-v span{color:#D9A21B}.calc-out[data-cat="3"] .bmi-v span,.calc-out[data-cat="4"] .bmi-v span{color:#E0662B}.calc-out[data-cat="5"] .bmi-v span{color:#C0392B}
+.bmi-bar{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#2F8FE0 0 14%,#2E9E5B 14% 40%,#D9A21B 40% 60%,#E0662B 60% 80%,#C0392B 80%);direction:ltr}
+.bmi-bar i{position:absolute;top:-6px;width:4px;height:24px;margin-inline-start:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.bmi-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);direction:ltr;padding:0 10%}
+.cd{margin-top:14px;padding:22px 14px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#1F3366,#0A1430);color:#F6EED8;text-align:center}
+.cd-box{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cd-box div{padding:14px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(233,196,106,.3)}
+.cd-box b{display:block;font:700 clamp(28px,8vw,46px)/1 var(--ui);color:#F3D78A}.cd-box span{font:500 13px/1 var(--ui);opacity:.8}
+.cd-now{font:700 24px/1.4 var(--ui);color:#F3D78A}
+.cd-meta{margin:16px 0 6px;font:500 15px/1.7 var(--ui)}.cd-meta b{color:#F3D78A}
+.cd .calc-note{color:rgba(246,238,216,.65)}
+.calc-t{width:100%;border-collapse:collapse;font-size:14.5px}
+.calc-t th{text-align:start;padding:9px 6px;border-bottom:2px solid var(--goldLine);color:var(--muted);font-weight:600}
+.calc-t td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.calc h2{margin:10px 0 0;font:600 18px/1.3 var(--ui)}

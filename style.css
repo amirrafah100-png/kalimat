@@ -619,3 +619,17 @@ html.noscroll{overflow:hidden}
 .sibs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding-bottom:2px}
 .sibs a,.sibs span{flex:none;text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .sibs span{background:var(--night);border-color:var(--night);color:var(--goldL)}
+/* أدوات الموقع داخل صفحات المحتوى */
+.spot{display:flex;align-items:center;gap:12px;margin:4px 0;padding:14px;border-radius:var(--r);text-decoration:none;color:#FCF8EE;background:linear-gradient(135deg,var(--night),#1B2540);border:1px solid var(--goldLine)}
+.spot .ii{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(232,196,106,.14)}
+.spot .ii svg{width:23px;height:23px;fill:none;stroke:var(--goldL);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spot .st{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.spot b{font:600 15.5px/1.35 var(--ui)}
+.spot small{font-size:12.5px;line-height:1.45;color:rgba(252,248,238,.72)}
+.spot .sgo{flex:none;font:600 13px/1 var(--ui);padding:9px 12px;border-radius:999px;background:var(--goldL);color:var(--night)}
+.spot[data-k=ai]{background:linear-gradient(135deg,#1A1440,#2B1F66);border-color:rgba(160,140,255,.35)}
+.spot[data-k=ai] .ii{background:rgba(160,140,255,.18)}
+.spot[data-k=ai] .ii svg{stroke:#C9BDFF}
+.spot[data-k=ai] .sgo{background:#C9BDFF;color:#1A1440}
+.tools{margin-top:30px}
+@media (max-width:380px){.spot .sgo{display:none}}

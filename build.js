@@ -277,6 +277,27 @@ function linkFor(lk, key) {
 }
 const ICO_FOR = { vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
+
+// أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
+const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
+const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
+const TOOL_KEYS = ["ai", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+function spotKey(k) {
+  if (/^bio/.test(k)) return "zk";
+  if (["love", "mother", "father", "siblings", "friendship", "birthday", "eid", "newyear", "ramadan"].includes(k)) return "card";
+  if (["wedding", "engagement", "newborn", "graduation"].includes(k)) return "inv";
+  if (GROUPS.find(([g]) => g === "duas")[1].includes(k) || ["ramadanduas", "kandil", "jumuah"].includes(k)) return "vt";
+  return "ai";
+}
+function spotHtml(lk, k) {
+  const key = spotKey(k), it = UX[lk].intents.find(([x]) => x === key) || UX[lk].intents.find(([x]) => x === "ai");
+  const u = it && linkFor(lk, it[0]); if (!u) return "";
+  return `<a class="spot" data-k="${it[0]}" href="${u}"><span class="ii">${icoFor(it[0])}</span><span class="st"><b>${esc(it[0] === "ai" ? aiFor(lk).nav : it[1])}</b><small>${esc(it[2])}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>`;
+}
+function toolsHtml(lk, skip) {
+  const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
+  return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
+}
 const ACTIVE_OF = { vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
@@ -411,6 +432,7 @@ ${POET_LANGS.includes(lk) ? `<section class="group poet"><h2>${I.feather}${esc(P
         body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${hubUrl}">${esc(H.nav)}</a><span aria-hidden="true">/</span><span>${esc(it.nav)}</span></nav>
 <section class="hero"><h1>${esc(it.h1)}</h1><p>${esc(it.intro)}</p><span class="nb">${l.ui.count(it.quotes.length)}</span></section>
 <section class="list">${it.quotes.map((q, i) => `<figure class="q" id="${it.slug}-${i + 1}"><blockquote>${esc(q)}</blockquote>${acts(l)}</figure>`).join("")}</section>
+${toolsHtml(lk, "replies")}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
     }
   }
@@ -614,6 +636,7 @@ ${aiFillBtn(lk, "card")}
         body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${poetUrl(H.slug)}">${esc(H.nav)}</a><span aria-hidden="true">/</span><span>${esc(t.nav)}</span></nav>
 <section class="hero"><h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p><span class="nb">${t.verses.length} بيتًا</span></section>
 <section class="list verses">${t.verses.map((v, i) => verseHtml(t, v, i)).join("")}</section>
+${toolsHtml(lk, "poetry")}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
     }
   }
@@ -626,7 +649,8 @@ ${aiFillBtn(lk, "card")}
     write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
 <section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}
-<section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i)).join("")}</section>
+<section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i) + (i === 4 && c.quotes.length > 8 ? spotHtml(lk, k) : "")).join("")}</section>
+${toolsHtml(lk, spotKey(k))}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
   }
   if (!l.legal) for (const [k, [h, html]] of Object.entries(LEGAL[lk])) {

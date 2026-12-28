@@ -19,13 +19,13 @@ const SHOWN = `${CFG.domain}${BASE}`;
 
 // المجموعات وترتيب المواضيع
 const GROUPS = [
-  ["season", ["isra", "shaban", "kandil", "firstramadan", "ramadanduas", "iftar", "qadr"]],
-  ["trending", ["classy", "deep", "funny"]],
+  ["season", ["founding", "kwday", "isra", "shaban", "kandil", "firstramadan", "ramadanduas", "iftar", "qadr", "natday"]],
+  ["trending", ["short", "classy", "deep", "funny", "thanks"]],
   ["bios", ["bio", "bio_girls", "bio_boys", "bio_religious", "bio_en", "bio_tiktok", "bio_sad", "bio_business"]],
   ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
-  ["moments", ["wedding", "birthday", "graduation", "sad"]],
+  ["moments", ["wedding", "newborn", "birthday", "graduation", "sad"]],
   ["duas", ["duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
@@ -143,7 +143,7 @@ const UX = {
     intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["lt", "Writing tools", "Grammar checker, paraphraser, summarizer"], ["calc", "Calculators", "Age, Hijri dates, days until Ramadan"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["gb", "Group card", "Everyone signs one card by link"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
-UX.khaleeji = UX.ar;
+UX.khaleeji = { ...UX.ar, chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"]] };
 const AIPOEM = {
   ar: { slug: "iktibli-shier", nav: "اكتبلي شعر", link: "بدك شعر؟ اكتبلي شعر", title: "اكتبلي شعر بالذكاء الاصطناعي: اكتب لي شعر عن أمي وحبيبتي وصديقي مجانًا", h1: "اكتبلي شعر", desc: "اكتب لمن تريد الشعر وعن ماذا، ويكتب لك الذكاء الاصطناعي 3 قصائد قصيرة موزونة بالقافية: شعر عن الأم والأب والحبيبة والصديق والعيد والرثاء، بالفصحى والعامية، مجانًا.", intro: "قل لنا لمن تريد القصيدة وما المناسبة، واختر الطابع، فيكتب لك الذكاء الاصطناعي ثلاث قصائد قصيرة جديدة لم تُكتب من قبل، ثم يرسمها لوحة للحالة.",
     examples: ["شعر لأمي بعيد ميلادها، هي كل حياتي", "شعر غزل لزوجتي في ذكرى زواجنا العاشرة", "رثاء لأبي اللي توفى من سنة", "شعر عن صديق عمري اللي سافر", "شعر عن الغربة والحنين لحلب", "شعر تهنئة لأخي بتخرجه من الطب"],
@@ -563,6 +563,10 @@ function footerHtml(lk) {
 </div></footer>`;
 }
 
+function dialAlt(lk, k) {
+  const o = lk === "ar" ? "khaleeji" : lk === "khaleeji" ? "ar" : null; if (!o || !C[o] || !C[o][k]) return "";
+  return `<a class="dial-alt" href="${catUrl(o, k)}">${lk === "ar" ? "نفس العبارات باللهجة الخليجية" : "نفس الموضوع بالفصحى"}: ${esc(C[o][k].nav)}</a>`;
+}
 function sibsOf(lk, k) {
   const g = GROUPS.find(([, ks]) => ks.includes(k)); if (!g) return "";
   const ks = g[1].filter((x) => C[lk][x]); if (ks.length < 3) return "";
@@ -1122,7 +1126,7 @@ ${toolsHtml(lk, "poetry")}
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
     write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
-<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}
+<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}${dialAlt(lk, k)}
 <section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i) + (i === 4 && c.quotes.length > 8 ? spotHtml(lk, k) : "")).join("")}</section>
 ${toolsHtml(lk, spotKey(k))}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));

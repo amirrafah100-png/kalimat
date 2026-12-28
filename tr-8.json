@@ -1,0 +1,48 @@
+{
+ "new": {
+  "ramadanduas": {
+   "slug": "ramazan-dualari",
+   "color": "ramadan",
+   "nav": "Ramazan duaları",
+   "title": "Ramazan Duaları 2027: Kısa ve Anlamlı Dualar",
+   "h1": "Ramazan duaları",
+   "desc": "Kısa Ramazan duaları: iftar duası, Kadir Gecesi duası, Kur'an'dan dualar ve oruçlu için anlamlı dualar. Kopyala ya da resim olarak paylaş.",
+   "intro": "Ramazan dua ayıdır; oruçlunun iftar vaktindeki duası geri çevrilmez. Kur'an'dan ve hadislerden dualar (kaynaklarıyla) ve kısa, anlamlı Ramazan duaları.",
+   "quotes": [
+    "Allah'ım, senin rızan için oruç tuttum, sana inandım, sana güvendim ve senin rızkınla orucumu açtım. (İftar duası)",
+    "Allah'ım, Sen affedicisin, affetmeyi seversin; beni de affet. (Tirmizî)",
+    "\"Kullarım sana beni sorduğunda, ben onlara yakınım. Bana dua edenin duasına cevap veririm.\" (Bakara, 186)",
+    "Rabbimiz, bizden kabul buyur; şüphesiz Sen her şeyi işiten ve bilensin. (Bakara, 127)",
+    "Allah'ım, orucumuzu ve ibadetlerimizi kabul eyle; bizi bu ayda bağışlananlardan eyle.",
+    "Allah'ım, orucumdan payıma sadece açlık ve susuzluk düşmesin; takva ve yakınlık nasip eyle.",
+    "Allah'ım, sofralarımızı bereketli kıl; aç kimseyi bırakma.",
+    "Allah'ım, bu Ramazan'ı geri dönüşü olmayan bir tövbenin başlangıcı eyle.",
+    "Allah'ım, geçen Ramazan aramızda olup bu yıl olmayanlara rahmet eyle.",
+    "Allah'ım, bizi Ramazan'dan affedilmiş olarak çıkar.",
+    "Rabbim, Kadir Gecesi'ne ulaştır ve o gecede hayırlısını yaz."
+   ]
+  },
+  "iftar": {
+   "slug": "iftar-sahur-mesajlari",
+   "color": "ramadan",
+   "nav": "İftar ve sahur",
+   "title": "İftar ve Sahur Mesajları 2027: Kısa ve Anlamlı",
+   "h1": "İftar ve sahur mesajları",
+   "desc": "Kısa ve anlamlı iftar mesajları, hayırlı sahurlar mesajları ve iftar duası. WhatsApp için kopyala ya da resim olarak indir.",
+   "intro": "İftara dakikalar kala ya da sahurun sessizliğinde sevdiklerine gönderebileceğin kısa mesajlar.",
+   "quotes": [
+    "Hayırlı iftarlar! Sofranız bereketli, oruçlarınız kabul olsun.",
+    "Ezana dakikalar kala bir duada beni de hatırlayın.",
+    "Bir hurma, bir bardak su ve samimi bir dua: yılın en güzel akşam yemeği.",
+    "İftar sofrasında bir araya gelmek Ramazan'ın en güzel hediyesi.",
+    "Oruçlunun iki sevinci var; ilkiyle sevin, ikincisine hazırlan.",
+    "İftarını açarken unutma: oruç tutup açacak bir şey bulamayanlar var.",
+    "Hayırlı sahurlar! Sahurda bereket var, bu sessiz saatte dua kabul.",
+    "Bir yudum suyla da olsa sahura kalk; bereket azda gizli.",
+    "Annemin sahura çağıran sesi dünyanın en güzel alarmı.",
+    "Hayırlı sahurlar, hayırlı oruçlar; gününüz lehinize yazılsın.",
+    "Rabbim bizi bu sofrada bir araya getirdiği gibi cennetinde de buluştursun."
+   ]
+  }
+ }
+}

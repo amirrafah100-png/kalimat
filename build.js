@@ -19,7 +19,7 @@ const SHOWN = `${CFG.domain}${BASE}`;
 
 // المجموعات وترتيب المواضيع
 const GROUPS = [
-  ["season", ["isra", "shaban", "kandil", "firstramadan", "qadr"]],
+  ["season", ["isra", "shaban", "kandil", "firstramadan", "ramadanduas", "iftar", "qadr"]],
   ["trending", ["bio", "classy", "deep", "funny"]],
   ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
   ["daily", ["morning", "night", "motivation"]],
@@ -28,7 +28,7 @@ const GROUPS = [
   ["duas", ["duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
-const TASH_ON = new Set(["isra", "shaban", "firstramadan", "qadr", "duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
+const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]

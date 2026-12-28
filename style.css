@@ -686,3 +686,4 @@ html.noscroll{overflow:hidden}
 .sky-stage canvas{display:block;width:100%;height:auto}
 .sky-info{margin:-4px 0 0;text-align:center;font:500 15px/1.5 var(--ui);color:var(--muted)}
 .sky .kh-act button:first-child{background:var(--night);color:var(--goldL)}
+.aialt{display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(201,189,255,.16);border:1px solid rgba(201,189,255,.35);color:#E6E0FF;text-decoration:none;font:600 14px/1.2 var(--ui)}

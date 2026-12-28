@@ -8,7 +8,7 @@
   { const f = document.createElement("link"); f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@1,600&display=swap"; document.head.appendChild(f); }
 
   const QD = new URLSearchParams(location.search).get("d");
-  let mode = "write", dialect = QD && /^[a-z]+$/.test(QD) ? QD : A.defDialect, tone = "touching", scene = "";
+  let mode = A.mode || "write", dialect = QD && /^[a-z]+$/.test(QD) ? QD : A.defDialect, tone = "touching", scene = "";
   const ta = $("textarea"), out = $(".ai-out"), btn = $("[data-go]"), st = $(".ai-st"), left = $(".ai-left");
   const toast = (m) => { const t = document.querySelector(".toast"); if (!t) return; t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); };
 

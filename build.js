@@ -144,6 +144,17 @@ const UX = {
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
+const AIPOEM = {
+  ar: { slug: "iktibli-shier", nav: "اكتبلي شعر", link: "بدك شعر؟ اكتبلي شعر", title: "اكتبلي شعر بالذكاء الاصطناعي: اكتب لي شعر عن أمي وحبيبتي وصديقي مجانًا", h1: "اكتبلي شعر", desc: "اكتب لمن تريد الشعر وعن ماذا، ويكتب لك الذكاء الاصطناعي 3 قصائد قصيرة موزونة بالقافية: شعر عن الأم والأب والحبيبة والصديق والعيد والرثاء، بالفصحى والعامية، مجانًا.", intro: "قل لنا لمن تريد القصيدة وما المناسبة، واختر الطابع، فيكتب لك الذكاء الاصطناعي ثلاث قصائد قصيرة جديدة لم تُكتب من قبل، ثم يرسمها لوحة للحالة.",
+    examples: ["شعر لأمي بعيد ميلادها، هي كل حياتي", "شعر غزل لزوجتي في ذكرى زواجنا العاشرة", "رثاء لأبي اللي توفى من سنة", "شعر عن صديق عمري اللي سافر", "شعر عن الغربة والحنين لحلب", "شعر تهنئة لأخي بتخرجه من الطب"],
+    stepsH: "كيف أخلي الذكاء الاصطناعي يكتبلي شعر؟", steps: ["اكتب لمن القصيدة وما المناسبة، وأضف تفصيلة خاصة: اسم، ذكرى، أو صفة يحبها.", "اختر اللهجة والطابع: مؤثر، رومانسي، مضحك، فخر أو رسمي.", "اضغط «اكتبلي» فتظهر ثلاث قصائد، انسخ ما يعجبك أو ارسمه لوحة وشاركه."], faqH: "أسئلة شائعة", faq: [["هل الشعر جديد أم منقول؟", "جديد، يُكتب لك لحظة الطلب حسب قصتك، فلا تجده في مكان آخر."], ["هل يكتب شعرًا بالعامية؟", "نعم، اختر الشامي أو الخليجي أو المصري، أو الفصحى."], ["كم مرة أقدر أستخدمه؟", "حتى 15 مرة في اليوم مجانًا."], ["هل يكتب رثاء أو شعرًا دينيًا؟", "نعم، اكتب المناسبة بوضوح واختر الطابع «مؤثر»."]] },
+  tr: { slug: "bana-siir-yaz", nav: "Bana şiir yaz", link: "Şiir mi lazım? Bana şiir yaz", title: "Bana Şiir Yaz: Yapay Zekâ ile Anneye, Sevgiliye, Arkadaşa Şiir (Ücretsiz)", h1: "Bana şiir yaz", desc: "Şiir kimin için ve ne hakkında, yaz; yapay zekâ sana kafiyeli 3 kısa şiir yazsın: anneye, babaya, sevgiliye, arkadaşa, doğum günü ve düğün için. Ücretsiz.", intro: "Şiiri kime yazdırmak istediğini ve konusunu anlat, tarzı seç; yapay zekâ sana daha önce yazılmamış üç kısa şiir yazsın ve istersen durum resmine dönüştürsün.",
+    examples: ["Annemin doğum günü için şiir, o benim her şeyim", "Eşime evlilik yıl dönümü şiiri", "Vefat eden babam için duygusal bir şiir", "Gurbetteki en yakın arkadaşıma şiir", "Kardeşimin mezuniyeti için şiir"],
+    stepsH: "Yapay zekâya nasıl şiir yazdırılır?", steps: ["Şiirin kime ve hangi vesileyle olduğunu yaz; bir isim ya da anı ekle.", "Dili ve tarzı seç: duygusal, romantik, komik, gururlu ya da resmi.", "«Yaz» düğmesine bas; üç şiirden beğendiğini kopyala ya da resim yapıp paylaş."], faqH: "Sık sorulan sorular", faq: [["Şiirler yeni mi?", "Evet, senin hikâyene göre o an yazılır; başka yerde bulamazsın."], ["Günde kaç kez kullanabilirim?", "Günde 15 kez ücretsiz."], ["Arapça şiir de yazar mı?", "Evet, dil olarak Arapça lehçelerden birini seçebilirsin."]] },
+  en: { slug: "ai-poem-generator", nav: "AI poem generator", link: "Need a poem? Try the AI poem generator", title: "AI Poem Generator: Write a Poem for Mom, Love or a Friend (Free)", h1: "AI poem generator", desc: "Tell us who the poem is for and what it's about, and AI writes you 3 short rhyming poems: for mom, dad, your partner, a friend, birthdays, weddings or remembrance. Free.", intro: "Tell us who the poem is for and the occasion, pick a mood, and AI writes three brand-new short poems, then turns your favorite into artwork for your status.",
+    examples: ["A poem for my mom's 60th birthday", "An anniversary poem for my wife, 10 years together", "A poem in memory of my dad", "A poem for my best friend who moved abroad", "A funny poem for my brother's graduation"],
+    stepsH: "How to get AI to write you a poem", steps: ["Say who it's for and the occasion; add a name, a memory or a detail.", "Pick the language and mood: touching, romantic, funny, proud or formal.", "Tap write, pick your favorite of three poems, copy it or turn it into an image."], faqH: "FAQ", faq: [["Are the poems original?", "Yes. They're written for your story at the moment you ask."], ["How many times can I use it?", "Up to 15 times a day for free."], ["Can it write in Arabic or Turkish?", "Yes, choose the language before you tap write."]] },
+};
 const AI = JSON.parse(fs.readFileSync(SRC("content", "ai.json"), "utf8"));
 const aiFor = (lk) => AI[INV_HOST[lk]];
 const AIFILL = {
@@ -329,6 +340,10 @@ function spotHtml(lk, k) {
   const key = spotKey(k), it = UX[lk].intents.find(([x]) => x === key) || UX[lk].intents.find(([x]) => x === "ai");
   const u = it && linkFor(lk, it[0]); if (!u) return "";
   return `<a class="spot" data-k="${it[0]}" href="${u}"><span class="ii">${icoFor(it[0])}</span><span class="st"><b>${esc(it[0] === "ai" ? aiFor(lk).nav : it[1])}</b><small>${esc(it[2])}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>`;
+}
+function poemSpot(lk) {
+  const P = AIPOEM[INV_HOST[lk]]; if (!P) return "";
+  return `<a class="spot" data-k="ai" href="${invBase(lk)}${P.slug}.html"><span class="ii">${I.spark}</span><span class="st"><b>${esc(P.h1)}</b><small>${esc(P.intro.split(/[،,.]/)[0])}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>`;
 }
 function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
@@ -606,15 +621,15 @@ ${toolsHtml(lk, "kh")}
   }
 
   // «اكتبلي» بالذكاء الاصطناعي
-  if (INV_HOST[lk] === lk) {
-    const X = AI[lk], u = `${l.base}${X.slug}.html`;
-    const data = `;window.__AI=${JSON.stringify({ l: X.l, tabs: X.tabs, examples: X.examples, defDialect: X.defDialect, endpoint: CFG.aiEndpoint || "", domain: SHOWN })}`;
+  if (INV_HOST[lk] === lk) for (const P of [null, AIPOEM[lk]]) {
+    const X = P ? { ...AI[lk], ...P, examples: { ...AI[lk].examples, poem: P.examples } } : AI[lk], u = `${l.base}${X.slug}.html`, M0 = P ? "poem" : "write", T0 = X.tabs.find((t) => t[0] === M0) || X.tabs[0];
+    const data = `;window.__AI=${JSON.stringify({ l: X.l, tabs: X.tabs, examples: X.examples, defDialect: X.defDialect, mode: M0, endpoint: CFG.aiEndpoint || "", domain: SHOWN })}`;
     const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.h1, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
     write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "ai", extra: data, schema: faqLd,
-      body: `<section class="aihero"><div class="aiglow" aria-hidden="true"></div><h1>${I.spark}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p></section>
+      body: `<section class="aihero"><div class="aiglow" aria-hidden="true"></div><h1>${I.spark}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p>${P ? "" : `<a class="aialt" href="${l.base}${AIPOEM[lk].slug}.html">${esc(AIPOEM[lk].link)}</a>`}</section>
 <section class="aibox" data-ai>
-<div class="aitabs" role="tablist">${X.tabs.map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${k === "write"}">${esc(t)}</button>`).join("")}</div>
-<label class="aita"><textarea rows="4" maxlength="700" placeholder="${esc(X.tabs[0][2])}"></textarea></label>
+<div class="aitabs" role="tablist">${X.tabs.map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${k === M0}">${esc(t)}</button>`).join("")}</div>
+<label class="aita"><textarea rows="4" maxlength="700" placeholder="${esc(T0[2])}"></textarea></label>
 <div class="ai-ex"></div>
 <p class="mk-l">${esc(X.l.dialect)}</p><div class="aichips">${X.dialects.map(([k, t]) => `<button type="button" data-d="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
 <div class="ai-tone"><p class="mk-l">${esc(X.l.tone)}</p><div class="aichips">${X.tones.map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>
@@ -624,6 +639,7 @@ ${toolsHtml(lk, "kh")}
 <p class="ai-priv">${esc(X.l.privacy)}</p>
 </section>
 <dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-orb"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
+${P ? `<section class="ivinfo"><h2>${esc(P.stepsH)}</h2><ol>${P.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(P.faqH)}</h2>${P.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>` : ""}
 <script src="/assets/ai.js?v=${V_AI}" defer></script>` }));
   }
 
@@ -733,7 +749,7 @@ ${aiFillBtn(lk, "card")}
       write(poetUrl(t.slug), layout(lk, { url: poetUrl(t.slug), title: `${t.title} | ${l.name}`, desc: t.desc, color: t.color, active: "poetry", tash: true, schema: crumbs,
         body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${poetUrl(H.slug)}">${esc(H.nav)}</a><span aria-hidden="true">/</span><span>${esc(t.nav)}</span></nav>
 <section class="hero"><h1>${esc(t.h1)}</h1><p>${esc(t.intro)}</p><span class="nb">${t.verses.length} بيتًا</span></section>
-<section class="list verses">${t.verses.map((v, i) => verseHtml(t, v, i)).join("")}</section>
+<section class="list verses">${t.verses.map((v, i) => verseHtml(t, v, i) + (i === 3 ? poemSpot(lk) : "")).join("")}</section>
 ${toolsHtml(lk, "poetry")}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
     }

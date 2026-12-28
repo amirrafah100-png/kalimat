@@ -26,10 +26,10 @@ const GROUPS = [
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
   ["moments", ["wedding", "birthday", "graduation", "sad"]],
-  ["duas", ["duas", "faraj", "anxiety", "jobint", "children", "spouse", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
+  ["duas", ["duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
-const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "faraj", "anxiety", "jobint", "children", "spouse", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
+const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]

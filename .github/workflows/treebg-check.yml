@@ -1,0 +1,9 @@
+# طباعة خلفيات شجرة العائلة المحفوظة (للفحص)
+name: Tree backgrounds check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for S in olive fig courtyard oak blossom night; do echo "IMG $S $(curl -s -m 90 -X POST https://kalimat.mohamad10235.workers.dev/treebg -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"s\":\"$S\"}" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("image",""))')"; done

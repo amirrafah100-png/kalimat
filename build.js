@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -126,13 +126,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -153,6 +153,21 @@ const ZK = {
     stepsH: "How it works", steps: ["Type a name or word in the box.", "Pick a type: fancy fonts, gaming nicknames or Arabic.", "Tap any style to copy it, then paste it wherever you like."], faqH: "FAQ", faq: [["Does it work in PUBG and Free Fire?", "Most styles do, but some games don't accept every symbol or limit the length, so try a few."], ["Why do some letters show as boxes?", "Your device or app font doesn't support that symbol. Pick another style."], ["Is it free?", "Yes, completely free with no sign-up."]] },
 };
 const zkFor = (lk) => ZK[INV_HOST[lk]];
+const VT = {
+  ar: { slug: "video-templates", nav: "قوالب فيديو", title: "قوالب فيديو بالصور والاسم: عيد ميلاد، زواج، رمضان، حب (مجانًا)", h1: "قوالب فيديو بصورك", desc: "اصنع فيديو للحالة بصورك واسمك من أكثر من 30 قالبًا متحركًا: عيد ميلاد، زواج وحنة، حب، رمضان وعيد، أم وأب، تخرج، مواليد وذكريات. مجانًا ومن دون رفع صورك.", intro: "اختر قالبًا، أضف حتى 6 صور واسمًا وعبارة، ونجهّز لك فيديو متحركًا للحالة والستوري. كل شيء يحدث على جهازك، وصورك لا تُرفع إلى أي مكان.",
+    cats: [["all", "الكل"], ["birthday", "عيد ميلاد"], ["wedding", "زواج وخطوبة"], ["love", "حب"], ["ramadan", "رمضان وعيد"], ["family", "عائلة"], ["graduation", "تخرّج"], ["baby", "مواليد"], ["friends", "أصحاب وذكريات"], ["memorial", "ذكرى"]],
+    l: { count: "{n} قالبًا", addPhotos: "أضف صورك (حتى 6)", addMore: "{n} من 6، أضف المزيد", remove: "حذف الصورة", title: "الاسم أو العنوان", titlePh: "مثلًا: سارة", sub: "سطر صغير (اختياري)", subPh: "مثلًا: 15 شباط 2027", msg: "العبارة في آخر الفيديو", yourPhoto: "صورتك", make: "صدّر الفيديو", making: "عم نسجّل الفيديو… لا تسكّر الصفحة", done: "الفيديو جاهز", save: "حفظ الفيديو", share: "مشاركة", noRec: "متصفحك لا يدعم تصدير الفيديو، جرّب Chrome على أندرويد أو الكمبيوتر.", privacy: "صورك لا تُرفع إلى أي خادم؛ الفيديو يُصنع بالكامل على جهازك.", pick: "اختر القالب", preview: "المعاينة" },
+    stepsH: "كيف تصنع الفيديو؟", steps: ["اختر قالبًا يناسب المناسبة.", "أضف صورك واكتب الاسم والعبارة، أو اضغط «اكتبلي» ليكتبها الذكاء الاصطناعي.", "اضغط «صدّر الفيديو» وانتظر ثواني، ثم احفظه أو شاركه بالواتساب."], faqH: "أسئلة شائعة", faq: [["هل تُرفع صوري إلى الموقع؟", "لا، الفيديو يُصنع داخل متصفحك، والصور لا تخرج من جهازك."], ["ما مدة الفيديو؟", "بين 10 و24 ثانية تقريبًا حسب عدد الصور، وهي مناسبة للحالة والستوري."], ["هل في موسيقى؟", "الفيديو بدون صوت، ويمكنك إضافة الموسيقى التي تحبها من واتساب أو انستغرام عند النشر."]] },
+  tr: { slug: "video-sablonlari", nav: "Video şablonları", title: "Fotoğraflı ve İsimli Video Şablonları: Doğum Günü, Düğün, Ramazan (Ücretsiz)", h1: "Fotoğraflarınla video şablonları", desc: "30'dan fazla hareketli şablonla fotoğraflarından ve isminden durum videosu yap: doğum günü, düğün ve kına, aşk, Ramazan ve bayram, anne baba, mezuniyet, bebek ve anılar. Ücretsiz, fotoğrafların yüklenmeden.", intro: "Bir şablon seç, en fazla 6 fotoğraf, isim ve söz ekle; durum ve hikâye için hareketli videonu hazırlayalım. Her şey cihazında olur, fotoğrafların hiçbir yere yüklenmez.",
+    cats: [["all", "Tümü"], ["birthday", "Doğum günü"], ["wedding", "Düğün ve nişan"], ["love", "Aşk"], ["ramadan", "Ramazan ve bayram"], ["family", "Aile"], ["graduation", "Mezuniyet"], ["baby", "Bebek"], ["friends", "Arkadaş ve anılar"], ["memorial", "Anma"]],
+    l: { count: "{n} şablon", addPhotos: "Fotoğraf ekle (en fazla 6)", addMore: "{n}/6, daha fazla ekle", remove: "Fotoğrafı sil", title: "İsim ya da başlık", titlePh: "ör. Elif", sub: "Küçük satır (isteğe bağlı)", subPh: "ör. 15 Şubat 2027", msg: "Videonun sonundaki söz", yourPhoto: "Fotoğraf", make: "Videoyu oluştur", making: "Video kaydediliyor… sayfayı kapatma", done: "Video hazır", save: "Videoyu kaydet", share: "Paylaş", noRec: "Tarayıcın video dışa aktarmayı desteklemiyor; Android'de ya da bilgisayarda Chrome'u dene.", privacy: "Fotoğrafların hiçbir sunucuya yüklenmez; video tamamen cihazında oluşturulur.", pick: "Şablonu seç", preview: "Önizleme" },
+    stepsH: "Nasıl yapılır?", steps: ["Vesileye uygun bir şablon seç.", "Fotoğraflarını ekle, isim ve sözü yaz ya da yapay zekâya yazdır.", "\"Videoyu oluştur\"a bas, birkaç saniye bekle, sonra kaydet ya da WhatsApp'ta paylaş."], faqH: "Sık sorulan sorular", faq: [["Fotoğraflarım siteye yükleniyor mu?", "Hayır, video tarayıcında oluşturulur; fotoğrafların cihazından çıkmaz."], ["Video kaç saniye?", "Fotoğraf sayısına göre yaklaşık 10–24 saniye; durum ve hikâye için uygun."], ["Müzik var mı?", "Video sessizdir; paylaşırken WhatsApp ya da Instagram'dan istediğin müziği ekleyebilirsin."]] },
+  en: { slug: "video-templates", nav: "Video templates", title: "Photo Video Templates with Name: Birthday, Wedding, Ramadan, Love (Free)", h1: "Video templates with your photos", desc: "Make a status video from your photos and name with 30+ animated templates: birthday, wedding and henna, love, Ramadan and Eid, mom and dad, graduation, baby and memories. Free, and your photos never get uploaded.", intro: "Pick a template, add up to 6 photos, a name and a line, and we'll make an animated video for your status or story. Everything happens on your device; your photos aren't uploaded anywhere.",
+    cats: [["all", "All"], ["birthday", "Birthday"], ["wedding", "Wedding"], ["love", "Love"], ["ramadan", "Ramadan & Eid"], ["family", "Family"], ["graduation", "Graduation"], ["baby", "Baby"], ["friends", "Friends & memories"], ["memorial", "In memory"]],
+    l: { count: "{n} templates", addPhotos: "Add photos (up to 6)", addMore: "{n} of 6, add more", remove: "Remove photo", title: "Name or title", titlePh: "e.g. Sarah", sub: "Small line (optional)", subPh: "e.g. Feb 15, 2027", msg: "Closing line", yourPhoto: "Photo", make: "Export video", making: "Recording your video… keep this page open", done: "Your video is ready", save: "Save video", share: "Share", noRec: "Your browser can't export video. Try Chrome on Android or a computer.", privacy: "Your photos are never uploaded; the video is made entirely on your device.", pick: "Pick a template", preview: "Preview" },
+    stepsH: "How it works", steps: ["Pick a template that fits the occasion.", "Add your photos and write the name and line, or let AI write it.", "Tap \"Export video\", wait a few seconds, then save it or share it on WhatsApp."], faqH: "FAQ", faq: [["Are my photos uploaded?", "No. The video is made inside your browser and your photos never leave your device."], ["How long is the video?", "About 10–24 seconds depending on the number of photos, made for statuses and stories."], ["Is there music?", "The video is silent, so you can add the music you like in WhatsApp or Instagram when posting."]] },
+};
+const vtFor = (lk) => VT[INV_HOST[lk]];
 const INV = JSON.parse(fs.readFileSync(SRC("content", "invite.json"), "utf8"));
 const INV_HOST = { ar: "ar", khaleeji: "ar", tr: "tr", en: "en" };
 const invFor = (lk) => INV[INV_HOST[lk]];
@@ -212,6 +227,7 @@ const legalUrl = (lk, k) => `${L[L[lk].legal || lk].base}${LEGAL_SLUG[k]}.html`;
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Serif:wght@500&family=Readex+Pro:wght@400;500;600;700&display=swap";
 const I = {
+  film: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9l5 3-5 3z"/></svg>',
   font: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-14 6 14M6.5 13.5h7"/><path d="M17 8c1.5 0 3 1 3 3v8"/></svg>',
   pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
@@ -237,6 +253,7 @@ const I = {
 function linkFor(lk, key) {
   const l = L[lk];
   if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
+  if (key === "vt") return `${invBase(lk)}${vtFor(lk).slug}.html`;
   if (key === "zk") return `${invBase(lk)}${zkFor(lk).slug}.html`;
   if (key === "inv") return `${invBase(lk)}${invFor(lk).hub.slug}.html`;
   if (key.startsWith("inv:")) { const t = invFor(lk).types[key.slice(4)]; return t ? `${invBase(lk)}${t.slug}.html` : null; }
@@ -250,12 +267,12 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
-const ACTIVE_OF = { zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -272,7 +289,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -410,6 +427,35 @@ ${groupsN.map(([g, label]) => `<section class="group"><h2>${esc(label)}</h2><div
 ${secs}
 <nav class="others"><h2>${esc(H.nav)}</h2><div class="nchips">${near}</div></nav>` }));
     }
+  }
+
+  // قوالب الفيديو
+  if (INV_HOST[lk] === lk) {
+    const Vv = VT[lk], u = `${l.base}${Vv.slug}.html`;
+    const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: Vv.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    write(u, layout(lk, { url: u, title: `${Vv.title} | ${l.name}`, desc: Vv.desc, active: "vt", schema: faqLd, extra: `;window.__VT=${JSON.stringify({ l: Vv.l, lang: INV_HOST[lk], domain: SHOWN })}`,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(Vv.nav)}</span></nav>
+<section class="hero"><h1>${esc(Vv.h1)}</h1><p>${esc(Vv.intro)}</p></section>
+<section class="vt" data-vt>
+<div class="vt-head"><p class="mk-l">${esc(Vv.l.pick)}</p><span class="vt-count"></span></div>
+<div class="vt-cats" role="tablist">${Vv.cats.map(([k, t], i) => `<button type="button" role="tab" data-vcat="${k}" aria-selected="${i === 0}">${esc(t)}</button>`).join("")}</div>
+<div class="vt-grid"></div>
+<div class="vt-ed">
+<div class="vt-pv"><p class="mk-l">${esc(Vv.l.preview)}</p><canvas aria-label="${esc(Vv.l.preview)}"></canvas></div>
+<div class="vt-form">
+<label class="vt-add"><input type="file" name="photos" accept="image/*" multiple hidden>${I.img}<span class="vt-addl">${esc(Vv.l.addPhotos)}</span></label>
+<div class="vt-thumbs"></div>
+<label class="fld"><span>${esc(Vv.l.title)}</span><input name="title" maxlength="40" placeholder="${esc(Vv.l.titlePh)}" autocomplete="off"></label>
+<label class="fld"><span>${esc(Vv.l.sub)}</span><input name="sub" maxlength="40" placeholder="${esc(Vv.l.subPh)}" autocomplete="off"></label>
+<label class="fld"><span>${esc(Vv.l.msg)}</span><textarea name="msg" rows="2" maxlength="120"></textarea></label>
+${aiFillBtn(lk, "card")}
+<button type="button" class="mk-save" data-export>${I.film}<span>${esc(Vv.l.make)}</span></button>
+<div class="vt-bar" hidden><i></i></div><p class="vt-st ai-st" hidden></p>
+<div class="vt-res" hidden><video controls playsinline loop muted></video><div class="cres-b"><button type="button" data-save>${esc(Vv.l.save)}</button><button type="button" data-share>${esc(Vv.l.share)}</button></div></div>
+<p class="ai-priv">${esc(Vv.l.privacy)}</p>
+</div></div></section>
+<section class="ivinfo"><h2>${esc(Vv.stepsH)}</h2><ol>${Vv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(Vv.faqH)}</h2>${Vv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+<script src="/assets/vid.js?v=${V_VID}" defer></script>` }));
   }
 
   // زخرفة الأسماء
@@ -587,7 +633,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

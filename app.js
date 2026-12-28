@@ -312,7 +312,7 @@
 
   // ---------- «اكتبلي» داخل البطاقة والدعوة ----------
   document.querySelectorAll("[data-aifill]").forEach((box) => {
-    const A = K.ai || {}, kind = box.dataset.aifill, form = box.closest("[data-card-make],[data-inv-make]");
+    const A = K.ai || {}, kind = box.dataset.aifill, form = box.closest("[data-card-make],[data-inv-make],[data-vt]");
     const ta = form && form.querySelector(kind === "card" ? "[name=msg]" : "[name=x]");
     const btn = box.querySelector(".aifill-b"), sug = box.querySelector(".aisug");
     if (!A.ep || !ta) { box.hidden = true; return; }
@@ -320,7 +320,7 @@
     const used = () => { try { const o = JSON.parse(localStorage.getItem("ai_used") || "{}"); return o.d === day ? o : { d: day, txt: 0, img: 0 }; } catch { return { d: day, txt: 0, img: 0 }; } };
     const val = (n) => (form.querySelector(`[name=${n}]`)?.value || "").trim();
     const ctx = () => {
-      if (kind === "card") return `Occasion: ${form.querySelector("[data-theme][aria-pressed=true]")?.textContent || ""}. To: ${val("to") || "-"}. From: ${val("from") || "-"}.`;
+      if (kind === "card") { const th = form.querySelector("[data-theme][aria-pressed=true],[data-tpl][aria-pressed=true]"); return `Occasion: ${th?.dataset.label || th?.textContent || ""}. To: ${val("to") || val("title") || "-"}. From: ${val("from") || "-"}. Keep it short (max 14 words) for a video caption.`; }
       return `Event: ${form.querySelector("button[data-type][aria-pressed=true]")?.textContent || ""}. Names: ${[val("a"), val("b")].filter(Boolean).join(" & ") || "-"}. Date: ${val("d") || "-"} ${val("tm")}. Venue: ${val("v") || "-"}.`;
     };
     btn.addEventListener("click", async () => {

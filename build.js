@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -134,13 +134,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -161,6 +161,18 @@ const ZK = {
     stepsH: "How it works", steps: ["Type a name or word in the box.", "Pick a type: fancy fonts, gaming nicknames or Arabic.", "Tap any style to copy it, then paste it wherever you like."], faqH: "FAQ", faq: [["Does it work in PUBG and Free Fire?", "Most styles do, but some games don't accept every symbol or limit the length, so try a few."], ["Why do some letters show as boxes?", "Your device or app font doesn't support that symbol. Pick another style."], ["Is it free?", "Yes, completely free with no sign-up."]] },
 };
 const zkFor = (lk) => ZK[INV_HOST[lk]];
+const KH = {
+  ar: { slug: "ismak-bil-khat", nav: "اسمك بالخط العربي", title: "اسمك بالخط العربي: تصميم اسم بالخط العربي لوحة فنية مجانًا", h1: "لوحة اسمك بالخط العربي", desc: "اكتب اسمك واحصل على لوحة فنية بالخط العربي: دائرية، مرآة، نجمة ثمانية وإطار مذهّب، بخط الرقعة والنسخ والكوفي والنستعليق. احفظها صورة بروفايل أو خلفية مجانًا.", intro: "اكتب اسمك أو اسم من تحب، واختر الشكل والخط واللون، واحفظ اللوحة صورة بجودة عالية. كل الرسم يتم على جهازك.", ph: "اكتب الاسم بالعربي…", sample: "محمد", subPh: "سطر صغير تحت الاسم (اختياري)", stylesH: "اختر شكل اللوحة", fontH: "الخط", colorH: "الألوان", kashH: "مدّ الحروف", sizeH: "المقاس", sizes: { sq: "مربع للبروفايل", story: "طولي للخلفية والستوري" }, save: "حفظ الصورة", share: "مشاركة", copied: "تم نسخ الرابط", shareText: "صمّمت اسمي بالخط العربي، جرّب اسمك:", note: "الاسم لا يُرفع إلى أي خادم؛ اللوحة تُرسم بالكامل على جهازك.",
+    styles: { rosette: "شمسة", mirror: "مرآة", ring: "دائري", frame: "إطار مذهّب", star: "نجمة ثمانية", wall: "جدارية" }, fonts: { ruqaa: "رقعة", naskh: "نسخ", kufi: "كوفي", nastaliq: "نستعليق", display: "عريض" },
+    stepsH: "كيف تصمم اسمك بالخط العربي؟", steps: ["اكتب الاسم بالحروف العربية.", "اختر شكل اللوحة: شمسة، مرآة، دائري، إطار، نجمة أو جدارية.", "غيّر الخط واللون ومدّ الحروف حتى تعجبك، ثم احفظ الصورة أو شاركها."], faqH: "أسئلة شائعة", faq: [["هل التصميم مجاني؟", "نعم، مجاني بالكامل وبدون تسجيل، ويمكنك حفظ اللوحة بجودة عالية."], ["هل يمكن طباعة اللوحة؟", "نعم، الصورة بدقة 1080 بكسل وتصلح للطباعة بمقاس صغير أو متوسط، وللبروفايل والخلفيات."], ["ما هو خط المرآة؟", "فن عثماني يُكتب فيه الاسم ومرآته متقابلين حتى يصيرا شكلًا متناظرًا واحدًا."], ["لماذا يظهر الخط عاديًا أول ثانية؟", "لأن خطوط الخط العربي تُحمَّل من الإنترنت، وبعد ثانية تتغير اللوحة تلقائيًا."]] },
+  tr: { slug: "isim-hat-sanati", nav: "İsminle hat sanatı", title: "İsminle Hat Sanatı: Arapça Hat ile İsim Yazma, Ücretsiz Tablo", h1: "İsminle hat sanatı tablosu", desc: "İsmini Arapça hat sanatıyla yaz: ayna yazı, güneş motifi, sekiz köşeli yıldız ve altın çerçeve. Rika, nesih, kufi ve talik hatlarıyla, profil resmi ya da duvar kağıdı olarak ücretsiz indir.", intro: "İsmini yaz; Arapça harflerle bilmiyorsan yapay zekâ senin için yazsın. Sonra şekli, hattı ve rengi seç, tabloyu yüksek kalitede kaydet.", ph: "İsmini yaz (Latin ya da Arapça)…", sample: "محمد", subPh: "İsmin altına küçük bir satır (isteğe bağlı)", stylesH: "Tablo şeklini seç", fontH: "Hat", colorH: "Renk", kashH: "Harf uzatma (keşide)", sizeH: "Boyut", sizes: { sq: "Kare (profil)", story: "Dikey (duvar kağıdı)" }, save: "Resmi kaydet", share: "Paylaş", copied: "Bağlantı kopyalandı", shareText: "İsmimi hat sanatıyla yazdım, sen de dene:", note: "İsmin hiçbir sunucuya yüklenmez; tablo tamamen cihazında çizilir.", tr: "Arapça harflerle yaz", trWait: "Yazılıyor…", trErr: "Şu an yazılamadı, biraz sonra tekrar dene.", trLimit: "Bugünlük hakkın doldu, yarın tekrar dene.",
+    styles: { rosette: "Güneş", mirror: "Ayna yazı", ring: "Daire", frame: "Altın çerçeve", star: "Sekiz köşeli yıldız", wall: "Duvar" }, fonts: { ruqaa: "Rika", naskh: "Nesih", kufi: "Kufi", nastaliq: "Talik", display: "Kalın" },
+    stepsH: "Nasıl yapılır?", steps: ["İsmini yaz; Latin harflerle yazdıysan «Arapça harflerle yaz» düğmesine dokun.", "Tablo şeklini seç: güneş, ayna yazı, daire, çerçeve, yıldız ya da duvar.", "Hattı, rengi ve keşideyi ayarla; sonra kaydet ya da paylaş."], faqH: "Sık sorulan sorular", faq: [["Ücretsiz mi?", "Evet, tamamen ücretsiz ve üyelik gerektirmez."], ["Ayna yazı nedir?", "İsmin ve aynadaki görüntüsünün karşılıklı yazıldığı, simetrik bir Osmanlı hat sanatı türüdür."], ["İsmim Arapçada nasıl yazılır?", "«Arapça harflerle yaz» düğmesi ismini Arap harfleriyle birkaç farklı yazımla önerir; beğendiğini seç."], ["Baskı için uygun mu?", "Resim 1080 piksel; profil, duvar kağıdı ve küçük boy baskı için uygundur."]] },
+  en: { slug: "arabic-name-calligraphy", nav: "Name in Arabic calligraphy", title: "Your Name in Arabic Calligraphy: Free Name Art Generator", h1: "Your name in Arabic calligraphy", desc: "Write your name in Arabic calligraphy as a work of art: mirror calligraphy, rosette, eight-point star and gold frame, in Ruqaa, Naskh, Kufi and Nastaliq. Free download for profile pictures and wallpapers.", intro: "Type your name. If you don't know how it's written in Arabic, let AI spell it for you. Then pick a style, script and color, and save your artwork in high quality.", ph: "Type your name (English or Arabic)…", sample: "محمد", subPh: "Small line under the name (optional)", stylesH: "Pick a style", fontH: "Script", colorH: "Colors", kashH: "Letter stretch", sizeH: "Size", sizes: { sq: "Square (profile)", story: "Tall (wallpaper)" }, save: "Save image", share: "Share", copied: "Link copied", shareText: "I wrote my name in Arabic calligraphy. Try yours:", note: "Your name is never uploaded; the artwork is drawn entirely on your device.", tr: "Write it in Arabic letters", trWait: "Writing…", trErr: "Couldn't do it right now, try again in a moment.", trLimit: "You've used today's limit. Try again tomorrow.",
+    styles: { rosette: "Rosette", mirror: "Mirror", ring: "Circle", frame: "Gold frame", star: "Eight-point star", wall: "Wall art" }, fonts: { ruqaa: "Ruqaa", naskh: "Naskh", kufi: "Kufi", nastaliq: "Nastaliq", display: "Bold" },
+    stepsH: "How it works", steps: ["Type your name. If it's in English letters, tap «Write it in Arabic letters».", "Pick a style: rosette, mirror, circle, frame, star or wall art.", "Adjust the script, colors and letter stretch, then save or share."], faqH: "FAQ", faq: [["Is it free?", "Yes, completely free with no sign-up."], ["How is my name written in Arabic?", "Tap «Write it in Arabic letters» and you'll get a few common Arabic spellings of your name to choose from."], ["What is mirror calligraphy?", "An Ottoman art form where a name and its mirror image face each other to form one symmetrical design."], ["Can I print it?", "The image is 1080 px, good for profile pictures, wallpapers and small prints."]] },
+};
+const khFor = (lk) => KH[INV_HOST[lk]];
 const VT = {
   ar: { slug: "video-templates", nav: "قوالب فيديو", title: "قوالب فيديو بالصور والاسم: عيد ميلاد، زواج، رمضان، حب (مجانًا)", h1: "قوالب فيديو بصورك", desc: "اصنع فيديو للحالة بصورك واسمك من أكثر من 30 قالبًا متحركًا: عيد ميلاد، زواج وحنة، حب، رمضان وعيد، أم وأب، تخرج، مواليد وذكريات. مجانًا ومن دون رفع صورك.", intro: "اختر قالبًا، أضف حتى 6 صور واسمًا وعبارة، ونجهّز لك فيديو متحركًا للحالة والستوري. كل شيء يحدث على جهازك، وصورك لا تُرفع إلى أي مكان.",
     cats: [["all", "الكل"], ["birthday", "عيد ميلاد"], ["wedding", "زواج وخطوبة"], ["love", "حب"], ["ramadan", "رمضان وعيد"], ["family", "عائلة"], ["graduation", "تخرّج"], ["baby", "مواليد"], ["friends", "أصحاب وذكريات"], ["memorial", "ذكرى"]],
@@ -253,6 +265,7 @@ const I = {
   tash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16"/><path d="M8 6l3-2"/><path d="M14 10l3-2"/><circle cx="7" cy="14" r="1"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>',
   gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z"/></svg>',
+  brush: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c3 0 5-1.5 5-4 0-1.4-1.1-2.5-2.5-2.5S4 14.6 4 16v4z"/><path d="M8.5 13.5 19 3l2 2-10.5 10.5"/></svg>',
   quiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>',
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
 };
@@ -263,6 +276,7 @@ function linkFor(lk, key) {
   if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
   if (key === "vt") return `${invBase(lk)}${vtFor(lk).slug}.html`;
   if (key === "zk") return `${invBase(lk)}${zkFor(lk).slug}.html`;
+  if (key === "kh") return `${invBase(lk)}${khFor(lk).slug}.html`;
   if (key === "inv") return `${invBase(lk)}${invFor(lk).hub.slug}.html`;
   if (key.startsWith("inv:")) { const t = invFor(lk).types[key.slice(4)]; return t ? `${invBase(lk)}${t.slug}.html` : null; }
   if (key === "card") return `${l.base}card.html`;
@@ -275,13 +289,13 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ai", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ai", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
   if (/^bio/.test(k)) return "zk";
   if (["love", "mother", "father", "siblings", "friendship", "birthday", "eid", "newyear", "ramadan"].includes(k)) return "card";
@@ -298,10 +312,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -318,7 +332,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -491,6 +505,34 @@ ${aiFillBtn(lk, "card")}
 </div></div></section>
 <section class="ivinfo"><h2>${esc(Vv.stepsH)}</h2><ol>${Vv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(Vv.faqH)}</h2>${Vv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <script src="/assets/vid.js?v=${V_VID}" defer></script>` }));
+  }
+
+  // اسمك بالخط العربي
+  if (INV_HOST[lk] === lk) {
+    const X = KH[lk], u = `${l.base}${X.slug}.html`;
+    const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: X.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    const TH = { gold: ["#16244A", "#D9A93E"], black: ["#0d0b08", "#E0B14A"], emerald: ["#0F4A3A", "#E2B556"], ivory: ["#F3EAD3", "#14213F"], ruby: ["#6B1424", "#E8BB5A"], turq: ["#0F5866", "#CDEFF3"] };
+    const FF = { ruqaa: "Aref Ruqaa", naskh: "Amiri", kufi: "Reem Kufi", nastaliq: "Noto Nastaliq Urdu", display: "Lalezar" };
+    write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "kh", schema: faqLd, extra: `;window.__KH=${JSON.stringify({ sample: X.sample, styles: X.styles, copied: X.copied, shareText: X.shareText, domain: CFG.domain, ep: CFG.aiEndpoint || "", trWait: X.trWait, trErr: X.trErr, trLimit: X.trLimit })}`,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(X.nav)}</span></nav>
+<section class="hero hkh"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
+<section class="kh" data-kh>
+<div class="kh-in"><label><span class="sr">${esc(X.ph)}</span><input type="text" data-kh-name maxlength="24" placeholder="${esc(X.ph)}" autocomplete="off" dir="auto"></label>${X.tr ? `<button type="button" class="kh-trb" data-kh-tr>${I.spark || ""}${esc(X.tr)}</button><div class="kh-tro" data-kh-tro aria-live="polite"></div>` : ""}</div>
+<div class="kh-stage"><canvas data-kh-big width="1080" height="1080"></canvas></div>
+<h2 class="kh-h">${esc(X.stylesH)}</h2><div class="kh-grid" data-kh-grid></div>
+<div class="kh-ctl">
+<div class="kh-row"><b>${esc(X.fontH)}</b><div>${Object.entries(X.fonts).map(([k, t], i) => `<button type="button" class="kh-opt kh-f" data-kh-opt="font:${k}" aria-pressed="${!i}" style="font-family:'${FF[k]}',serif">${esc(t)}</button>`).join("")}</div></div>
+<div class="kh-row"><b>${esc(X.colorH)}</b><div>${Object.entries(TH).map(([k, [a, b]], i) => `<button type="button" class="kh-sw" data-kh-opt="theme:${k}" aria-pressed="${!i}" aria-label="${k}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`).join("")}</div></div>
+<div class="kh-row"><b>${esc(X.kashH)}</b><input type="range" min="0" max="3" step="1" value="1" data-kh-kash aria-label="${esc(X.kashH)}"></div>
+<div class="kh-row"><b>${esc(X.sizeH)}</b><div>${Object.entries(X.sizes).map(([k, t], i) => `<button type="button" class="kh-opt" data-kh-opt="size:${k}" aria-pressed="${!i}">${esc(t)}</button>`).join("")}</div></div>
+<label class="kh-sub"><span class="sr">${esc(X.subPh)}</span><input type="text" data-kh-sub maxlength="40" placeholder="${esc(X.subPh)}" autocomplete="off" dir="auto"></label>
+</div>
+<div class="kh-act"><button type="button" class="btn pri" data-kh-save>${I.img || ""}${esc(X.save)}</button><button type="button" class="btn" data-kh-share>${esc(X.share)}</button></div>
+<p class="kh-note">${esc(X.note)}</p>
+</section>
+<section class="ivinfo"><h2>${esc(X.stepsH)}</h2><ol>${X.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(X.faqH)}</h2>${X.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+${toolsHtml(lk, "kh")}
+<script src="/assets/kht.js?v=${V_KH}" defer></script>` }));
   }
 
   // زخرفة الأسماء
@@ -670,7 +712,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

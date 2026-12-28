@@ -1,0 +1,45 @@
+# لقطات شاشة للصفحات المنشورة (للفحص بالخطوط الحقيقية)
+name: Screenshot check
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: "Page URL", required: true, default: "https://sozkalimat.com/ismak-bil-khat.html" }
+      name: { description: "Name to type", required: false, default: "سارة" }
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i playwright@1 && npx playwright install --with-deps chromium
+      - run: |
+          cat > s.js <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+            await p.goto(process.env.URL, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+            await p.screenshot({ path: 'page.png', fullPage: true });
+            const inp = await p.$('[data-kh-name]');
+            if (inp) {
+              await inp.fill(process.env.NAME); await p.waitForTimeout(800);
+              const fonts = ['ruqaa', 'naskh', 'kufi', 'nastaliq', 'display'];
+              const ths = await p.$$('.kh-th');
+              for (let i = 0; i < ths.length; i++) {
+                await ths[i].click(); await p.waitForTimeout(300);
+                for (const f of (i === 0 ? fonts : ['ruqaa'])) {
+                  await p.click(`[data-kh-opt="font:${f}"]`); await p.waitForTimeout(500);
+                  const d = await p.evaluate(() => document.querySelector('[data-kh-big]').toDataURL('image/jpeg', .85));
+                  require('fs').writeFileSync(`s${i}-${f}.jpg`, Buffer.from(d.split(',')[1], 'base64'));
+                }
+              }
+            }
+            await b.close();
+          })();
+          JS
+          URL="${{ inputs.url }}" NAME="${{ inputs.name }}" node s.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            *.jpg
+            *.png

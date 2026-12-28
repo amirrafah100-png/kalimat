@@ -10,7 +10,7 @@
   const bump = () => { try { localStorage.setItem("sh_used", JSON.stringify({ d: day, n: used() + 1 })); } catch {} left.textContent = L.left.replace("{n}", Math.max(0, LIM - used())); };
   const left = $(".sh-left"); left.textContent = L.left.replace("{n}", Math.max(0, LIM - used()));
   root.addEventListener("click", (e) => { const b = e.target.closest("[data-occ]"); if (b) { occ = b.dataset.occ; root.querySelectorAll("[data-occ]").forEach((x) => x.setAttribute("aria-pressed", x === b)); } });
-  const parse = (t) => String(t).split("|").map((v) => v.split("/").map((h) => h.trim()).filter(Boolean)).filter((v) => v.length);
+  const parse = (t) => String(t).replace(/ـ/g, "").split("|").map((v) => v.split("/").map((h) => h.trim()).filter(Boolean)).filter((v) => v.length);
   const out = $(".sh-out"), st = $(".sh-st"), go = $("[data-go]");
   go.addEventListener("click", async () => {
     const name = $("[name=n]").value.trim(); if (!name) { $("[name=n]").focus(); return; }

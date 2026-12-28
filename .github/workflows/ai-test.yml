@@ -10,3 +10,8 @@ jobs:
           echo "== invite"; curl -s -w '\nTIME %{time_total}s HTTP %{http_code}\n' -X POST $U/write -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"mode":"invite","text":"Event: زفاف. Names: محمد & سارة. Venue: إسطنبول.","dialect":"fusha"}' | tail -c 600; echo
           echo "== image"; curl -s -X POST $U/image -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"scene":"calm sea at sunrise, soft golden light"}' | head -c 120; echo
           echo "== bad origin"; curl -s -o /dev/null -w '%{http_code}\n' -X POST $U/write -H 'Origin: https://evil.com' -H 'Content-Type: application/json' -d '{"text":"hello"}'
+          echo "== translit"; curl -s -X POST $U/write -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"mode":"translit","text":"Ayşe"}' | head -c 300; echo
+          echo "== board"; B=$(curl -s -X POST $U/board/new -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"to":"Test","title":"CI test","occ":"thanks","lang":"en"}'); echo "$B"
+          ID=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('id',''))"); KEY=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('key',''))")
+          curl -s -X POST $U/board/add -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"n\":\"CI\",\"m\":\"hello from CI\"}" | head -c 300; echo
+          curl -s -X POST $U/board/get -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"key\":\"$KEY\"}" | head -c 300; echo

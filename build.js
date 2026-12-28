@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_SC = VER("sc.js"), V_FT = VER("ft.js"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_SC = VER("sc.js"), V_FT = VER("ft.js"), V_GB = VER("gb.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -134,13 +134,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["gb", "بطاقة جماعية", "الكل بيكتب كلمة على بطاقة وحدة برابط"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["ft", "Soy ağacı", "Dededen torunlara aile ağacı"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["gb", "Toplu tebrik kartı", "Herkes tek bağlantıda bir not yazsın"], ["ft", "Soy ağacı", "Dededen torunlara aile ağacı"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["gb", "Group card", "Everyone signs one card by link"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -277,6 +277,27 @@ const FTT = {
     stepsH: "How to make a family tree", steps: ["Type the family name and the eldest ancestor.", "Tap + next to each name to add their children, down to the grandkids.", "Pick a style and colors, save it for printing or send a «Link for family»."], faqH: "FAQ", faq: [["How many names can I add?", "Up to 90. For big families, make one tree per branch."], ["Are the names stored?", "No, the tree lives only inside the link and is never uploaded."], ["How do I print it?", "Choose «Print poster» and save the image; it prints well up to A4."]] },
 };
 const ftFor = (lk) => FTT[INV_HOST[lk]];
+const GBT = {
+  ar: { slug: "bitaqa-jamaiya", nav: "بطاقة جماعية", title: "بطاقة جماعية: الكل يكتب كلمة لعريس أو متخرج أو عيد ميلاد برابط واحد", h1: "بطاقة جماعية", desc: "اعمل بطاقة تهنئة جماعية برابط واحد: ابعته لأصحابك وعيلتك، كل واحد بيكتب كلمته، وبالآخر بتطلع لوحة مليانة رسائل لصاحب العيد أو العريس أو المتخرج. مجانًا.", intro: "اكتب لمين البطاقة، وابعت الرابط لكل الأصحاب والعيلة. كل واحد بيفوت وبيكتب كلمة، وبتتجمع كلها على لوحة وحدة مفاجأة لصاحبها.",
+    f: { to: "لمين البطاقة؟", toPh: "مثلًا: سارة", occ: "المناسبة", title: "عنوان البطاقة", from: "اسمك (اختياري)", fromPh: "مثلًا: صحاب الجامعة" },
+    occ: { birthday: { label: "عيد ميلاد", title: "عيد ميلاد سعيد يا {n}" }, wedding: { label: "زواج", title: "ألف مبروك يا {n}" }, graduation: { label: "تخرّج", title: "مبروك التخرج يا {n}" }, farewell: { label: "وداع / سفر", title: "رح نشتاقلك يا {n}" }, mother: { label: "عيد الأم", title: "لأحلى أم: {n}" }, newborn: { label: "مولود", title: "مبروك المولود يا {n}" }, getwell: { label: "سلامتك", title: "سلامتك يا {n}" }, thanks: { label: "شكر", title: "شكرًا من القلب يا {n}" } },
+    l: { go: "اعمل البطاقة", creating: "عم نجهّز البطاقة…", friends: "رابط الأصحاب (ابعته للكل)", own: "رابطك الخاص (للحذف والإدارة، لا تبعته)", copy: "نسخ", copied: "تم النسخ", wa: "ابعت الرابط على واتساب", open: "افتح البطاقة", invite: "عم نجمّع كلمات لـ{n} 🎉 اكتب كلمتك هون:", forN: "إلى {n}", fromN: "من {n}", count: "{n} رسالة", empty: "لسا ما حدا كتب، كون أول واحد!", anon: "صديق", del: "احذف", delQ: "تحذف هالرسالة؟", write: "اكتب كلمتك", namePh: "اسمك", msgPh: "اكتب كلمتك هون…", add: "أضف كلمتي", sending: "عم تنضاف…", added: "انضافت كلمتك، شكرًا!", share: "شارك الرابط", shareText: "اكتب كلمتك على البطاقة الجماعية:", ownNote: "هاد رابطك الخاص: بتقدر تحذف أي رسالة. احتفظ فيه.", another: "اعمل بطاقة جماعية لحدا تاني", bad: "البطاقة غير موجودة أو انتهت.", rules: "الكلام المسيء والروابط ممنوعة وبيتحذف.",
+      err: { limit: "كتير محاولات، جرّب بعد شوي.", bad: "في كلمة أو رابط ممنوع، عدّل النص.", full: "البطاقة امتلأت (80 رسالة).", short: "الرسالة قصيرة كتير.", storage: "الخدمة مو جاهزة حاليًا، جرّب لاحقًا.", server: "صار خطأ، جرّب مرة تانية.", notfound: "البطاقة غير موجودة." } },
+    stepsH: "كيف تشتغل البطاقة الجماعية؟", steps: ["اكتب اسم الشخص واختر المناسبة.", "ابعت «رابط الأصحاب» لكل اللي بدك ياهم يكتبوا.", "لما يكتبوا كلهم، ابعت نفس الرابط لصاحب البطاقة كمفاجأة."], faqH: "أسئلة شائعة", faq: [["كم شخص بيقدر يكتب؟", "حتى 80 رسالة على البطاقة الواحدة."], ["إذا حدا كتب شي مو لائق؟", "من «رابطك الخاص» بتقدر تحذف أي رسالة، والروابط والكلمات المسيئة بتنمنع تلقائيًا."], ["لأي متى بتضل البطاقة؟", "حوالي سنة من تاريخ إنشائها."]] },
+  tr: { slug: "toplu-tebrik-karti", nav: "Toplu tebrik kartı", title: "Toplu Tebrik Kartı: Herkes Tek Bağlantıda Bir Not Yazsın (Ücretsiz)", h1: "Toplu tebrik kartı", desc: "Tek bağlantıyla toplu tebrik kartı yap: arkadaşlarına ve ailene gönder, herkes bir not yazsın; doğum günü, düğün, mezuniyet ya da veda için mesaj dolu bir pano çıksın. Ücretsiz.", intro: "Kart kimin için, yaz ve bağlantıyı herkese gönder. Herkes bir not yazar, hepsi tek bir panoda toplanır ve kart sahibine sürpriz olur.",
+    f: { to: "Kart kimin için?", toPh: "Örneğin: Elif", occ: "Konu", title: "Kart başlığı", from: "Adın (isteğe bağlı)", fromPh: "Örneğin: Üniversite arkadaşları" },
+    occ: { birthday: { label: "Doğum günü", title: "İyi ki doğdun {n}" }, wedding: { label: "Düğün", title: "Mutluluklar {n}" }, graduation: { label: "Mezuniyet", title: "Mezuniyetin kutlu olsun {n}" }, farewell: { label: "Veda", title: "Seni özleyeceğiz {n}" }, mother: { label: "Anneler Günü", title: "Dünyanın en iyi annesi: {n}" }, newborn: { label: "Yeni bebek", title: "Hoş geldin bebek, tebrikler {n}" }, getwell: { label: "Geçmiş olsun", title: "Geçmiş olsun {n}" }, thanks: { label: "Teşekkür", title: "Her şey için teşekkürler {n}" } },
+    l: { go: "Kartı oluştur", creating: "Kart hazırlanıyor…", friends: "Arkadaş bağlantısı (herkese gönder)", own: "Özel bağlantın (yönetim için, paylaşma)", copy: "Kopyala", copied: "Kopyalandı", wa: "WhatsApp'tan gönder", open: "Kartı aç", invite: "{n} için notlar topluyoruz 🎉 Notunu buraya yaz:", forN: "{n} için", fromN: "{n}", count: "{n} not", empty: "Henüz kimse yazmadı, ilk sen yaz!", anon: "Bir dost", del: "Sil", delQ: "Bu not silinsin mi?", write: "Notunu yaz", namePh: "Adın", msgPh: "Notunu buraya yaz…", add: "Notumu ekle", sending: "Ekleniyor…", added: "Notun eklendi, teşekkürler!", share: "Bağlantıyı paylaş", shareText: "Toplu tebrik kartına notunu yaz:", ownNote: "Bu senin özel bağlantın: istediğin notu silebilirsin. Sakla.", another: "Başkası için toplu kart yap", bad: "Kart bulunamadı ya da süresi doldu.", rules: "Kötü söz ve bağlantılar yasaktır, silinir.",
+      err: { limit: "Çok fazla deneme, biraz sonra tekrar dene.", bad: "Yasaklı bir kelime ya da bağlantı var, metni düzelt.", full: "Kart doldu (80 not).", short: "Not çok kısa.", storage: "Hizmet şu an hazır değil, sonra dene.", server: "Bir hata oldu, tekrar dene.", notfound: "Kart bulunamadı." } },
+    stepsH: "Nasıl çalışır?", steps: ["Kişinin adını yaz ve konuyu seç.", "«Arkadaş bağlantısı»nı yazmasını istediğin herkese gönder.", "Herkes yazınca aynı bağlantıyı kart sahibine sürpriz olarak gönder."], faqH: "Sık sorulan sorular", faq: [["Kaç kişi yazabilir?", "Bir kartta 80 nota kadar."], ["Biri uygunsuz bir şey yazarsa?", "Özel bağlantından istediğin notu silebilirsin; bağlantılar ve küfürler otomatik engellenir."], ["Kart ne kadar kalır?", "Oluşturulduğu tarihten itibaren yaklaşık bir yıl."]] },
+  en: { slug: "group-card", nav: "Group card", title: "Free Group Card: Everyone Signs One Card by Link", h1: "Group card", desc: "Make a free group card with one link: send it to friends and family, everyone writes a message, and you get a wall of notes for a birthday, wedding, graduation or farewell.", intro: "Say who the card is for and send the link to everyone. Each person adds a note, and they all come together on one board as a surprise.",
+    f: { to: "Who is it for?", toPh: "e.g. Sarah", occ: "Occasion", title: "Card title", from: "Your name (optional)", fromPh: "e.g. The office team" },
+    occ: { birthday: { label: "Birthday", title: "Happy birthday, {n}" }, wedding: { label: "Wedding", title: "Congratulations, {n}" }, graduation: { label: "Graduation", title: "Congrats on graduating, {n}" }, farewell: { label: "Farewell", title: "We'll miss you, {n}" }, mother: { label: "Mother's Day", title: "To the best mom: {n}" }, newborn: { label: "New baby", title: "Welcome, little one! Congrats {n}" }, getwell: { label: "Get well", title: "Get well soon, {n}" }, thanks: { label: "Thank you", title: "Thank you, {n}" } },
+    l: { go: "Create card", creating: "Creating your card…", friends: "Link for friends (send to everyone)", own: "Your private link (to manage, don't share)", copy: "Copy", copied: "Copied", wa: "Send on WhatsApp", open: "Open the card", invite: "We're collecting notes for {n} 🎉 Add yours here:", forN: "For {n}", fromN: "From {n}", count: "{n} notes", empty: "No notes yet. Be the first!", anon: "A friend", del: "Remove", delQ: "Remove this note?", write: "Write your note", namePh: "Your name", msgPh: "Write your note here…", add: "Add my note", sending: "Adding…", added: "Your note was added. Thank you!", share: "Share the link", shareText: "Add your note to the group card:", ownNote: "This is your private link: you can remove any note. Keep it safe.", another: "Make a group card for someone else", bad: "This card doesn't exist or has expired.", rules: "Offensive words and links aren't allowed and will be removed.",
+      err: { limit: "Too many tries, please wait a bit.", bad: "There's a blocked word or link, please edit.", full: "This card is full (80 notes).", short: "That note is too short.", storage: "The service isn't ready yet, try later.", server: "Something went wrong, try again.", notfound: "Card not found." } },
+    stepsH: "How it works", steps: ["Type the person's name and pick the occasion.", "Send the «Link for friends» to everyone you want to sign.", "When everyone has written, send the same link to the person as a surprise."], faqH: "FAQ", faq: [["How many people can sign?", "Up to 80 notes per card."], ["What if someone writes something inappropriate?", "From your private link you can remove any note; links and offensive words are blocked automatically."], ["How long does the card last?", "About a year from when it's created."]] },
+};
+const gbFor = (lk) => GBT[INV_HOST[lk]];
 const SKY_CITIES = JSON.parse(fs.readFileSync(SRC("content", "sky-cities.json"), "utf8"));
 const VT = {
   ar: { slug: "video-templates", nav: "قوالب فيديو", title: "قوالب فيديو بالصور والاسم: عيد ميلاد، زواج، رمضان، حب (مجانًا)", h1: "قوالب فيديو بصورك", desc: "اصنع فيديو للحالة بصورك واسمك من أكثر من 30 قالبًا متحركًا: عيد ميلاد، زواج وحنة، حب، رمضان وعيد، أم وأب، تخرج، مواليد وذكريات. مجانًا ومن دون رفع صورك.", intro: "اختر قالبًا، أضف حتى 6 صور واسمًا وعبارة، ونجهّز لك فيديو متحركًا للحالة والستوري. كل شيء يحدث على جهازك، وصورك لا تُرفع إلى أي مكان.",
@@ -383,6 +404,7 @@ function linkFor(lk, key) {
   if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
   if (key === "vt") return `${invBase(lk)}${vtFor(lk).slug}.html`;
   if (key === "zk") return `${invBase(lk)}${zkFor(lk).slug}.html`;
+  if (key === "gb") return `${invBase(lk)}${gbFor(lk).slug}.html`;
   if (key === "ft") return `${invBase(lk)}${ftFor(lk).slug}.html`;
   if (key === "sc") return `${invBase(lk)}${scFor(lk).pages.secret.slug}.html`;
   if (key === "sky") return `${invBase(lk)}${skyFor(lk).slug}.html`;
@@ -399,13 +421,13 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ai", "sc", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ai", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
@@ -427,10 +449,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -447,7 +469,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -463,7 +485,7 @@ function sibsOf(lk, k) {
   const ks = g[1].filter((x) => C[lk][x]); if (ks.length < 3) return "";
   return `<nav class="sibs" aria-label="${esc(L[lk].ui.groups[g[0]] || "")}">${ks.map((x) => x === k ? `<span aria-current="page">${esc(C[lk][x].nav)}</span>` : `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("")}</nav>`;
 }
-function layout(lk, { url, title, desc, body, alts, color, schema, active, tash, noindex, extra }) {
+function layout(lk, { url, title, desc, body, alts, color, schema, active, tash, noindex, extra, noads }) {
   const l = L[lk];
   if (!noindex) pages.push(url);
   const nav = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -482,7 +504,7 @@ function layout(lk, { url, title, desc, body, alts, color, schema, active, tash,
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${ORIGIN}${url}"><meta property="og:site_name" content="${esc(l.name)}"><meta property="og:image" content="${ORIGIN}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og-image.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#161B26">
-${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(CFG.googleSiteVerification)}">` : ""}${CFG.adsenseClient ? `<meta name="google-adsense-account" content="${esc(CFG.adsenseClient)}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(CFG.adsenseClient)}" crossorigin="anonymous"></script>` : ""}
+${CFG.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(CFG.googleSiteVerification)}">` : ""}${CFG.adsenseClient ? `<meta name="google-adsense-account" content="${esc(CFG.adsenseClient)}">${noads ? "" : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(CFG.adsenseClient)}" crossorigin="anonymous"></script>`}` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="/assets/style.css?v=${V_CSS}">
@@ -620,6 +642,44 @@ ${aiFillBtn(lk, "card")}
 </div></div></section>
 <section class="ivinfo"><h2>${esc(Vv.stepsH)}</h2><ol>${Vv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(Vv.faqH)}</h2>${Vv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <script src="/assets/vid.js?v=${V_VID}" defer></script>` }));
+  }
+
+  // البطاقة الجماعية
+  if (INV_HOST[lk] === lk) {
+    const X = GBT[lk], u = `${l.base}${X.slug}.html`, view = `${l.base}g.html`;
+    const data = `;window.__GB=${JSON.stringify({ l: X.l, occ: X.occ, lang: lk, view, ep: CFG.aiEndpoint || "" })}`, js = `<script src="/assets/gb.js?v=${V_GB}" defer></script>`;
+    const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: X.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "gb", schema: faqLd, extra: data,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(X.nav)}</span></nav>
+<section class="hero hgb"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
+<section class="sc-mk" data-gb-make data-occ="birthday">
+<label class="sky-f"><b>${esc(X.f.to)}</b><input name="to" maxlength="40" placeholder="${esc(X.f.toPh)}" autocomplete="off"></label>
+<p class="mk-l">${esc(X.f.occ)}</p><div class="sc-types">${Object.entries(X.occ).map(([k, o], i) => `<button type="button" data-gb-occ="${k}" aria-pressed="${!i}">${esc(o.label)}</button>`).join("")}</div>
+<label class="sky-f"><b>${esc(X.f.title)}</b><input name="title" maxlength="80" autocomplete="off"></label>
+<label class="sky-f"><b>${esc(X.f.from)}</b><input name="from" maxlength="40" placeholder="${esc(X.f.fromPh)}" autocomplete="off"></label>
+<button type="button" class="sc-go" data-gb-go>${I.chat || ""}<span>${esc(X.l.go)}</span></button><p class="gb-st" hidden></p>
+<div class="sc-out gb-out" hidden>
+<label class="sky-f"><b>${esc(X.l.friends)}</b><span class="gb-lk"><input readonly dir="ltr" data-gb-friends><button type="button" data-gb-copy>${esc(X.l.copy)}</button></span></label>
+<a class="sc-go gb-wa" data-gb-wa target="_blank" rel="noopener">${esc(X.l.wa)}</a>
+<label class="sky-f"><b>${esc(X.l.own)}</b><span class="gb-lk"><input readonly dir="ltr" data-gb-own><button type="button" data-gb-copy>${esc(X.l.copy)}</button></span></label>
+<a class="sc-prev" data-gb-open>${esc(X.l.open)}</a></div>
+</section>
+<section class="ivinfo"><h2>${esc(X.stepsH)}</h2><ol>${X.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(X.faqH)}</h2>${X.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+${toolsHtml(lk, "gb")}
+${js}` }));
+    write(view, layout(lk, { url: view, title: `${X.h1} | ${l.name}`, desc: X.desc, noindex: true, noads: true, extra: data,
+      body: `<section class="gb-v" data-gb-view>
+<div class="gb-main" hidden>
+<header class="gb-head"><h1></h1><p class="gb-sub"></p></header>
+<p class="gb-own ft-shared" hidden>${esc(X.l.ownNote)}</p>
+<div class="gb-wall"></div>
+<div class="gb-form"><h2>${esc(X.l.write)}</h2><input maxlength="30" placeholder="${esc(X.l.namePh)}"><textarea rows="3" maxlength="300" placeholder="${esc(X.l.msgPh)}"></textarea>
+<div class="gb-cols">${["sun", "rose", "mint", "sky", "lav", "peach"].map((c) => `<button type="button" data-gb-c="${c}" aria-pressed="false" aria-label="${c}"></button>`).join("")}</div>
+<button type="button" class="sc-go" data-gb-add>${esc(X.l.add)}</button><p class="gb-st" hidden></p><p class="gb-rules">${esc(X.l.rules)}</p></div>
+<div class="gb-after" hidden><button type="button" class="sc-go" data-gb-share>${esc(X.l.share)}</button><a class="sc-prev" href="${u}">${esc(X.l.another)}</a></div>
+</div>
+<p class="cbad gb-bad" hidden>${esc(X.l.bad)} <a href="${u}">${esc(X.l.another)}</a></p>
+</section>${js}` }));
   }
 
   // شجرة العائلة
@@ -923,7 +983,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

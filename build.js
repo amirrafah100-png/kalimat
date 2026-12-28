@@ -20,7 +20,8 @@ const SHOWN = `${CFG.domain}${BASE}`;
 // المجموعات وترتيب المواضيع
 const GROUPS = [
   ["season", ["isra", "shaban", "kandil", "firstramadan", "ramadanduas", "iftar", "qadr"]],
-  ["trending", ["bio", "classy", "deep", "funny"]],
+  ["trending", ["classy", "deep", "funny"]],
+  ["bios", ["bio", "bio_girls", "bio_boys", "bio_religious", "bio_en", "bio_tiktok", "bio_sad", "bio_business"]],
   ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
   ["daily", ["morning", "night", "motivation"]],
   ["people", ["love", "mother", "father", "siblings", "friendship"]],
@@ -63,12 +64,19 @@ const COLORS = {
   long: ["#4A3B6B", "#2A2042", "#E8D9FF"],
   proverbs: ["#6B4A1E", "#3F2A0E", "#F5DDA4"],
   bio: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_girls: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_boys: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_religious: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_en: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_tiktok: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_sad: ["#1E293B", "#0B1120", "#7DD3FC"],
+  bio_business: ["#1E293B", "#0B1120", "#7DD3FC"],
   classy: ["#26211A", "#0C0A07", "#E5C07B"],
   deep: ["#134E4A", "#042F2E", "#99F6E4"],
   funny: ["#C2410C", "#7C2D12", "#FED7AA"],
 };
 
-const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { season: "مواسم قريبة", duas: "أدعية وتعزية", occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
+const UI_AR = { copy: "نسخ", copied: "تم النسخ", image: "صورة", share: "مشاركة", status: "حالة", square: "مربع", save: "حفظ الصورة", close: "إغلاق", more: "مواضيع ثانية", about: "من نحن", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", contact: "تواصل معنا", count: (n) => `${n} عبارة`, imgHint: "الصورة بمقاس حالة واتساب والستوري", search: "ابحث عن عبارة: أمي، عيد، صباح…", none: "ما لقينا عبارة بهالكلمة. جرّب كلمة ثانية.", qotd: "عبارة اليوم", home: "الرئيسية", topics: "كل المواضيع", groups: { bios: "بايو انستا وتيك توك", season: "مواسم قريبة", duas: "أدعية وتعزية", occasions: "مناسبات", daily: "كل يوم", people: "لمن تحب", moments: "لحظات العمر", featured: "مميّزة", trending: "الأكثر طلبًا" }, mk: { nav: "اصنع بطاقتك", h1: "اصنع بطاقتك بنفسك", intro: "اكتب عبارتك أو اسم من تحب، اختر اللون والمقاس، واحفظ الصورة جاهزة لحالة واتساب.", ph: "اكتب عبارتك هنا… مثلًا: عيد ميلاد سعيد يا سارة", color: "اللون", size: "المقاس" } };
 const L = {
   ar: {
     lang: "ar", dir: "rtl", base: "/", hreflang: "ar", name: CFG.nameAr, label: "العربية", serif: "ar", ui: UI_AR,
@@ -87,7 +95,7 @@ const L = {
   },
   tr: {
     lang: "tr", dir: "ltr", base: "/tr/", hreflang: "tr", name: CFG.nameTr, label: "Türkçe", serif: "lat",
-    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { season: "Kandil ve Ramazan", duas: "Dua ve taziye", occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
+    ui: { copy: "Kopyala", copied: "Kopyalandı", image: "Resim", share: "Paylaş", status: "Durum", square: "Kare", save: "Resmi kaydet", close: "Kapat", more: "Diğer konular", about: "Hakkımızda", privacy: "Gizlilik politikası", terms: "Kullanım koşulları", contact: "İletişim", count: (n) => `${n} söz`, imgHint: "WhatsApp durumu ve hikâye boyutunda", search: "Söz ara: anne, bayram, günaydın…", none: "Bu kelimeyle söz bulunamadı. Başka bir kelime dene.", qotd: "Günün sözü", home: "Ana sayfa", topics: "Tüm konular", groups: { bios: "Instagram bio", season: "Kandil ve Ramazan", duas: "Dua ve taziye", occasions: "Özel günler", daily: "Her gün", people: "Sevdiklerine", moments: "Hayatın anları", featured: "Öne çıkanlar", trending: "En popüler" }, mk: { nav: "Kartını yap", h1: "Kendi kartını yap", intro: "Sözünü ya da sevdiğinin adını yaz, rengi ve boyutu seç, resmi WhatsApp durumu için kaydet.", ph: "Sözünü buraya yaz… örneğin: İyi ki doğdun Ayşe", color: "Renk", size: "Boyut" } },
     homeTitle: `${CFG.nameTr}: Kısa Sözler ve Mesajlar, Durum İçin Resimli`,
     homeDesc: "Bayram, cuma, günaydın, iyi geceler, aşk, anne, baba, düğün ve doğum günü için 350'den fazla kısa söz. Kopyala ya da durum resmi olarak indir.",
     homeH1: "Her an için kısa sözler",
@@ -95,7 +103,7 @@ const L = {
   },
   en: {
     lang: "en", dir: "ltr", base: "/en/", hreflang: "en", name: CFG.nameEn, label: "English", serif: "lat",
-    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { season: "Coming up", duas: "Prayers", occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
+    ui: { copy: "Copy", copied: "Copied", image: "Image", share: "Share", status: "Status", square: "Square", save: "Save image", close: "Close", more: "More topics", about: "About", privacy: "Privacy policy", terms: "Terms of use", contact: "Contact", count: (n) => `${n} quotes`, imgHint: "Sized for WhatsApp status and stories", search: "Search quotes: mom, Eid, morning…", none: "No quotes match that word. Try another one.", qotd: "Quote of the day", home: "Home", topics: "All topics", groups: { bios: "Bios", season: "Coming up", duas: "Prayers", occasions: "Occasions", daily: "Every day", people: "For loved ones", moments: "Life moments", featured: "Featured", trending: "Trending" }, mk: { nav: "Make a card", h1: "Make your own card", intro: "Type your words or a loved one's name, pick a color and size, and save an image ready for your status.", ph: "Type your words here… e.g. Happy birthday, Sarah", color: "Color", size: "Size" } },
     homeTitle: `${CFG.nameEn}: Short Quotes and Wishes, Ready to Copy or Share as an Image`,
     homeDesc: "Over 350 short wishes and quotes for Eid, Ramadan, Jummah, good morning, love, mom, dad, weddings and birthdays. Copy in one tap or save as a status image.",
     homeH1: "Short quotes for every moment",
@@ -300,6 +308,11 @@ function footerHtml(lk) {
 </div></footer>`;
 }
 
+function sibsOf(lk, k) {
+  const g = GROUPS.find(([, ks]) => ks.includes(k)); if (!g) return "";
+  const ks = g[1].filter((x) => C[lk][x]); if (ks.length < 3) return "";
+  return `<nav class="sibs" aria-label="${esc(L[lk].ui.groups[g[0]] || "")}">${ks.map((x) => x === k ? `<span aria-current="page">${esc(C[lk][x].nav)}</span>` : `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("")}</nav>`;
+}
 function layout(lk, { url, title, desc, body, alts, color, schema, active, tash, noindex, extra }) {
   const l = L[lk];
   if (!noindex) pages.push(url);
@@ -612,7 +625,7 @@ ${aiFillBtn(lk, "card")}
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
     write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
-<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>
+<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}
 <section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i)).join("")}</section>
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
   }

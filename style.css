@@ -615,3 +615,7 @@ html.noscroll{overflow:hidden}
 .vt-th button{position:absolute;top:2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:15px;line-height:1;cursor:pointer}
 .vt-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.vt-bar i{display:block;height:100%;width:0;background:var(--goldL);transition:width .2s linear}
 .vt-res video{width:100%;max-width:320px;display:block;margin:0 auto 8px;border-radius:14px;background:#000}
+/* روابط نفس القسم تحت عنوان الصفحة */
+.sibs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding-bottom:2px}
+.sibs a,.sibs span{flex:none;text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sibs span{background:var(--night);border-color:var(--night);color:var(--goldL)}

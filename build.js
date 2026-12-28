@@ -20,11 +20,11 @@ const SHOWN = `${CFG.domain}${BASE}`;
 // المجموعات وترتيب المواضيع
 const GROUPS = [
   ["season", ["founding", "kwday", "isra", "shaban", "kandil", "firstramadan", "ramadanduas", "iftar", "qadr", "natday"]],
-  ["trending", ["short", "classy", "deep", "funny", "thanks"]],
+  ["trending", ["short", "madh_men", "madh_women", "classy", "deep", "funny", "thanks", "coffee"]],
   ["bios", ["bio", "bio_girls", "bio_boys", "bio_religious", "bio_en", "bio_tiktok", "bio_sad", "bio_business"]],
-  ["occasions", ["ramadan", "eid", "newyear", "jumuah"]],
-  ["daily", ["morning", "night", "motivation"]],
-  ["people", ["love", "mother", "father", "siblings", "friendship"]],
+  ["occasions", ["ramadan", "umrah", "hajj", "eid", "newyear", "jumuah", "invtext"]],
+  ["daily", ["morning", "night", "welcome", "motivation"]],
+  ["people", ["love", "mother", "father", "madh_parents", "siblings", "friendship", "madh_friends"]],
   ["moments", ["wedding", "newborn", "birthday", "graduation", "sad"]],
   ["duas", ["duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
@@ -143,7 +143,7 @@ const UX = {
     intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["lt", "Writing tools", "Grammar checker, paraphraser, summarizer"], ["calc", "Calculators", "Age, Hijri dates, days until Ramadan"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["gb", "Group card", "Everyone signs one card by link"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
-UX.khaleeji = { ...UX.ar, chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"]] };
+UX.khaleeji = { ...UX.ar, chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"], ["t:madh_men", "مدح رجال"], ["t:umrah", "تهنئة بالعمرة"], ["t:invtext", "صيغ دعوة زواج"], ["t:welcome", "ترحيب"], ["t:coffee", "عبارات قهوة"]] };
 const AIPOEM = {
   ar: { slug: "iktibli-shier", nav: "اكتبلي شعر", link: "بدك شعر؟ اكتبلي شعر", title: "اكتبلي شعر بالذكاء الاصطناعي: اكتب لي شعر عن أمي وحبيبتي وصديقي مجانًا", h1: "اكتبلي شعر", desc: "اكتب لمن تريد الشعر وعن ماذا، ويكتب لك الذكاء الاصطناعي 3 قصائد قصيرة موزونة بالقافية: شعر عن الأم والأب والحبيبة والصديق والعيد والرثاء، بالفصحى والعامية، مجانًا.", intro: "قل لنا لمن تريد القصيدة وما المناسبة، واختر الطابع، فيكتب لك الذكاء الاصطناعي ثلاث قصائد قصيرة جديدة لم تُكتب من قبل، ثم يرسمها لوحة للحالة.",
     examples: ["شعر لأمي بعيد ميلادها، هي كل حياتي", "شعر غزل لزوجتي في ذكرى زواجنا العاشرة", "رثاء لأبي اللي توفى من سنة", "شعر عن صديق عمري اللي سافر", "شعر عن الغربة والحنين لحلب", "شعر تهنئة لأخي بتخرجه من الطب"],
@@ -515,7 +515,7 @@ function spotKey(k) {
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
   if (["mother", "father", "siblings", "friendship", "eid", "newyear", "ramadan"].includes(k)) return "card";
-  if (["wedding", "engagement", "newborn", "graduation"].includes(k)) return "inv";
+  if (["wedding", "engagement", "newborn", "graduation", "invtext"].includes(k)) return "inv";
   if (GROUPS.find(([g]) => g === "duas")[1].includes(k) || ["ramadanduas", "kandil", "jumuah"].includes(k)) return "vt";
   return "ai";
 }

@@ -1,65 +1,700 @@
 {
-  "ar": {
-    "hub": { "slug": "replies", "nav": "ردود جاهزة", "title": "ردود جاهزة على التهاني والرسائل: رد على صباح الخير وعيد مبارك", "h1": "ردود جاهزة على كل رسالة", "desc": "ردود جاهزة على صباح الخير ومساء الخير وكل عام وأنتم بخير وعيد مبارك ورمضان كريم وجمعة مباركة ومبروك وشكرًا. انسخ الرد بضغطة.", "intro": "وصلتك رسالة وما عرفت شو ترد؟ اختر الرسالة، وانسخ ردًّا يليق بها." },
-    "items": [
-      { "slug": "reply-good-morning", "nav": "صباح الخير", "color": "morning", "title": "رد على صباح الخير: ردود حلوة ومميزة", "h1": "رد على صباح الخير", "desc": "أجمل رد على صباح الخير: صباح النور، صباح الورد، وردود مميزة للحبيب والأصدقاء، جاهزة للنسخ.", "intro": "ردود على «صباح الخير» تبدأ بها يومك ويوم من أرسلها.",
-        "quotes": ["صباح النور.", "صباح الورد والياسمين.", "صباح الخيرات والمسرات.", "صباحك أجمل، يا رب يكون يومك حلوًا.", "صباح النور على عيونك.", "صباح الرضا والسعادة.", "صباح الفل، ويومك أحلى.", "صباح السرور، أسعد الله صباحك."] },
-      { "slug": "reply-good-evening", "nav": "مساء الخير", "color": "night", "title": "رد على مساء الخير: ردود جميلة", "h1": "رد على مساء الخير", "desc": "رد على مساء الخير: مساء النور، مساء الورد، وردود جميلة للأهل والأصدقاء، جاهزة للنسخ.", "intro": "ردود لطيفة على «مساء الخير».",
-        "quotes": ["مساء النور.", "مساء الورد.", "مساء الفل والياسمين.", "مساء السعادة وراحة البال.", "مسّاك الله بالخير.", "مساء الرضا، وليلتك سعيدة."] },
-      { "slug": "reply-kul-am", "nav": "كل عام وأنتم بخير", "color": "newyear", "title": "رد على كل عام وأنتم بخير", "h1": "رد على كل عام وأنتم بخير", "desc": "ماذا ترد على كل عام وأنتم بخير؟ ردود جاهزة: وأنتم بخير، وأنت من أهله، وينعاد عليك. انسخ الرد بضغطة.", "intro": "الرد المناسب على «كل عام وأنتم بخير» في الأعياد وأعياد الميلاد والمناسبات.",
-        "quotes": ["وأنتم بخير وصحة وسلامة.", "وأنت من أهله.", "وأنتم بألف خير، أعاده الله علينا وعليكم.", "وأنت بخير يا غالي، الله يسعدك.", "ينعاد عليك بالخير والبركة.", "وأنتم الخير كله."] },
-      { "slug": "reply-eid-mubarak", "nav": "عيد مبارك", "color": "eid", "title": "رد على عيد مبارك وعيدكم مبارك", "h1": "رد على عيد مبارك", "desc": "ماذا ترد على عيد مبارك؟ علينا وعليكم يتبارك، ومن العايدين، وتقبل الله منا ومنكم. ردود جاهزة للنسخ.", "intro": "ردود على تهنئة العيد، لعيد الفطر وعيد الأضحى.",
-        "quotes": ["علينا وعليكم يتبارك.", "عيدك مبارك، وتقبّل الله منا ومنك.", "ومن العايدين الفايزين.", "وعيدك أسعد يا رب.", "تقبّل الله طاعتك، وكل عام وأنت بخير.", "وأنتم بخير، أعاده الله علينا وعليكم باليمن والبركات."] },
-      { "slug": "reply-ramadan-kareem", "nav": "رمضان كريم", "color": "ramadan", "title": "رد على رمضان كريم ورمضان مبارك", "h1": "رد على رمضان كريم", "desc": "ماذا ترد على رمضان كريم؟ الله أكرم، وعلينا وعليكم. ردود جاهزة على تهنئة رمضان للنسخ.", "intro": "الرد المعروف على «رمضان كريم» هو «الله أكرم»، وهنا ردود أكثر.",
-        "quotes": ["الله أكرم.", "الله أكرم، وتقبّل منا ومنكم.", "علينا وعليكم بالخير.", "رمضان مبارك عليك وعلى أهلك.", "شهر مبارك عليكم، ولا تنسونا من الدعاء.", "وأنتم من أهله، بلّغنا الله وإياكم صيامه وقيامه."] },
-      { "slug": "reply-jumuah", "nav": "جمعة مباركة", "color": "jumuah", "title": "رد على جمعة مباركة", "h1": "رد على جمعة مباركة", "desc": "رد على جمعة مباركة: علينا وعليكم، وجمعتك طيبة، وآمين. ردود جاهزة للنسخ.", "intro": "ردود قصيرة على رسائل الجمعة.",
-        "quotes": ["علينا وعليكم.", "جمعة مباركة عليك وعلى أهلك.", "وجمعتك طيبة يا رب.", "بارك الله فيك وفي جمعتك.", "آمين، وجمعتك نور.", "تقبّل الله دعاءك، ولا تنسنا منه."] },
-      { "slug": "reply-mabrouk", "nav": "مبروك", "color": "wedding", "title": "رد على مبروك وألف مبروك", "h1": "رد على مبروك", "desc": "ماذا ترد على مبروك؟ الله يبارك فيك، وعقبالك. ردود جاهزة على التهنئة بالزواج والنجاح والمولود.", "intro": "حين يهنئك أحد بزواج أو نجاح أو مولود أو وظيفة.",
-        "quotes": ["الله يبارك فيك.", "عقبالك.", "الله يسلّمك ويبارك بعمرك.", "شكرًا من القلب، وعقبال أفراحك.", "بارك الله فيك، فرحتك وصلت.", "الله يبارك فيك ويسعدك كما أسعدتني."] },
-      { "slug": "reply-thank-you", "nav": "شكرًا", "color": "friendship", "title": "رد على شكرًا: ردود لطيفة", "h1": "رد على شكرًا", "desc": "ماذا ترد على شكرًا؟ العفو، ولا شكر على واجب، وعلى الرحب والسعة. ردود جاهزة للنسخ.", "intro": "ردود مهذبة على كلمة «شكرًا».",
-        "quotes": ["العفو.", "لا شكر على واجب.", "تسلم، هذا أقل شيء.", "الشكر لله.", "على الرحب والسعة.", "أنت تستاهل كل خير."] },
-      { "slug": "reply-salama", "nav": "الحمد لله على السلامة", "color": "father", "title": "رد على الحمد لله على السلامة", "h1": "رد على الحمد لله على السلامة", "desc": "ماذا ترد على الحمد لله على السلامة؟ الله يسلمك، وما تشوف شر. ردود جاهزة للنسخ.", "intro": "بعد سفر أو مرض أو عملية، هكذا ترد على من يطمئن عليك.",
-        "quotes": ["الله يسلّمك.", "الله يسلّمك ويعافيك.", "سلّمك الله من كل شر.", "الله يسلّمك، وشكرًا على سؤالك.", "الله يحفظك ويسلّمك.", "ما تشوف شر."] },
-      { "slug": "reply-condolence", "nav": "عظم الله أجركم", "color": "sad", "title": "رد على عظم الله أجركم", "h1": "رد على عظم الله أجركم", "desc": "ماذا ترد على عظم الله أجركم؟ شكر الله سعيكم، وأجرنا وأجركم. ردود العزاء المعروفة جاهزة للنسخ.", "intro": "الردود المعروفة على التعزية، حين يواسيك أحد في مصابك.",
-        "quotes": ["شكر الله سعيكم.", "أجرنا وأجركم.", "جزاك الله خيرًا، ولا أراك مكروهًا.", "رحم الله موتانا وموتاكم.", "بارك الله فيك على مواساتك.", "شكر الله سعيك، وجزاك خيرًا على وقفتك."] },
-      { "slug": "reply-good-night", "nav": "تصبح على خير", "color": "night", "title": "رد على تصبح على خير", "h1": "رد على تصبح على خير", "desc": "ماذا ترد على تصبح على خير؟ وأنت من أهله، وتلاقي الخير. ردود جاهزة للنسخ.", "intro": "ردود قبل النوم على «تصبح على خير».",
-        "quotes": ["وأنت من أهله.", "وأنت بخير.", "تصبح على ألف خير.", "وأنت من أهل الخير.", "الله يسعد ليلتك.", "تلاقي الخير."] }
-    ]
+ "ar": {
+  "hub": {
+   "slug": "replies",
+   "nav": "ردود جاهزة",
+   "title": "ردود جاهزة على التهاني والرسائل: رد على صباح الخير وعيد مبارك",
+   "h1": "ردود جاهزة على كل رسالة",
+   "desc": "ردود جاهزة على صباح الخير ومساء الخير وكل عام وأنتم بخير وعيد مبارك ورمضان كريم وجمعة مباركة ومبروك وشكرًا. انسخ الرد بضغطة.",
+   "intro": "وصلتك رسالة وما عرفت شو ترد؟ اختر الرسالة، وانسخ ردًّا يليق بها."
   },
-  "khaleeji": {
-    "hub": { "slug": "replies", "nav": "ردود جاهزة", "title": "ردود خليجية جاهزة: رد على عيدكم مبارك وصباح الخير", "h1": "ردود جاهزة باللهجة الخليجية", "desc": "ردود خليجية جاهزة على صباح الخير وعيدكم مبارك ورمضان كريم ومبروك وشكرًا والحمد لله على السلامة. انسخ الرد بضغطة.", "intro": "وصلتك رسالة وما تدري وش ترد؟ اختر الرسالة وانسخ الرد." },
-    "items": [
-      { "slug": "reply-good-morning", "nav": "صباح الخير", "color": "morning", "title": "رد على صباح الخير خليجي", "h1": "رد على صباح الخير باللهجة الخليجية", "desc": "ردود خليجية على صباح الخير: صباح النور، صباحك أحلى، الله يصبحك بالخير. جاهزة للنسخ.", "intro": "ردود صباحية بالخليجي.", "quotes": ["صباح النور.", "صباح الورد.", "صباحك أحلى.", "صباح الخير والسرور.", "الله يصبّحك بالخير.", "صباح الفل يا الغالي."] },
-      { "slug": "reply-good-evening", "nav": "مساء الخير", "color": "night", "title": "رد على مساء الخير خليجي", "h1": "رد على مساء الخير باللهجة الخليجية", "desc": "ردود خليجية على مساء الخير، جاهزة للنسخ.", "intro": "ردود مسائية بالخليجي.", "quotes": ["مساء النور.", "مسّاك الله بالخير.", "مساء الورد.", "مساء الفل.", "مساك سعيد.", "مساء الخير يا الغالي."] },
-      { "slug": "reply-eid-mubarak", "nav": "عيدكم مبارك", "color": "eid", "title": "رد على عيدكم مبارك خليجي: عساك من عواده", "h1": "رد على عيدكم مبارك", "desc": "وش ترد على عيدكم مبارك؟ عساك من عواده، ومن العايدين. ردود خليجية جاهزة للنسخ.", "intro": "ردود العيد مثل ما نقولها.", "quotes": ["عساك من عوّاده.", "ومن العايدين.", "علينا وعليك يتبارك.", "عيدك مبارك، والله يتقبل منا ومنك.", "ينعاد عليك بالصحة والسلامة.", "عساك من عوّاده يا الغالي."] },
-      { "slug": "reply-ramadan-kareem", "nav": "رمضان كريم", "color": "ramadan", "title": "رد على رمضان كريم خليجي", "h1": "رد على رمضان كريم باللهجة الخليجية", "desc": "ردود خليجية على رمضان كريم ومبارك عليكم الشهر، جاهزة للنسخ.", "intro": "ردود رمضان بالخليجي.", "quotes": ["الله أكرم.", "علينا وعليك يتبارك.", "مبارك عليك الشهر.", "عساك من عوّاده.", "الله يتقبل منا ومنك.", "ويبلّغك صيامه وقيامه."] },
-      { "slug": "reply-mabrouk", "nav": "مبروك", "color": "wedding", "title": "رد على مبروك خليجي", "h1": "رد على مبروك باللهجة الخليجية", "desc": "وش ترد على مبروك؟ الله يبارك فيك، وعقبالك. ردود خليجية جاهزة للنسخ.", "intro": "ردود التهنئة بالخليجي.", "quotes": ["الله يبارك فيك.", "عقبالك.", "الله يسلمك.", "فيك البركة.", "تسلم، وعقبال أفراحك.", "الله يبارك فيك ويسعدك."] },
-      { "slug": "reply-thank-you", "nav": "مشكور", "color": "friendship", "title": "رد على مشكور وشكرًا خليجي", "h1": "رد على مشكور باللهجة الخليجية", "desc": "وش ترد على مشكور؟ العفو، ما سويت شي، ولا يهمك. ردود خليجية جاهزة للنسخ.", "intro": "ردود على الشكر بالخليجي.", "quotes": ["العفو.", "ما سويت شي.", "تستاهل.", "حاضرين.", "ولا يهمك.", "على الرحب."] },
-      { "slug": "reply-salama", "nav": "الحمد لله على السلامة", "color": "father", "title": "رد على الحمد لله على السلامة خليجي", "h1": "رد على الحمد لله على السلامة باللهجة الخليجية", "desc": "ردود خليجية على الحمد لله على السلامة: الله يسلمك، وما تشوف شر. جاهزة للنسخ.", "intro": "ردود بعد السفر أو المرض.", "quotes": ["الله يسلمك.", "الله يسلمك ويعافيك.", "ما تشوف شر.", "الله لا يهينك.", "تسلم على السؤال.", "الله يحفظك."] }
+  "items": [
+   {
+    "slug": "reply-good-morning",
+    "nav": "صباح الخير",
+    "color": "morning",
+    "title": "رد على صباح الخير: ردود حلوة ومميزة",
+    "h1": "رد على صباح الخير",
+    "desc": "أجمل رد على صباح الخير: صباح النور، صباح الورد، وردود مميزة للحبيب والأصدقاء، جاهزة للنسخ.",
+    "intro": "ردود على «صباح الخير» تبدأ بها يومك ويوم من أرسلها.",
+    "quotes": [
+     "صباح النور.",
+     "صباح الورد والياسمين.",
+     "صباح الخيرات والمسرات.",
+     "صباحك أجمل، يا رب يكون يومك حلوًا.",
+     "صباح النور على عيونك.",
+     "صباح الرضا والسعادة.",
+     "صباح الفل، ويومك أحلى.",
+     "صباح السرور، أسعد الله صباحك."
     ]
+   },
+   {
+    "slug": "reply-good-evening",
+    "nav": "مساء الخير",
+    "color": "night",
+    "title": "رد على مساء الخير: ردود جميلة",
+    "h1": "رد على مساء الخير",
+    "desc": "رد على مساء الخير: مساء النور، مساء الورد، وردود جميلة للأهل والأصدقاء، جاهزة للنسخ.",
+    "intro": "ردود لطيفة على «مساء الخير».",
+    "quotes": [
+     "مساء النور.",
+     "مساء الورد.",
+     "مساء الفل والياسمين.",
+     "مساء السعادة وراحة البال.",
+     "مسّاك الله بالخير.",
+     "مساء الرضا، وليلتك سعيدة."
+    ]
+   },
+   {
+    "slug": "reply-kul-am",
+    "nav": "كل عام وأنتم بخير",
+    "color": "newyear",
+    "title": "رد على كل عام وأنتم بخير",
+    "h1": "رد على كل عام وأنتم بخير",
+    "desc": "ماذا ترد على كل عام وأنتم بخير؟ ردود جاهزة: وأنتم بخير، وأنت من أهله، وينعاد عليك. انسخ الرد بضغطة.",
+    "intro": "الرد المناسب على «كل عام وأنتم بخير» في الأعياد وأعياد الميلاد والمناسبات.",
+    "quotes": [
+     "وأنتم بخير وصحة وسلامة.",
+     "وأنت من أهله.",
+     "وأنتم بألف خير، أعاده الله علينا وعليكم.",
+     "وأنت بخير يا غالي، الله يسعدك.",
+     "ينعاد عليك بالخير والبركة.",
+     "وأنتم الخير كله."
+    ]
+   },
+   {
+    "slug": "reply-eid-mubarak",
+    "nav": "عيد مبارك",
+    "color": "eid",
+    "title": "رد على عيد مبارك وعيدكم مبارك",
+    "h1": "رد على عيد مبارك",
+    "desc": "ماذا ترد على عيد مبارك؟ علينا وعليكم يتبارك، ومن العايدين، وتقبل الله منا ومنكم. ردود جاهزة للنسخ.",
+    "intro": "ردود على تهنئة العيد، لعيد الفطر وعيد الأضحى.",
+    "quotes": [
+     "علينا وعليكم يتبارك.",
+     "عيدك مبارك، وتقبّل الله منا ومنك.",
+     "ومن العايدين الفايزين.",
+     "وعيدك أسعد يا رب.",
+     "تقبّل الله طاعتك، وكل عام وأنت بخير.",
+     "وأنتم بخير، أعاده الله علينا وعليكم باليمن والبركات."
+    ]
+   },
+   {
+    "slug": "reply-ramadan-kareem",
+    "nav": "رمضان كريم",
+    "color": "ramadan",
+    "title": "رد على رمضان كريم ورمضان مبارك",
+    "h1": "رد على رمضان كريم",
+    "desc": "ماذا ترد على رمضان كريم؟ الله أكرم، وعلينا وعليكم. ردود جاهزة على تهنئة رمضان للنسخ.",
+    "intro": "الرد المعروف على «رمضان كريم» هو «الله أكرم»، وهنا ردود أكثر.",
+    "quotes": [
+     "الله أكرم.",
+     "الله أكرم، وتقبّل منا ومنكم.",
+     "علينا وعليكم بالخير.",
+     "رمضان مبارك عليك وعلى أهلك.",
+     "شهر مبارك عليكم، ولا تنسونا من الدعاء.",
+     "وأنتم من أهله، بلّغنا الله وإياكم صيامه وقيامه."
+    ]
+   },
+   {
+    "slug": "reply-jumuah",
+    "nav": "جمعة مباركة",
+    "color": "jumuah",
+    "title": "رد على جمعة مباركة",
+    "h1": "رد على جمعة مباركة",
+    "desc": "رد على جمعة مباركة: علينا وعليكم، وجمعتك طيبة، وآمين. ردود جاهزة للنسخ.",
+    "intro": "ردود قصيرة على رسائل الجمعة.",
+    "quotes": [
+     "علينا وعليكم.",
+     "جمعة مباركة عليك وعلى أهلك.",
+     "وجمعتك طيبة يا رب.",
+     "بارك الله فيك وفي جمعتك.",
+     "آمين، وجمعتك نور.",
+     "تقبّل الله دعاءك، ولا تنسنا منه."
+    ]
+   },
+   {
+    "slug": "reply-mabrouk",
+    "nav": "مبروك",
+    "color": "wedding",
+    "title": "رد على مبروك وألف مبروك",
+    "h1": "رد على مبروك",
+    "desc": "ماذا ترد على مبروك؟ الله يبارك فيك، وعقبالك. ردود جاهزة على التهنئة بالزواج والنجاح والمولود.",
+    "intro": "حين يهنئك أحد بزواج أو نجاح أو مولود أو وظيفة.",
+    "quotes": [
+     "الله يبارك فيك.",
+     "عقبالك.",
+     "الله يسلّمك ويبارك بعمرك.",
+     "شكرًا من القلب، وعقبال أفراحك.",
+     "بارك الله فيك، فرحتك وصلت.",
+     "الله يبارك فيك ويسعدك كما أسعدتني."
+    ]
+   },
+   {
+    "slug": "reply-thank-you",
+    "nav": "شكرًا",
+    "color": "friendship",
+    "title": "رد على شكرًا: ردود لطيفة",
+    "h1": "رد على شكرًا",
+    "desc": "ماذا ترد على شكرًا؟ العفو، ولا شكر على واجب، وعلى الرحب والسعة. ردود جاهزة للنسخ.",
+    "intro": "ردود مهذبة على كلمة «شكرًا».",
+    "quotes": [
+     "العفو.",
+     "لا شكر على واجب.",
+     "تسلم، هذا أقل شيء.",
+     "الشكر لله.",
+     "على الرحب والسعة.",
+     "أنت تستاهل كل خير."
+    ]
+   },
+   {
+    "slug": "reply-salama",
+    "nav": "الحمد لله على السلامة",
+    "color": "father",
+    "title": "رد على الحمد لله على السلامة",
+    "h1": "رد على الحمد لله على السلامة",
+    "desc": "ماذا ترد على الحمد لله على السلامة؟ الله يسلمك، وما تشوف شر. ردود جاهزة للنسخ.",
+    "intro": "بعد سفر أو مرض أو عملية، هكذا ترد على من يطمئن عليك.",
+    "quotes": [
+     "الله يسلّمك.",
+     "الله يسلّمك ويعافيك.",
+     "سلّمك الله من كل شر.",
+     "الله يسلّمك، وشكرًا على سؤالك.",
+     "الله يحفظك ويسلّمك.",
+     "ما تشوف شر."
+    ]
+   },
+   {
+    "slug": "reply-condolence",
+    "nav": "عظم الله أجركم",
+    "color": "sad",
+    "title": "رد على عظم الله أجركم",
+    "h1": "رد على عظم الله أجركم",
+    "desc": "ماذا ترد على عظم الله أجركم؟ شكر الله سعيكم، وأجرنا وأجركم. ردود العزاء المعروفة جاهزة للنسخ.",
+    "intro": "الردود المعروفة على التعزية، حين يواسيك أحد في مصابك.",
+    "quotes": [
+     "شكر الله سعيكم.",
+     "أجرنا وأجركم.",
+     "جزاك الله خيرًا، ولا أراك مكروهًا.",
+     "رحم الله موتانا وموتاكم.",
+     "بارك الله فيك على مواساتك.",
+     "شكر الله سعيك، وجزاك خيرًا على وقفتك."
+    ]
+   },
+   {
+    "slug": "reply-good-night",
+    "nav": "تصبح على خير",
+    "color": "night",
+    "title": "رد على تصبح على خير",
+    "h1": "رد على تصبح على خير",
+    "desc": "ماذا ترد على تصبح على خير؟ وأنت من أهله، وتلاقي الخير. ردود جاهزة للنسخ.",
+    "intro": "ردود قبل النوم على «تصبح على خير».",
+    "quotes": [
+     "وأنت من أهله.",
+     "وأنت بخير.",
+     "تصبح على ألف خير.",
+     "وأنت من أهل الخير.",
+     "الله يسعد ليلتك.",
+     "تلاقي الخير."
+    ]
+   }
+  ]
+ },
+ "khaleeji": {
+  "hub": {
+   "slug": "replies",
+   "nav": "ردود جاهزة",
+   "title": "ردود خليجية جاهزة: رد على عيدكم مبارك وصباح الخير",
+   "h1": "ردود جاهزة باللهجة الخليجية",
+   "desc": "ردود خليجية جاهزة على صباح الخير وعيدكم مبارك ورمضان كريم ومبروك وشكرًا والحمد لله على السلامة. انسخ الرد بضغطة.",
+   "intro": "وصلتك رسالة وما تدري وش ترد؟ اختر الرسالة وانسخ الرد."
   },
-  "tr": {
-    "hub": { "slug": "cevaplar", "nav": "Hazır cevaplar", "title": "Hazır Cevaplar: Hayırlı Cumalar, Bayram ve Geçmiş Olsun Cevapları", "h1": "Mesajlara hazır cevaplar", "desc": "Hayırlı cumalar, bayramınız mübarek olsun, geçmiş olsun, başın sağ olsun, kandiliniz mübarek olsun mesajlarına hazır cevaplar. Tek dokunuşla kopyala.", "intro": "Gelen mesaja ne cevap vereceğini bilemedin mi? Mesajı seç, uygun cevabı kopyala." },
-    "items": [
-      { "slug": "hayirli-cumalar-cevabi", "nav": "Hayırlı cumalar", "color": "jumuah", "title": "Hayırlı Cumalar Mesajına Cevap", "h1": "Hayırlı cumalar cevabı", "desc": "Hayırlı cumalar mesajına ne cevap verilir? Amin, sizin de cumanız mübarek olsun. Hazır cevaplar.", "intro": "Cuma mesajlarına kısa ve güzel cevaplar.", "quotes": ["Amin, sizin de cumanız mübarek olsun.", "Hayırlı cumalar, dualarınız kabul olsun.", "Amin, Allah razı olsun.", "Sizin ve ailenizin de cuması hayırlı olsun.", "Teşekkürler, size de hayırlı cumalar.", "Rabbim cümlemizden razı olsun."] },
-      { "slug": "bayram-mesaji-cevabi", "nav": "Bayramınız mübarek", "color": "eid", "title": "Bayramınız Mübarek Olsun Mesajına Cevap", "h1": "Bayram mesajına cevap", "desc": "Bayramınız mübarek olsun mesajına ne cevap verilir? Sizin de bayramınız mübarek olsun. Hazır cevaplar.", "intro": "Bayram tebriklerine nazik cevaplar.", "quotes": ["Sizin de bayramınız mübarek olsun.", "Hep birlikte nice bayramlara.", "Teşekkürler, iyi bayramlar.", "Allah razı olsun, sizin de.", "Nice sağlıklı bayramlara.", "Bayramınız kutlu olsun, ailenize selamlar."] },
-      { "slug": "gecmis-olsun-cevabi", "nav": "Geçmiş olsun", "color": "father", "title": "Geçmiş Olsun Mesajına Cevap", "h1": "Geçmiş olsun cevabı", "desc": "Geçmiş olsun diyene ne cevap verilir? Sağ olun, eksik olmayın. Hazır cevaplar.", "intro": "Hastalık ya da kaza sonrası geçmiş olsun diyenlere cevaplar.", "quotes": ["Teşekkür ederim.", "Sağ olun.", "Allah razı olsun.", "Eksik olmayın.", "İlginiz için teşekkürler.", "Sağ olun, daha iyiyim."] },
-      { "slug": "basin-sag-olsun-cevabi", "nav": "Başın sağ olsun", "color": "sad", "title": "Başın Sağ Olsun Mesajına Cevap", "h1": "Başın sağ olsun cevabı", "desc": "Başın sağ olsun diyene ne cevap verilir? Dostlar sağ olsun. Taziyeye hazır cevaplar.", "intro": "Taziye mesajlarına bilinen cevaplar.", "quotes": ["Dostlar sağ olsun.", "Sizin de başınız sağ olsun.", "Allah razı olsun.", "Sağ olun, eksik olmayın.", "Teşekkürler, mekânı cennet olsun.", "Allah kimseye yaşatmasın."] },
-      { "slug": "kandil-mesaji-cevabi", "nav": "Kandiliniz mübarek", "color": "night", "title": "Kandiliniz Mübarek Olsun Mesajına Cevap", "h1": "Kandil mesajına cevap", "desc": "Kandiliniz mübarek olsun mesajına ne cevap verilir? Sizin de kandiliniz mübarek olsun. Hazır cevaplar.", "intro": "Kandil gecesi mesajlarına cevaplar.", "quotes": ["Sizin de kandiliniz mübarek olsun.", "Amin, dualarınız kabul olsun.", "Allah razı olsun, sizin de.", "Hayırlı kandiller.", "Teşekkürler, ailenizin de kandili mübarek olsun.", "Rabbim hepimizi affetsin."] },
-      { "slug": "gunaydin-cevabi", "nav": "Günaydın", "color": "morning", "title": "Günaydın Mesajına Cevap", "h1": "Günaydın cevabı", "desc": "Günaydın mesajına güzel cevaplar. Hazır, kopyala.", "intro": "Güne güzel başlatan cevaplar.", "quotes": ["Günaydın, sana da.", "Sana da günaydın, güzel bir gün dilerim.", "Günaydın, günün aydın olsun.", "Günaydın, kahveler benden.", "Aydınlık bir gün olsun.", "Günaydın canım."] },
-      { "slug": "iyi-geceler-cevabi", "nav": "İyi geceler", "color": "night", "title": "İyi Geceler Mesajına Cevap", "h1": "İyi geceler cevabı", "desc": "İyi geceler mesajına güzel cevaplar. Hazır, kopyala.", "intro": "Gece mesajlarına cevaplar.", "quotes": ["Sana da iyi geceler.", "Tatlı rüyalar.", "Hayırlı geceler.", "İyi uykular.", "Allah rahatlık versin.", "Sana da, yarın görüşürüz."] },
-      { "slug": "tesekkurler-cevabi", "nav": "Teşekkürler", "color": "friendship", "title": "Teşekkür Mesajına Cevap", "h1": "Teşekkürler cevabı", "desc": "Teşekkür edene ne cevap verilir? Rica ederim, ne demek. Hazır cevaplar.", "intro": "Teşekkürlere nazik cevaplar.", "quotes": ["Rica ederim.", "Ne demek.", "Önemli değil.", "Her zaman.", "Lafı bile olmaz.", "Asıl ben teşekkür ederim."] }
+  "items": [
+   {
+    "slug": "reply-good-morning",
+    "nav": "صباح الخير",
+    "color": "morning",
+    "title": "رد على صباح الخير خليجي",
+    "h1": "رد على صباح الخير باللهجة الخليجية",
+    "desc": "ردود خليجية على صباح الخير: صباح النور، صباحك أحلى، الله يصبحك بالخير. جاهزة للنسخ.",
+    "intro": "ردود صباحية بالخليجي.",
+    "quotes": [
+     "صباح النور.",
+     "صباح الورد.",
+     "صباحك أحلى.",
+     "صباح الخير والسرور.",
+     "الله يصبّحك بالخير.",
+     "صباح الفل يا الغالي."
     ]
+   },
+   {
+    "slug": "reply-good-evening",
+    "nav": "مساء الخير",
+    "color": "night",
+    "title": "رد على مساء الخير خليجي",
+    "h1": "رد على مساء الخير باللهجة الخليجية",
+    "desc": "ردود خليجية على مساء الخير، جاهزة للنسخ.",
+    "intro": "ردود مسائية بالخليجي.",
+    "quotes": [
+     "مساء النور.",
+     "مسّاك الله بالخير.",
+     "مساء الورد.",
+     "مساء الفل.",
+     "مساك سعيد.",
+     "مساء الخير يا الغالي."
+    ]
+   },
+   {
+    "slug": "reply-eid-mubarak",
+    "nav": "عيدكم مبارك",
+    "color": "eid",
+    "title": "رد على عيدكم مبارك خليجي: عساك من عواده",
+    "h1": "رد على عيدكم مبارك",
+    "desc": "وش ترد على عيدكم مبارك؟ عساك من عواده، ومن العايدين. ردود خليجية جاهزة للنسخ.",
+    "intro": "ردود العيد مثل ما نقولها.",
+    "quotes": [
+     "عساك من عوّاده.",
+     "ومن العايدين.",
+     "علينا وعليك يتبارك.",
+     "عيدك مبارك، والله يتقبل منا ومنك.",
+     "ينعاد عليك بالصحة والسلامة.",
+     "عساك من عوّاده يا الغالي.",
+     "علينا وعليك يتبارك، وعساك من عواده.",
+     "الله يبارك فيك، وعيدك أسعد."
+    ]
+   },
+   {
+    "slug": "reply-ramadan-kareem",
+    "nav": "رمضان كريم",
+    "color": "ramadan",
+    "title": "رد على رمضان كريم خليجي",
+    "h1": "رد على رمضان كريم باللهجة الخليجية",
+    "desc": "ردود خليجية على رمضان كريم ومبارك عليكم الشهر، جاهزة للنسخ.",
+    "intro": "ردود رمضان بالخليجي.",
+    "quotes": [
+     "الله أكرم.",
+     "علينا وعليك يتبارك.",
+     "مبارك عليك الشهر.",
+     "عساك من عوّاده.",
+     "الله يتقبل منا ومنك.",
+     "ويبلّغك صيامه وقيامه.",
+     "الله أكرم، وعساك من صوامه وقوامه.",
+     "الله أكرم، ومبارك عليك الشهر.",
+     "الله أكرم، والله يبلغنا وياك ليلة القدر."
+    ]
+   },
+   {
+    "slug": "reply-mabrouk",
+    "nav": "مبروك",
+    "color": "wedding",
+    "title": "رد على مبروك خليجي",
+    "h1": "رد على مبروك باللهجة الخليجية",
+    "desc": "وش ترد على مبروك؟ الله يبارك فيك، وعقبالك. ردود خليجية جاهزة للنسخ.",
+    "intro": "ردود التهنئة بالخليجي.",
+    "quotes": [
+     "الله يبارك فيك.",
+     "عقبالك.",
+     "الله يسلمك.",
+     "فيك البركة.",
+     "تسلم، وعقبال أفراحك.",
+     "الله يبارك فيك ويسعدك."
+    ]
+   },
+   {
+    "slug": "reply-thank-you",
+    "nav": "مشكور",
+    "color": "friendship",
+    "title": "رد على مشكور وشكرًا خليجي",
+    "h1": "رد على مشكور باللهجة الخليجية",
+    "desc": "وش ترد على مشكور؟ العفو، ما سويت شي، ولا يهمك. ردود خليجية جاهزة للنسخ.",
+    "intro": "ردود على الشكر بالخليجي.",
+    "quotes": [
+     "العفو.",
+     "ما سويت شي.",
+     "تستاهل.",
+     "حاضرين.",
+     "ولا يهمك.",
+     "على الرحب.",
+     "العفو، ما سويت شي.",
+     "ولو، هذا واجبي.",
+     "الشكر لله، وما بيننا شكر."
+    ]
+   },
+   {
+    "slug": "reply-salama",
+    "nav": "الحمد لله على السلامة",
+    "color": "father",
+    "title": "رد على الحمد لله على السلامة خليجي",
+    "h1": "رد على الحمد لله على السلامة باللهجة الخليجية",
+    "desc": "ردود خليجية على الحمد لله على السلامة: الله يسلمك، وما تشوف شر. جاهزة للنسخ.",
+    "intro": "ردود بعد السفر أو المرض.",
+    "quotes": [
+     "الله يسلمك.",
+     "الله يسلمك ويعافيك.",
+     "ما تشوف شر.",
+     "الله لا يهينك.",
+     "تسلم على السؤال.",
+     "الله يحفظك."
+    ]
+   },
+   {
+    "slug": "reply-asakum-min-awwadah",
+    "nav": "عساكم من عواده",
+    "color": "morning",
+    "title": "رد على عساكم من عواده: ردود خليجية جاهزة",
+    "h1": "الرد على «عساكم من عواده»",
+    "desc": "الرد على «عساكم من عواده»: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «عساكم من عواده» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "ومنكم وعليكم، وعساك من العايدين الفايزين.",
+     "الله يحييك، ومنك وعليك يا الغالي.",
+     "آمين، وعساك تعايد وأنت بخير وعافية.",
+     "عساك من عواده، وكل عام وأنت بخير.",
+     "منا ومنكم، وعسى الله يعيده علينا مجتمعين.",
+     "الله يعودها عليك بالصحة والسعادة."
+    ]
+   },
+   {
+    "slug": "reply-mubarak-alshahr",
+    "nav": "مبارك عليكم الشهر",
+    "color": "morning",
+    "title": "رد على مبارك عليكم الشهر: ردود خليجية",
+    "h1": "الرد على «مبارك عليكم الشهر»",
+    "desc": "الرد على «مبارك عليكم الشهر»: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «مبارك عليكم الشهر» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "علينا وعليكم يتبارك، وعساك من صوامه وقوامه.",
+     "الله يبارك فيك، وعسانا وياك من المقبولين.",
+     "وعليك مبارك، الله يبلغنا وياك ليلة القدر.",
+     "علينا وعليك، والله يتقبل منا ومنكم.",
+     "مبارك عليك أنت بعد، وعسى أيامه خير."
+    ]
+   },
+   {
+    "slug": "reply-yaatik-alafia",
+    "nav": "الله يعطيك العافية",
+    "color": "morning",
+    "title": "رد على الله يعطيك العافية: ردود خليجية",
+    "h1": "الرد على «الله يعطيك العافية»",
+    "desc": "الرد على «الله يعطيك العافية»: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «الله يعطيك العافية» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "الله يعافيك، ويعطيك الصحة.",
+     "عافاك الله، وما سويت إلا الواجب.",
+     "الله يعافيك ويسلمك، تسلم.",
+     "وأنت بعد، الله يعطيك العافية.",
+     "الله يعافيك ويجزاك خير على الكلمة الطيبة."
+    ]
+   },
+   {
+    "slug": "reply-taqabbal",
+    "nav": "تقبل الله",
+    "color": "morning",
+    "title": "رد على تقبل الله: ردود خليجية",
+    "h1": "الرد على «تقبل الله»",
+    "desc": "الرد على «تقبل الله»: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «تقبل الله» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "منا ومنكم صالح الأعمال.",
+     "آمين، ومنكم يا رب.",
+     "تقبل الله منا ومنك، وعسانا من المقبولين.",
+     "جزاك الله خير، ومنكم إن شاء الله."
+    ]
+   },
+   {
+    "slug": "reply-hayak",
+    "nav": "حياك الله",
+    "color": "morning",
+    "title": "رد على حياك الله: ردود خليجية",
+    "h1": "الرد على «حياك الله»",
+    "desc": "الرد على «حياك الله»: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «حياك الله» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "الله يحييك ويبقيك.",
+     "الله يحيك، الله يسلمك.",
+     "حيّاك أنت، وتسلم على الترحيب.",
+     "الله يحييك، والمكان منور بأهله."
+    ]
+   },
+   {
+    "slug": "reply-madh",
+    "nav": "الرد على المدح",
+    "color": "morning",
+    "title": "الرد على المدح خليجي: ردود على كلام حلو",
+    "h1": "الرد على المدح",
+    "desc": "الرد على المدح: ردود خليجية قصيرة وجاهزة للنسخ، بلهجة طيبة وراقية.",
+    "intro": "وصلك «الرد على المدح» وما تدري وش ترد؟ هذي ردود خليجية جاهزة، اختر وانسخ.",
+    "quotes": [
+     "هذا من ذوقك، والطيب منك وفيك.",
+     "عيونك الحلوة، والله يعز قدرك.",
+     "تسلم، هذي شهادة أعتز فيها.",
+     "أنت الأطيب، والله يحفظك.",
+     "ما قصرت، والكلام الحلو يطلع من أهله.",
+     "الله يجبر بخاطرك مثل ما جبرت بخاطري."
+    ]
+   }
+  ]
+ },
+ "tr": {
+  "hub": {
+   "slug": "cevaplar",
+   "nav": "Hazır cevaplar",
+   "title": "Hazır Cevaplar: Hayırlı Cumalar, Bayram ve Geçmiş Olsun Cevapları",
+   "h1": "Mesajlara hazır cevaplar",
+   "desc": "Hayırlı cumalar, bayramınız mübarek olsun, geçmiş olsun, başın sağ olsun, kandiliniz mübarek olsun mesajlarına hazır cevaplar. Tek dokunuşla kopyala.",
+   "intro": "Gelen mesaja ne cevap vereceğini bilemedin mi? Mesajı seç, uygun cevabı kopyala."
   },
-  "en": {
-    "hub": { "slug": "replies", "nav": "Ready replies", "title": "Ready Replies to Eid Mubarak, Ramadan Mubarak and More", "h1": "Ready replies to common messages", "desc": "How to reply to Eid Mubarak, Ramadan Mubarak, Jummah Mubarak, good morning, congratulations and thank you. Copy a reply in one tap.", "intro": "Not sure how to reply? Pick the message you got and copy a reply." },
-    "items": [
-      { "slug": "reply-to-eid-mubarak", "nav": "Eid Mubarak", "color": "eid", "title": "How to Reply to Eid Mubarak", "h1": "Reply to Eid Mubarak", "desc": "How do you reply to Eid Mubarak? Khair Mubarak, and more ready replies to copy.", "intro": "Ready replies when someone wishes you Eid Mubarak.", "quotes": ["Khair Mubarak!", "Eid Mubarak to you too!", "Thank you, and to your family as well.", "May Allah accept from us and from you.", "Wishing you the same joy and blessings.", "Same to you, enjoy the day!"] },
-      { "slug": "reply-to-ramadan-mubarak", "nav": "Ramadan Mubarak", "color": "ramadan", "title": "How to Reply to Ramadan Mubarak", "h1": "Reply to Ramadan Mubarak", "desc": "How do you reply to Ramadan Mubarak or Ramadan Kareem? Allahu Akram, and more ready replies.", "intro": "The classic reply to Ramadan Kareem is Allahu Akram. Here are more.", "quotes": ["Allahu Akram.", "Ramadan Mubarak to you too!", "Ramadan Kareem, and to your family.", "Thank you! May your fasts be accepted.", "And to you, may it be blessed.", "Wishing you the same."] },
-      { "slug": "reply-to-jummah-mubarak", "nav": "Jummah Mubarak", "color": "jumuah", "title": "How to Reply to Jummah Mubarak", "h1": "Reply to Jummah Mubarak", "desc": "Ready replies to Jummah Mubarak messages. Copy in one tap.", "intro": "Short replies to Friday messages.", "quotes": ["Jummah Mubarak to you too.", "JazakAllah khair, and to you.", "Ameen, and to your family.", "Same to you!", "Thank you, may your prayers be accepted.", "And to you, have a blessed Friday."] },
-      { "slug": "reply-to-good-morning", "nav": "Good morning", "color": "morning", "title": "Cute Replies to Good Morning", "h1": "Reply to good morning", "desc": "Cute and simple replies to good morning messages. Copy in one tap.", "intro": "Replies that start the day well.", "quotes": ["Good morning to you too!", "Morning! Have a great day.", "Good morning, sunshine.", "Morning! Coffee's on me.", "Good morning, hope today is kind to you.", "Rise and shine to you too."] },
-      { "slug": "reply-to-congratulations", "nav": "Congratulations", "color": "wedding", "title": "How to Reply to Congratulations", "h1": "Reply to congratulations", "desc": "How to reply to congratulations messages: thank-you replies ready to copy.", "intro": "When someone congratulates you on a wedding, a new job or a graduation.", "quotes": ["Thank you so much!", "Thanks, that means a lot.", "Thank you, I really appreciate it.", "Thanks! Your turn next.", "Thank you for always supporting me.", "Thanks, it was a long road!"] },
-      { "slug": "reply-to-thank-you", "nav": "Thank you", "color": "friendship", "title": "How to Reply to Thank You", "h1": "Reply to thank you", "desc": "Polite replies to thank you: you're welcome, anytime, my pleasure.", "intro": "Polite replies to a thank-you.", "quotes": ["You're welcome.", "Anytime.", "My pleasure.", "No problem at all.", "Happy to help.", "Don't mention it."] }
+  "items": [
+   {
+    "slug": "hayirli-cumalar-cevabi",
+    "nav": "Hayırlı cumalar",
+    "color": "jumuah",
+    "title": "Hayırlı Cumalar Mesajına Cevap",
+    "h1": "Hayırlı cumalar cevabı",
+    "desc": "Hayırlı cumalar mesajına ne cevap verilir? Amin, sizin de cumanız mübarek olsun. Hazır cevaplar.",
+    "intro": "Cuma mesajlarına kısa ve güzel cevaplar.",
+    "quotes": [
+     "Amin, sizin de cumanız mübarek olsun.",
+     "Hayırlı cumalar, dualarınız kabul olsun.",
+     "Amin, Allah razı olsun.",
+     "Sizin ve ailenizin de cuması hayırlı olsun.",
+     "Teşekkürler, size de hayırlı cumalar.",
+     "Rabbim cümlemizden razı olsun."
     ]
-  }
+   },
+   {
+    "slug": "bayram-mesaji-cevabi",
+    "nav": "Bayramınız mübarek",
+    "color": "eid",
+    "title": "Bayramınız Mübarek Olsun Mesajına Cevap",
+    "h1": "Bayram mesajına cevap",
+    "desc": "Bayramınız mübarek olsun mesajına ne cevap verilir? Sizin de bayramınız mübarek olsun. Hazır cevaplar.",
+    "intro": "Bayram tebriklerine nazik cevaplar.",
+    "quotes": [
+     "Sizin de bayramınız mübarek olsun.",
+     "Hep birlikte nice bayramlara.",
+     "Teşekkürler, iyi bayramlar.",
+     "Allah razı olsun, sizin de.",
+     "Nice sağlıklı bayramlara.",
+     "Bayramınız kutlu olsun, ailenize selamlar."
+    ]
+   },
+   {
+    "slug": "gecmis-olsun-cevabi",
+    "nav": "Geçmiş olsun",
+    "color": "father",
+    "title": "Geçmiş Olsun Mesajına Cevap",
+    "h1": "Geçmiş olsun cevabı",
+    "desc": "Geçmiş olsun diyene ne cevap verilir? Sağ olun, eksik olmayın. Hazır cevaplar.",
+    "intro": "Hastalık ya da kaza sonrası geçmiş olsun diyenlere cevaplar.",
+    "quotes": [
+     "Teşekkür ederim.",
+     "Sağ olun.",
+     "Allah razı olsun.",
+     "Eksik olmayın.",
+     "İlginiz için teşekkürler.",
+     "Sağ olun, daha iyiyim."
+    ]
+   },
+   {
+    "slug": "basin-sag-olsun-cevabi",
+    "nav": "Başın sağ olsun",
+    "color": "sad",
+    "title": "Başın Sağ Olsun Mesajına Cevap",
+    "h1": "Başın sağ olsun cevabı",
+    "desc": "Başın sağ olsun diyene ne cevap verilir? Dostlar sağ olsun. Taziyeye hazır cevaplar.",
+    "intro": "Taziye mesajlarına bilinen cevaplar.",
+    "quotes": [
+     "Dostlar sağ olsun.",
+     "Sizin de başınız sağ olsun.",
+     "Allah razı olsun.",
+     "Sağ olun, eksik olmayın.",
+     "Teşekkürler, mekânı cennet olsun.",
+     "Allah kimseye yaşatmasın."
+    ]
+   },
+   {
+    "slug": "kandil-mesaji-cevabi",
+    "nav": "Kandiliniz mübarek",
+    "color": "night",
+    "title": "Kandiliniz Mübarek Olsun Mesajına Cevap",
+    "h1": "Kandil mesajına cevap",
+    "desc": "Kandiliniz mübarek olsun mesajına ne cevap verilir? Sizin de kandiliniz mübarek olsun. Hazır cevaplar.",
+    "intro": "Kandil gecesi mesajlarına cevaplar.",
+    "quotes": [
+     "Sizin de kandiliniz mübarek olsun.",
+     "Amin, dualarınız kabul olsun.",
+     "Allah razı olsun, sizin de.",
+     "Hayırlı kandiller.",
+     "Teşekkürler, ailenizin de kandili mübarek olsun.",
+     "Rabbim hepimizi affetsin."
+    ]
+   },
+   {
+    "slug": "gunaydin-cevabi",
+    "nav": "Günaydın",
+    "color": "morning",
+    "title": "Günaydın Mesajına Cevap",
+    "h1": "Günaydın cevabı",
+    "desc": "Günaydın mesajına güzel cevaplar. Hazır, kopyala.",
+    "intro": "Güne güzel başlatan cevaplar.",
+    "quotes": [
+     "Günaydın, sana da.",
+     "Sana da günaydın, güzel bir gün dilerim.",
+     "Günaydın, günün aydın olsun.",
+     "Günaydın, kahveler benden.",
+     "Aydınlık bir gün olsun.",
+     "Günaydın canım."
+    ]
+   },
+   {
+    "slug": "iyi-geceler-cevabi",
+    "nav": "İyi geceler",
+    "color": "night",
+    "title": "İyi Geceler Mesajına Cevap",
+    "h1": "İyi geceler cevabı",
+    "desc": "İyi geceler mesajına güzel cevaplar. Hazır, kopyala.",
+    "intro": "Gece mesajlarına cevaplar.",
+    "quotes": [
+     "Sana da iyi geceler.",
+     "Tatlı rüyalar.",
+     "Hayırlı geceler.",
+     "İyi uykular.",
+     "Allah rahatlık versin.",
+     "Sana da, yarın görüşürüz."
+    ]
+   },
+   {
+    "slug": "tesekkurler-cevabi",
+    "nav": "Teşekkürler",
+    "color": "friendship",
+    "title": "Teşekkür Mesajına Cevap",
+    "h1": "Teşekkürler cevabı",
+    "desc": "Teşekkür edene ne cevap verilir? Rica ederim, ne demek. Hazır cevaplar.",
+    "intro": "Teşekkürlere nazik cevaplar.",
+    "quotes": [
+     "Rica ederim.",
+     "Ne demek.",
+     "Önemli değil.",
+     "Her zaman.",
+     "Lafı bile olmaz.",
+     "Asıl ben teşekkür ederim."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "hub": {
+   "slug": "replies",
+   "nav": "Ready replies",
+   "title": "Ready Replies to Eid Mubarak, Ramadan Mubarak and More",
+   "h1": "Ready replies to common messages",
+   "desc": "How to reply to Eid Mubarak, Ramadan Mubarak, Jummah Mubarak, good morning, congratulations and thank you. Copy a reply in one tap.",
+   "intro": "Not sure how to reply? Pick the message you got and copy a reply."
+  },
+  "items": [
+   {
+    "slug": "reply-to-eid-mubarak",
+    "nav": "Eid Mubarak",
+    "color": "eid",
+    "title": "How to Reply to Eid Mubarak",
+    "h1": "Reply to Eid Mubarak",
+    "desc": "How do you reply to Eid Mubarak? Khair Mubarak, and more ready replies to copy.",
+    "intro": "Ready replies when someone wishes you Eid Mubarak.",
+    "quotes": [
+     "Khair Mubarak!",
+     "Eid Mubarak to you too!",
+     "Thank you, and to your family as well.",
+     "May Allah accept from us and from you.",
+     "Wishing you the same joy and blessings.",
+     "Same to you, enjoy the day!"
+    ]
+   },
+   {
+    "slug": "reply-to-ramadan-mubarak",
+    "nav": "Ramadan Mubarak",
+    "color": "ramadan",
+    "title": "How to Reply to Ramadan Mubarak",
+    "h1": "Reply to Ramadan Mubarak",
+    "desc": "How do you reply to Ramadan Mubarak or Ramadan Kareem? Allahu Akram, and more ready replies.",
+    "intro": "The classic reply to Ramadan Kareem is Allahu Akram. Here are more.",
+    "quotes": [
+     "Allahu Akram.",
+     "Ramadan Mubarak to you too!",
+     "Ramadan Kareem, and to your family.",
+     "Thank you! May your fasts be accepted.",
+     "And to you, may it be blessed.",
+     "Wishing you the same."
+    ]
+   },
+   {
+    "slug": "reply-to-jummah-mubarak",
+    "nav": "Jummah Mubarak",
+    "color": "jumuah",
+    "title": "How to Reply to Jummah Mubarak",
+    "h1": "Reply to Jummah Mubarak",
+    "desc": "Ready replies to Jummah Mubarak messages. Copy in one tap.",
+    "intro": "Short replies to Friday messages.",
+    "quotes": [
+     "Jummah Mubarak to you too.",
+     "JazakAllah khair, and to you.",
+     "Ameen, and to your family.",
+     "Same to you!",
+     "Thank you, may your prayers be accepted.",
+     "And to you, have a blessed Friday."
+    ]
+   },
+   {
+    "slug": "reply-to-good-morning",
+    "nav": "Good morning",
+    "color": "morning",
+    "title": "Cute Replies to Good Morning",
+    "h1": "Reply to good morning",
+    "desc": "Cute and simple replies to good morning messages. Copy in one tap.",
+    "intro": "Replies that start the day well.",
+    "quotes": [
+     "Good morning to you too!",
+     "Morning! Have a great day.",
+     "Good morning, sunshine.",
+     "Morning! Coffee's on me.",
+     "Good morning, hope today is kind to you.",
+     "Rise and shine to you too."
+    ]
+   },
+   {
+    "slug": "reply-to-congratulations",
+    "nav": "Congratulations",
+    "color": "wedding",
+    "title": "How to Reply to Congratulations",
+    "h1": "Reply to congratulations",
+    "desc": "How to reply to congratulations messages: thank-you replies ready to copy.",
+    "intro": "When someone congratulates you on a wedding, a new job or a graduation.",
+    "quotes": [
+     "Thank you so much!",
+     "Thanks, that means a lot.",
+     "Thank you, I really appreciate it.",
+     "Thanks! Your turn next.",
+     "Thank you for always supporting me.",
+     "Thanks, it was a long road!"
+    ]
+   },
+   {
+    "slug": "reply-to-thank-you",
+    "nav": "Thank you",
+    "color": "friendship",
+    "title": "How to Reply to Thank You",
+    "h1": "Reply to thank you",
+    "desc": "Polite replies to thank you: you're welcome, anytime, my pleasure.",
+    "intro": "Polite replies to a thank-you.",
+    "quotes": [
+     "You're welcome.",
+     "Anytime.",
+     "My pleasure.",
+     "No problem at all.",
+     "Happy to help.",
+     "Don't mention it."
+    ]
+   }
+  ]
+ }
 }

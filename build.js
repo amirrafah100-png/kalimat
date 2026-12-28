@@ -126,13 +126,13 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي", "احكِ موقفك ونقترح عليك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Bana yaz", "Durumunu anlat, mesaj, cevap ya da şiir önerelim"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
+    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
-    intents: [["ai", "Write for me", "Describe your moment, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
+    intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
 UX.khaleeji = UX.ar;
@@ -233,7 +233,7 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { ai: "pen", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 const ACTIVE_OF = { ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
@@ -399,21 +399,21 @@ ${secs}
   if (INV_HOST[lk] === lk) {
     const X = AI[lk], u = `${l.base}${X.slug}.html`;
     const data = `;window.__AI=${JSON.stringify({ l: X.l, tabs: X.tabs, examples: X.examples, defDialect: X.defDialect, endpoint: CFG.aiEndpoint || "", domain: SHOWN })}`;
-    const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.title, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
+    const faqLd = { "@context": "https://schema.org", "@type": "WebApplication", name: X.h1, url: `${ORIGIN}${u}`, applicationCategory: "LifestyleApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0" }, inLanguage: l.lang };
     write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "ai", extra: data, schema: faqLd,
-      body: `<section class="aihero"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
+      body: `<section class="aihero"><div class="aiglow" aria-hidden="true"></div><h1>${I.spark}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p></section>
 <section class="aibox" data-ai>
 <div class="aitabs" role="tablist">${X.tabs.map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${k === "write"}">${esc(t)}</button>`).join("")}</div>
 <label class="aita"><textarea rows="4" maxlength="700" placeholder="${esc(X.tabs[0][2])}"></textarea></label>
 <div class="ai-ex"></div>
 <p class="mk-l">${esc(X.l.dialect)}</p><div class="aichips">${X.dialects.map(([k, t]) => `<button type="button" data-d="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
 <div class="ai-tone"><p class="mk-l">${esc(X.l.tone)}</p><div class="aichips">${X.tones.map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>
-<button type="button" class="aigo" data-go>${I.pen}<span>${esc(X.l.go)}</span></button>
+<button type="button" class="aigo" data-go>${I.spark}<span>${esc(X.l.go)}</span></button>
 <p class="ai-left"></p><p class="ai-st" hidden></p>
 <div class="ai-out" aria-live="polite"></div>
 <p class="ai-priv">${esc(X.l.privacy)}</p>
 </section>
-<dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-spin"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
+<dialog class="aidlg" id="aidlg"><div class="aid-in"><div class="aid-wait"><div class="aid-orb"></div><p class="ai-dst"></p></div><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>${esc(X.l.save)}</button><button type="button" data-share>${esc(X.l.share)}</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
 <script src="/assets/ai.js?v=${V_AI}" defer></script>` }));
   }
 

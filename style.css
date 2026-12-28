@@ -563,31 +563,3 @@ html.noscroll{overflow:hidden}
 .fld{min-width:0}
 .fld input,.fld textarea{width:100%;min-width:0;box-sizing:border-box}
 @media (min-width:860px){.ivmk{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
-/* «اكتبلي» بنفس هوية الموقع (كحلي وذهبي، بدون لمعات) */
-.aihero{background:linear-gradient(160deg,#18233D,var(--night2));color:var(--nightInk)}
-.aihero::before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.13;z-index:-1}
-.aihero h1{font:700 clamp(28px,6.4vw,40px)/1.25 var(--ui)}
-.aihero p{color:var(--nightSoft)}
-.aitabs button[aria-selected=true]{background:var(--night);color:var(--goldL);box-shadow:none}
-.aita textarea:focus{border-color:var(--goldL);box-shadow:0 0 0 3px rgba(217,178,90,.3)}
-.aichips button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:var(--goldL)}
-.aigo{background:var(--night);color:var(--goldL);box-shadow:none;animation:none;font-weight:600}
-.aigo svg{fill:none;stroke:var(--goldL);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
-.ai-st{color:var(--gold)}
-.ai-sk{background:linear-gradient(90deg,var(--paper) 25%,var(--goldBg) 50%,var(--paper) 75%);background-size:300% 100%}
-.ai-card::before{background:var(--goldL)}
-.ai-card p.typing::after{background:var(--gold)}
-.ai-acts .pri{background:var(--night);border-color:var(--night);color:var(--goldL)}
-.ai-again{border-color:var(--goldLine);color:var(--gold)}
-.ai-priv{padding:10px 12px;border-radius:10px;background:var(--goldBg);border:1px solid var(--goldLine);color:var(--ink);opacity:.85}
-.aidlg{background:var(--night2);color:var(--nightInk)}
-.aid-spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(217,178,90,.25);border-top-color:var(--goldL);animation:orb 1s linear infinite}
-.aidlg .row .pri{background:var(--goldL);border-color:var(--goldL);color:var(--night2)}
-.intent[data-k=ai]{background:var(--card);color:var(--ink);border-color:var(--line);grid-column:auto}
-.intent[data-k=ai] small{color:var(--muted)}
-.intent[data-k=ai] .ii{background:var(--night)}
-.intent[data-k=ai] .ii svg{fill:none;stroke:var(--goldL)}
-.bar .pt.hot{background:rgba(239,232,214,.07);color:var(--goldL);border-color:rgba(217,178,90,.4)}
-.bar .pt.hot[aria-current]{background:var(--goldL);color:var(--night2)}
-.igrid>.intent:last-child:nth-child(odd){grid-column:1/-1}
-@media (min-width:760px){.igrid>.intent:last-child:nth-child(odd){grid-column:auto}}

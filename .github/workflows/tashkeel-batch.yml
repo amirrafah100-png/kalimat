@@ -1,0 +1,30 @@
+# تشكيل نصوص الأدعية الجديدة عبر خدمة الموقع (للمراجعة قبل النشر)
+name: Tashkeel batch
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request, time
+          L = json.load(open("tools/duas_plain.json", encoding="utf-8"))
+          chunks, cur = [], []
+          for i, l in enumerate(L):
+              if sum(len(x) for _, x in cur) + len(l) > 1500: chunks.append(cur); cur = []
+              cur.append((i, l))
+          if cur: chunks.append(cur)
+          for ch in chunks:
+              body = json.dumps({"mode": "tashkeel", "lang": "ar", "text": "\n".join(x for _, x in ch)}).encode()
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request("https://kalimat.mohamad10235.workers.dev/lang", data=body, headers={"Origin": "https://sozkalimat.com", "Content-Type": "application/json"})
+                      out = json.load(urllib.request.urlopen(req, timeout=60)).get("text", "")
+                      break
+                  except Exception as e:
+                      out = ""; time.sleep(5)
+              res = [x.strip() for x in out.split("\n") if x.strip()]
+              print("TK", json.dumps({"ids": [i for i, _ in ch], "res": res}, ensure_ascii=False))
+              time.sleep(2)
+          PY

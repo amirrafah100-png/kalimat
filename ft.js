@@ -168,7 +168,7 @@
     const fr = (d) => gens <= 1 ? 0.72 : 0.38 + 0.6 * (d - 1) / (gens - 1);
     const all = []; const walk = (n) => { all.push(n); n.kids.forEach(walk); }; walk(R); const items = all.filter((n) => n.d > 0);
     const byD = {}; all.forEach((n) => (byD[n.d] = (byD[n.d] || 0) + 1)); const nm = (n) => (n.n.n || "").trim() || "…", famOf = (t) => isAr(t) ? '"Amiri",serif' : '"Playfair Display",serif';
-    const fsOf = (n) => Math.max(20, Math.min(n.d === 1 ? 36 : 30, fr(n.d) * rx * SPAN / Math.max(1, byD[n.d]) * 0.3));
+    const fsOf = (n) => Math.max(24, Math.min(n.d === 1 ? 42 : 36, fr(n.d) * rx * SPAN / Math.max(1, byD[n.d]) * 0.34));
     const P = new Map(); for (const n of all) P.set(n, n.d === 0 ? { ...trunk } : { x: C.x + fr(n.d) * rx * Math.cos(ang(n)), y: C.y + fr(n.d) * ry * Math.sin(ang(n)) });
     const BX = new Map(items.map((n) => { const f = fsOf(n); ctx.font = `700 ${f}px ${famOf(nm(n))}`; return [n, [Math.min(180, ctx.measureText(nm(n)).width) / 2 + 20, f * 0.8 + 12]]; }));
     for (let it = 0; it < 100; it++) { let mv = false; for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { const a = P.get(items[i]), b = P.get(items[j]), [wa, ha] = BX.get(items[i]), [wb, hb] = BX.get(items[j]); const ox = wa + wb - Math.abs(a.x - b.x), oy = ha + hb - Math.abs(a.y - b.y); if (ox > 0 && oy > 0) { mv = true; if (ox < oy * 1.4) { const s = (a.x < b.x ? -1 : 1) * ox / 2; a.x += s; b.x -= s; } else { const s = (a.y < b.y ? -1 : 1) * oy / 2; a.y += s; b.y -= s; } } }

@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "site");
 const SRC = (sub, name) => { const r = path.join(ROOT, name); return fs.existsSync(r) ? r : path.join(ROOT, sub, name); };
 // رقم نسخة لكل ملف (بيتغير لما يتغير الملف) مشان المتصفح ما يضل على النسخة القديمة
 const VER = (f) => { try { const b = fs.readFileSync(SRC("assets", f)); let h = 0; for (const x of b) h = (h * 31 + x) >>> 0; return h.toString(36); } catch { return "1"; } };
-const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_SC = VER("sc.js"), V_FT = VER("ft.js"), V_GB = VER("gb.js"), V_CALC = VER("calc.js"), V_LT = VER("lang.js"), V_ICO = Date.now().toString(36);
+const V_CSS = VER("style.css"), V_APP = VER("app.js"), V_INV = VER("invite.js"), V_AI = VER("ai.js"), V_ZK = VER("zkh.js"), V_VID = VER("vid.js"), V_KH = VER("kht.js"), V_SKY = VER("sky.js"), V_SKYD = VER("sky.json"), V_SC = VER("sc.js"), V_FT = VER("ft.js"), V_GB = VER("gb.js"), V_CALC = VER("calc.js"), V_LT = VER("lang.js"), V_SH = VER("sheila.js"), V_AZ = VER("az.js"), V_SADU = VER("sadu.js"), V_ICO = Date.now().toString(36);
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8"));
 // بدون دومين: الموقع بيشتغل على github.io تحت مسار الريبو (basePath)
 const BASE = (CFG.basePath || "").replace(/\/$/, "");
@@ -134,7 +134,7 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["lt", "أدوات اللغة العربية", "إعراب، تشكيل، تدقيق إملائي، إعادة صياغة"], ["calc", "حاسبات", "كم عمري، التاريخ الهجري، كم باقي على رمضان"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["gb", "بطاقة جماعية", "الكل بيكتب كلمة على بطاقة وحدة برابط"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["lt", "أدوات اللغة العربية", "إعراب، تشكيل، تدقيق إملائي، إعادة صياغة"], ["calc", "حاسبات", "كم عمري، التاريخ الهجري، كم باقي على رمضان"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم أي شخص"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["gb", "بطاقة جماعية", "الكل بيكتب كلمة على بطاقة وحدة برابط"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
     intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["lt", "Dil araçları", "Yazım denetimi, yeniden yazma, cümlenin ögeleri"], ["calc", "Hesaplamalar", "Yaş, hicri takvim, Ramazana kaç gün kaldı"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["gb", "Toplu tebrik kartı", "Herkes tek bağlantıda bir not yazsın"], ["ft", "Soy ağacı", "Dededen torunlara aile ağacı"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
@@ -143,7 +143,7 @@ const UX = {
     intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["lt", "Writing tools", "Grammar checker, paraphraser, summarizer"], ["calc", "Calculators", "Age, Hijri dates, days until Ramadan"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["gb", "Group card", "Everyone signs one card by link"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
-UX.khaleeji = { ...UX.ar, chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"], ["t:madh_men", "مدح رجال"], ["t:umrah", "تهنئة بالعمرة"], ["t:invtext", "صيغ دعوة زواج"], ["t:welcome", "ترحيب"], ["t:coffee", "عبارات قهوة"]] };
+UX.khaleeji = { ...UX.ar, intents: [["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم العريس أو أي شخص"], ["az", "عزيمة برابط", "دلة تصب قهوة وموعد وموقع ورد بالواتساب"], ["sadu", "اسمك بالسدو", "اسمك منسوج بنقشة السدو التراثية"], ...UX.ar.intents], chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"], ["t:madh_men", "مدح رجال"], ["t:umrah", "تهنئة بالعمرة"], ["t:invtext", "صيغ دعوة زواج"], ["t:welcome", "ترحيب"], ["t:coffee", "عبارات قهوة"]] };
 const AIPOEM = {
   ar: { slug: "iktibli-shier", nav: "اكتبلي شعر", link: "بدك شعر؟ اكتبلي شعر", title: "اكتبلي شعر بالذكاء الاصطناعي: اكتب لي شعر عن أمي وحبيبتي وصديقي مجانًا", h1: "اكتبلي شعر", desc: "اكتب لمن تريد الشعر وعن ماذا، ويكتب لك الذكاء الاصطناعي 3 قصائد قصيرة موزونة بالقافية: شعر عن الأم والأب والحبيبة والصديق والعيد والرثاء، بالفصحى والعامية، مجانًا.", intro: "قل لنا لمن تريد القصيدة وما المناسبة، واختر الطابع، فيكتب لك الذكاء الاصطناعي ثلاث قصائد قصيرة جديدة لم تُكتب من قبل، ثم يرسمها لوحة للحالة.",
     examples: ["شعر لأمي بعيد ميلادها، هي كل حياتي", "شعر غزل لزوجتي في ذكرى زواجنا العاشرة", "رثاء لأبي اللي توفى من سنة", "شعر عن صديق عمري اللي سافر", "شعر عن الغربة والحنين لحلب", "شعر تهنئة لأخي بتخرجه من الطب"],
@@ -348,6 +348,25 @@ const CALC = {
     yr: null },
 };
 const calcFor = (lk) => CALC[INV_HOST[lk]];
+const GULF = {
+  sh: { slug: "sheila-bismak", nav: "شيلة باسمك", title: "شيلة باسمك بالذكاء الاصطناعي: اكتب شيلة باسم العريس أو أي اسم مجانًا", h1: "شيلة باسمك",
+    desc: "اكتب الاسم والمناسبة، ويكتب لك الذكاء الاصطناعي شيلة نبطية جديدة باسمه: شيلة باسم العريس، شيلة تخرج، شيلة مولود، شيلة مدح وترحيب. مع كرت جاهز للسناب.",
+    intro: "اكتب اسم الشخص واختر المناسبة، وتطلع لك ثلاث شيلات جديدة باسمه بوزن وقافية، تنسخها أو تحولها كرت فخم للسناب والواتساب.",
+    l: { occ: { wedding: "شيلة زواج للعريس", bride: "شيلة زواج للعروس", grad: "شيلة تخرج", baby: "شيلة مولود", madh: "شيلة مدح وفخر", welcome: "شيلة ترحيب بضيف", mother: "شيلة للأم", eid: "شيلة عيد" }, nameL: "الاسم", wait: "عم نكتب الشيلة… (ثواني)", err: "صار خطأ أو الخدمة مشغولة، جرّب بعد شوي.", limit: "خلصت شيلات اليوم (10)، رجاع بكرة.", left: "باقي لك اليوم: {n}", ver: "الشيلة {n}", copy: "نسخ", copied: "تم النسخ", card: "صمّم كرت", shareText: "سويت شيلة باسمه، جرب:" },
+    f: { n: "الاسم", nPh: "مثلًا: فهد", occ: "المناسبة", x: "تفاصيل تحب تنذكر (اختياري)", xPh: "مثلًا: اسم أبوه سعد، تخرج من الطب، يحب الخيل", go: "اكتب الشيلة", note: "الكلمات تُكتب جديدة لك بالذكاء الاصطناعي، وقد تحتاج تعديل بسيط. نعطيك الكلمات فقط بدون غناء." },
+    faq: [["هل الشيلة جديدة؟", "نعم، تنكتب لك لحظة الطلب باسم الشخص، فما تلقاها في مكان ثاني."], ["هل فيها صوت؟", "لا، نكتب الكلمات وكرت فيه الأبيات، وتقدر تعطيها لمنشد يأديها."], ["كم مرة أقدر أستخدمها؟", "عشر شيلات في اليوم مجانًا."]] },
+  az: { slug: "azeema", nav: "عزيمة برابط", title: "عزيمة برابط: اعزم ربعك على قهوة أو عشا أو فطور رمضان بدعوة متحركة", h1: "عزيمة برابط",
+    desc: "اعمل عزيمة إلكترونية برابط: دلة تصب القهوة في الفنجال، والموعد والموقع، وزر «أبشر جاي». لعزيمة قهوة أو غدا أو عشا أو مجلس أو فطور رمضان. مجانًا.",
+    intro: "اكتب اسمك ونوع العزيمة والموعد والموقع، وابعت الرابط. اللي يفتحه يشوف الدلة تصب له فنجال، وبعدها تفاصيل العزيمة وزر يرد عليك على الواتساب.",
+    l: { types: { qahwa: "فنجال قهوة", ghada: "غدا", asha: "عشا", majlis: "جلسة بالمجلس", iftar: "فطور رمضان", suhoor: "سحور رمضان", eid: "غدا العيد" }, hi: "حياك الله", hiName: "حياك الله يا {g}", line: "يتشرف {h} بعزيمتك على {t}", map: "الموقع على الخريطة", yes: "أبشر، جاي", no: "اعذرني", yesMsg: "أبشر، جاي على {t} إن شاء الله", noMsg: "اعذرني، ما أقدر أجي هالمرة، الله يكثر خيرك", own: "سوّ عزيمتك", copied: "تم النسخ", waText: "حياك الله على {t} عندنا ☕", am: "صباحًا", pm: "مساءً", bad: "الرابط ناقص أو انقطع عند النسخ." },
+    f: { type: "نوع العزيمة", h: "اسمك (المعزّب)", hPh: "مثلًا: أبو سعد", g: "اسم الضيف (اختياري)", d: "اليوم", tm: "الساعة", p: "المكان", pPh: "مثلًا: الرياض، حي النرجس", m: "رابط خرائط جوجل (اختياري)", ph: "رقم واتسابك للرد (اختياري)", phPh: "مثلًا: 9665xxxxxxxx", n: "ملاحظة (اختياري)", nPh: "مثلًا: لا تتأخر، المفطح جاهز 😄", go: "سوّ الرابط", ready: "العزيمة جاهزة! ابعت الرابط", copy: "نسخ الرابط", wa: "واتساب", open: "جرّبها بنفسك" },
+    faq: [["وين تنحفظ العزيمة؟", "كل التفاصيل داخل الرابط نفسه، وما تنحفظ عندنا."], ["كيف يرد علي الضيف؟", "إذا كتبت رقم واتسابك، يطلع له زر «أبشر، جاي» أو «اعذرني» يرسل لك رسالة جاهزة."]] },
+  sadu: { slug: "ismak-bil-sadu", nav: "اسمك بالسدو", title: "اسمك بنقشة السدو: تصميم اسم بالنسيج البدوي التراثي مجانًا", h1: "اسمك بنقشة السدو",
+    desc: "اكتب اسمك ويطلع منسوجًا بنقشة السدو البدوية التراثية بألوانها الحمراء والسوداء والبيضاء، صورة بروفايل أو خلفية ليوم التأسيس واليوم الوطني. مجانًا.",
+    intro: "السدو نسيج الصحراء وذاكرة أهلها. اكتب اسمك، ويطلع منسوجًا بخيوط السدو بين نقوشه التقليدية: المثلثات والعيون والشطرنج.",
+    f: { n: "الاسم", nPh: "اكتب الاسم", s: "سطر صغير (اختياري)", sPh: "مثلًا: يوم التأسيس 2027", pal: "الألوان", pals: { classic: "أحمر تقليدي", night: "كحلي وذهبي", green: "أخضر", desert: "رملي" }, size: "المقاس", sizes: { sq: "مربع", poster: "طولي", story: "ستوري" }, save: "حفظ الصورة", share: "مشاركة", shareText: "اسمي بنقشة السدو، جرب اسمك:" },
+    faq: [["ما هو السدو؟", "نسيج بدوي تقليدي في الجزيرة العربية، تنسجه النساء من صوف الغنم وشعر الماعز بنقوش هندسية، ومسجل في قائمة اليونسكو للتراث غير المادي."], ["هل الاسم يطلع بالعربي فقط؟", "يطلع بأي لغة، لكن الخط الكوفي العربي أجمل في النسيج."]] },
+};
 const LTT = {
   ar: { hub: { slug: "adawat-al-lugha", nav: "أدوات اللغة العربية", title: "أدوات اللغة العربية بالذكاء الاصطناعي: إعراب، تشكيل، تدقيق إملائي، إعادة صياغة", h1: "أدوات اللغة العربية", desc: "أدوات مجانية بالذكاء الاصطناعي للطلاب والمعلمين والكتّاب: إعراب الجمل، تشكيل النصوص، التدقيق الإملائي والنحوي، إعادة الصياغة والتلخيص.", intro: "اكتب أو الصق النص، والذكاء الاصطناعي يعربه أو يشكّله أو يصحّحه أو يعيد صياغته خلال ثوانٍ." },
     l: { go: "ابدأ", wait: "عم يشتغل… (ثواني)", err: "صار خطأ أو الخدمة مشغولة، جرّب بعد شوي.", limit: "خلصت محاولات اليوم (30)، رجاع بكرة.", left: "باقي لك اليوم: {n}", copy: "نسخ", copied: "تم النسخ", fixes: "التصحيحات ({n})", noErr: "ما لقينا أخطاء، النص سليم.", ver: "الصيغة {n}", empty: "ما قدرنا نحلل النص، تأكد إنه جملة عربية.", ex: "جرّب:", voweled: "الجملة مشكولة كما قرأناها", disc: "النتيجة من الذكاء الاصطناعي وقد تحتوي أخطاء، فراجعها خصوصًا في الدراسة والامتحانات. النص لا يُحفظ عندنا.", styles: { simple: "بسيط", formal: "رسمي", literary: "أدبي", academic: "أكاديمي", short: "أقصر" } },
@@ -484,6 +503,7 @@ function linkFor(lk, key) {
   if (key === "ai") return `${invBase(lk)}${aiFor(lk).slug}.html${lk === "khaleeji" ? "?d=khaleeji" : ""}`;
   if (key === "vt") return `${invBase(lk)}${vtFor(lk).slug}.html`;
   if (key === "zk") return `${invBase(lk)}${zkFor(lk).slug}.html`;
+  if (key === "sh" || key === "az" || key === "sadu") return `${invBase(lk) === "/tr/" || invBase(lk) === "/en/" ? "/" : invBase(lk)}${GULF[key].slug}.html`;
   if (key === "lt") return `${invBase(lk)}${ltFor(lk).hub.slug}.html`;
   if (key === "calc") return `${invBase(lk)}${calcFor(lk).hub.slug}.html`;
   if (key.startsWith("sc:")) return `${invBase(lk)}${scFor(lk).pages[key.slice(3)].slug}.html`;
@@ -504,13 +524,13 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { sh: "feather", az: "env", sadu: "brush", lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ai", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
@@ -532,10 +552,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { sh: "sh", az: "az", sadu: "sadu", lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -552,7 +572,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -729,6 +749,51 @@ ${aiFillBtn(lk, "card")}
 </div></div></section>
 <section class="ivinfo"><h2>${esc(Vv.stepsH)}</h2><ol>${Vv.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><h2>${esc(Vv.faqH)}</h2>${Vv.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <script src="/assets/vid.js?v=${V_VID}" defer></script>` }));
+  }
+
+  // أدوات خليجية (صفحات عربية يستعملها الخليجي)
+  if (lk === "ar") {
+    const B = l.base, faqLd = (X) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: X.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+    const faqH = (X) => `<section class="ivinfo">${X.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>`;
+    const crumb = (X) => `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(X.nav)}</span></nav>`;
+    { const X = GULF.sh, u = `${B}${X.slug}.html`;
+      write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "sh", schema: faqLd(X), extra: `;window.__SH=${JSON.stringify({ l: X.l, ep: CFG.aiEndpoint || "", domain: CFG.domain })}`,
+        body: `${crumb(X)}<section class="aihero shero"><div class="aiglow" aria-hidden="true"></div><h1>${I.feather}<span>${esc(X.h1)}</span></h1><p>${esc(X.intro)}</p></section>
+<section class="aibox" data-sh>
+<label class="sky-f"><b>${esc(X.f.n)}</b><input name="n" maxlength="30" placeholder="${esc(X.f.nPh)}" autocomplete="off"></label>
+<p class="mk-l">${esc(X.f.occ)}</p><div class="aichips">${Object.entries(X.l.occ).map(([k, v], i) => `<button type="button" data-occ="${k}" aria-pressed="${!i}">${esc(v)}</button>`).join("")}</div>
+<label class="sky-f"><b>${esc(X.f.x)}</b><input name="x" maxlength="200" placeholder="${esc(X.f.xPh)}" autocomplete="off"></label>
+<button type="button" class="aigo" data-go>${I.spark}<span>${esc(X.f.go)}</span></button><p class="ai-left sh-left"></p><p class="ai-st sh-st" hidden></p>
+<div class="sh-out" aria-live="polite"></div><p class="ai-priv">${esc(X.f.note)}</p></section>${faqH(X)}${toolsHtml(lk, "sh")}
+<dialog class="aidlg" id="shdlg"><div class="aid-in"><canvas width="1080" height="1920"></canvas><div class="row"><button type="button" class="pri" data-save>حفظ الصورة</button><button type="button" data-share>مشاركة</button><button type="button" data-x>${esc(l.ui.close)}</button></div></div></dialog>
+<script src="/assets/sheila.js?v=${V_SH}" defer></script>` })); }
+    { const X = GULF.az, u = `${B}${X.slug}.html`, view = `${B}z.html`, data = `;window.__AZ=${JSON.stringify({ l: X.l, view, make: u })}`, js = `<script src="/assets/az.js?v=${V_AZ}" defer></script>`, F = X.f;
+      const fld = (n, lab, type = "text", ph = "") => `<label class="sky-f"><b>${esc(lab)}</b><input name="${n}" type="${type}"${ph ? ` placeholder="${esc(ph)}"` : ""} autocomplete="off"></label>`;
+      write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "az", schema: faqLd(X), extra: data,
+        body: `${crumb(X)}<section class="hero hgb"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
+<section class="sc-mk" data-az-make><p class="mk-l">${esc(F.type)}</p><div class="sc-types">${Object.entries(X.l.types).map(([k, v], i) => `<button type="button" data-az-type="${k}" aria-pressed="${!i}">${esc(v)}</button>`).join("")}</div>
+<div class="sc-two">${fld("h", F.h, "text", F.hPh)}${fld("g", F.g)}</div><div class="sc-two">${fld("d", F.d, "date")}${fld("tm", F.tm, "time")}</div>${fld("p", F.p, "text", F.pPh)}${fld("m", F.m, "url")}${fld("ph", F.ph, "tel", F.phPh)}${fld("n", F.n, "text", F.nPh)}
+<button type="button" class="sc-go" data-go>${I.env}<span>${esc(F.go)}</span></button>
+<div class="sc-out" hidden><p>${esc(F.ready)}</p><input readonly dir="ltr"><div class="sc-row"><a class="sc-wa" data-wa target="_blank" rel="noopener">${esc(F.wa)}</a><button type="button" data-copy>${esc(F.copy)}</button><a data-open target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;border:1.5px solid var(--night);border-radius:11px;text-decoration:none;color:var(--ink);font:600 14px var(--ui)">${esc(F.open)}</a></div></div></section>${faqH(X)}${toolsHtml(lk, "az")}${js}` }));
+      write(view, layout(lk, { url: view, title: `${X.h1} | ${l.name}`, desc: X.desc, noindex: true, extra: data,
+        body: `<section class="az-v" data-az-view><div class="az-scene" hidden>
+<svg class="az-svg" viewBox="0 0 320 300" aria-hidden="true"><defs><linearGradient id="azg" x1="0" x2="1"><stop offset="0" stop-color="#8A6420"/><stop offset=".45" stop-color="#F6DE97"/><stop offset="1" stop-color="#B8862A"/></linearGradient></defs>
+<g class="az-steam"><path d="M228 228c-6-10 6-14 0-24"/><path d="M237 226c-6-10 6-14 0-26"/><path d="M246 228c-6-10 6-14 0-24"/></g>
+<path class="az-stream" d="M236 151 C238 185 236 205 236 238"/>
+<g class="az-cup"><ellipse class="az-fill" cx="236" cy="240" rx="18" ry="3.2"/><path d="M215 238 L257 238 L250 262 Q236 268 222 262 Z" fill="#FBF4E2" stroke="#B8862A" stroke-width="2"/><path d="M219 246 L253 246" stroke="#B8862A" stroke-width="1.5"/></g>
+<g class="az-dallah" fill="url(#azg)" stroke="#6B4A14" stroke-width="2"><path d="M85 130 C55 132 56 200 84 206" fill="none" stroke-width="6" stroke="#B8862A"/><path d="M80 232 C68 200 74 170 95 150 C85 140 88 120 104 112 L121 112 C137 120 140 140 130 150 C151 170 157 200 145 232 Z"/><path d="M135 160 C165 150 180 122 200 100 L207 104 C189 130 173 162 141 176 Z"/><path d="M99 112 L104 92 L121 92 L126 112 Z"/><path d="M104 92 Q112.5 70 121 92 Z"/><circle cx="112.5" cy="68" r="4.5"/><rect x="76" y="230" width="73" height="8" rx="3"/></g></svg>
+<article class="az-card"></article></div>
+<p class="cbad" hidden>${esc(X.l.bad)} <a href="${u}">${esc(X.l.own)}</a></p></section>${js}` })); }
+    { const X = GULF.sadu, u = `${B}${X.slug}.html`, F = X.f;
+      write(u, layout(lk, { url: u, title: `${X.title} | ${l.name}`, desc: X.desc, active: "sadu", schema: faqLd(X), extra: `;window.__SADU=${JSON.stringify({ sample: "محمد", domain: CFG.domain, shareText: F.shareText })}`,
+        body: `${crumb(X)}<section class="hero hsadu"><h1>${esc(X.h1)}</h1><p>${esc(X.intro)}</p></section>
+<section class="sadu" data-sadu><label class="sky-f"><b>${esc(F.n)}</b><input name="n" maxlength="20" placeholder="${esc(F.nPh)}" autocomplete="off" dir="auto"></label>
+<div class="sky-stage"><canvas width="1080" height="1080"></canvas></div>
+<div class="kh-ctl"><div class="kh-row"><b>${esc(F.pal)}</b><div>${Object.entries(F.pals).map(([k, v], i) => `<button type="button" class="kh-opt" data-o="pal:${k}" aria-pressed="${!i}">${esc(v)}</button>`).join("")}</div></div>
+<div class="kh-row"><b>${esc(F.size)}</b><div>${Object.entries(F.sizes).map(([k, v], i) => `<button type="button" class="kh-opt" data-o="size:${k}" aria-pressed="${!i}">${esc(v)}</button>`).join("")}</div></div>
+<label class="kh-sub"><input name="s" maxlength="40" placeholder="${esc(F.sPh)}" autocomplete="off"></label></div>
+<div class="kh-act"><button type="button" data-save>${I.img || ""}${esc(F.save)}</button><button type="button" data-share>${esc(F.share)}</button></div></section>${faqH(X)}${toolsHtml(lk, "sadu")}
+<script src="/assets/sadu.js?v=${V_SADU}" defer></script>` })); }
   }
 
   // أدوات اللغة
@@ -1148,7 +1213,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

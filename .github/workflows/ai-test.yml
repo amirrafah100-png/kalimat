@@ -25,3 +25,4 @@ jobs:
           lt proof tr '{"mode":"proof","lang":"tr","text":"Yarinda okula gidicem ama sende gelirmisin"}'
           lt parse tr '{"mode":"parse","lang":"tr","text":"Ali dün akşam kitabı arkadaşına verdi."}'
           lt para en '{"mode":"para","lang":"en","style":"formal","text":"Reading every day improves your vocabulary."}'
+          echo "== sheila"; curl -s -m 60 -X POST $U/write -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"mode":"sheila","text":"شيلة زواج للعريس. الاسم: فهد. اسم أبوه سعد","dialect":"khaleeji"}' | head -c 2500; echo

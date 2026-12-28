@@ -16,3 +16,11 @@ jobs:
           curl -s -X POST $U/board/add -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"n\":\"CI\",\"m\":\"hello from CI\"}" | head -c 300; echo
           curl -s -X POST $U/board/get -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"key\":\"$KEY\"}" | head -c 300; echo
           for S in olive fig courtyard oak blossom night; do echo "== treebg $S"; curl -s -m 90 -X POST $U/treebg -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"s\":\"$S\"}" | head -c 120; echo; done
+          lt() { echo "== lang $1 $2"; curl -s -m 60 -w '  [%{time_total}s %{http_code}]' -X POST $U/lang -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "$3" | head -c 1500; echo; }
+          lt irab ar '{"mode":"irab","lang":"ar","text":"ذهب الطالب إلى المدرسة مبكرا"}'
+          lt irab ar '{"mode":"irab","lang":"ar","text":"إن العلم نور"}'
+          lt tashkeel ar '{"mode":"tashkeel","lang":"ar","text":"العلم في الصغر كالنقش على الحجر"}'
+          lt proof ar '{"mode":"proof","lang":"ar","text":"انشاء الله رح نلتقي بكره في المدرسه"}'
+          lt proof tr '{"mode":"proof","lang":"tr","text":"Yarinda okula gidicem ama sende gelirmisin"}'
+          lt parse tr '{"mode":"parse","lang":"tr","text":"Ali dün akşam kitabı arkadaşına verdi."}'
+          lt para en '{"mode":"para","lang":"en","style":"formal","text":"Reading every day improves your vocabulary."}'

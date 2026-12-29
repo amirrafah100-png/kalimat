@@ -1,0 +1,9 @@
+# تجهيز وطباعة خلفيات فانوس رمضان المحفوظة (للفحص)
+name: Lantern backgrounds check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for S in gold blue green red street table; do echo "IMG $S $(curl -s -m 120 -X POST https://kalimat.mohamad10235.workers.dev/lanbg -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"s\":\"$S\"}" | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d.get("image","") or d)')"; done

@@ -262,6 +262,29 @@ async function treeBg(req, env, h, ip) {
   return json({ image: img }, h);
 }
 
+// ---------- خلفيات فانوس رمضان الواقعية (تُرسم مرة وتُحفظ) ----------
+const LAN_BASE = "An ornate traditional Egyptian Ramadan fanous lantern made of hammered antique brass with intricate Islamic geometric filigree cut-outs, a real glowing candle flame inside casting patterned warm light, hanging from a brass chain";
+const LAN_BG = {
+  gold: `${LAN_BASE}, warm amber and honey colored glass panels, against a deep navy night sky with a thin crescent moon and soft golden bokeh lights`,
+  blue: `${LAN_BASE}, deep sapphire blue stained glass panels glowing, against a dark blue night sky with a thin crescent moon and soft bokeh lights`,
+  green: `${LAN_BASE}, emerald green stained glass panels glowing, against a dark night sky with a thin crescent moon and warm bokeh lights`,
+  red: `${LAN_BASE}, ruby red stained glass panels glowing, against a dark night sky with a thin crescent moon and warm bokeh lights`,
+  street: "A narrow old Cairo alley at night decorated for Ramadan, dozens of glowing colorful fanous lanterns and string lights hanging between old houses with wooden mashrabiya windows, one large ornate brass lantern in sharp focus in the center, warm magical bokeh",
+  table: "A single ornate brass Ramadan fanous lantern with colored glass glowing on a dark wooden table beside a bowl of dates, a traditional brass dallah coffee pot and small cups, prayer beads, dark moody background with soft golden bokeh, iftar atmosphere",
+};
+async function lanBg(req, env, h, ip) {
+  const b = await req.json().catch(() => ({}));
+  const s = LAN_BG[b.s] ? b.s : "gold", key = `lbg:${s}:v1`;
+  if (env.BOARDS) { const c = await env.BOARDS.get(key); if (c) return json({ image: c, cached: true }, h); }
+  if (limited(ip, "img")) return json({ error: "limit" }, h, 429);
+  let out;
+  try { out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: `${LAN_BG[s]}. Photorealistic, cinematic photography, shallow depth of field, ultra detailed, the lantern centered in the upper two thirds of the frame, the bottom third dark, calm and empty. No text, no letters, no watermark, no people.`, steps: 8 }); }
+  catch (e) { return json({ error: "img", detail: String(e && e.message || e).slice(0, 200) }, h, 502); }
+  const img = out && out.image; if (!img) return json({ error: "img" }, h, 502);
+  if (env.BOARDS) await env.BOARDS.put(key, img);
+  return json({ image: img }, h);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -275,6 +298,7 @@ export default {
     try {
       if (path.endsWith("/lang")) return await langTool(req, env, h, ip);
       if (path.endsWith("/treebg")) return await treeBg(req, env, h, ip);
+      if (path.endsWith("/lanbg")) return await lanBg(req, env, h, ip);
       const bm = path.match(/\/board\/(new|get|add|del)$/); if (bm) return await board(req, env, h, ip, bm[1]);
       const fm = path.match(/\/fq\/(new|get|play)$/); if (fm) return await friendQuiz(req, env, h, ip, fm[1]);
       const tm = path.match(/\/tc\/(new|get)$/); if (tm) return await capsule(req, env, h, ip, tm[1]);

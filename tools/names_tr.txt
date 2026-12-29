@@ -1,0 +1,167 @@
+Elif|elif|f|Arapça|0|Arap alfabesinin ilk harfi; ince, uzun ve düz anlamına gelir. Türkiye'de yıllardır en çok verilen kız isimlerinden biridir.
+Zeynep|zeynep|f|Arapça|0|Güzel görünüşlü, hoş kokulu bir ağaç. Hz. Muhammed'in kızının adıdır.
+Defne|defne|f|Rumca|0|Akdeniz'de yetişen, yaprakları güzel kokulu defne ağacı.
+Eylül|eylul|f|Arapça|0|Yılın dokuzuncu ayı. Sonbaharın başlangıcını simgeler.
+Ecrin|ecrin|f|Arapça|0|Ecirler, sevaplar, mükâfatlar. İyiliğin karşılığı olarak verilen ödül.
+Azra|azra|f|Arapça|0|Bakire, el değmemiş, saf ve temiz. Hz. Meryem'in sıfatlarından biridir.
+Nehir|nehir|f|Arapça|0|Denize ya da göle dökülen büyük akarsu. Bereketi ve canlılığı simgeler.
+Asel|asel|f|Arapça|0|Bal. Tatlılığı ve hoşluğu anlatır.
+Miray|miray|f|Türkçe|0|Ay gibi güzel ve parlak; ayın emiri olarak da yorumlanır.
+Ela|ela|f|Türkçe|0|Sarıyla kahverengi arası, yeşile çalan göz rengi.
+Zehra|zehra|f|Arapça|0|Çok beyaz, parlak ve aydınlık yüzlü. Hz. Fatıma'nın lakabıdır.
+Esila|esila|f|Arapça|0|Asil, soylu; sevgili ve yumuşak huylu olarak da yorumlanır.
+Yağmur|yagmur|f|Türkçe|0|Bulutlardan düşen su damlaları. Bereketi ve tazeliği simgeler.
+Ayşe|ayse|f|Arapça|0|Yaşayan, hayat dolu. Hz. Muhammed'in eşi Hz. Aişe'nin adıdır.
+Fatma|fatma|f|Arapça|0|Sütten kesilmiş çocuk. Hz. Muhammed'in kızı Hz. Fatıma'nın adıdır.
+Emine|emine|f|Arapça|0|Güvenilir, emin, kendisine güvenilen. Hz. Muhammed'in annesinin adıdır.
+Hatice|hatice|f|Arapça|0|Vaktinden önce doğan. Hz. Muhammed'in ilk eşi Hz. Hatice'nin adıdır.
+Meryem|meryem|f|İbranice|1|Hz. İsa'nın annesi Hz. Meryem'in adı; Allah'a adanmış, hizmet eden kadın anlamında yorumlanır.
+Büşra|busra|f|Arapça|2|Müjde, sevindirici haber.
+Merve|merve|f|Arapça|2|Mekke'de bulunan ve hac ile umrede sa'y yapılan tepenin adı.
+Esra|esra|f|Arapça|0|Gece yürüyüşü. Peygamberimizin İsra mucizesini hatırlatır.
+Kübra|kubra|f|Arapça|0|En büyük, en yüce.
+Sude|sude|f|Farsça|0|Tanrı'ya yalvaran, yakaran; huzurlu kişi olarak da yorumlanır.
+İrem|irem|f|Arapça|2|Cennet bahçesi; Kur'an'da geçen eski ve görkemli İrem şehri.
+Ceren|ceren|f|Türkçe|0|Ceylan, karaca. Zarafeti ve güzel gözleri anlatır.
+Damla|damla|f|Türkçe|0|Sıvının küçük, yuvarlak parçası; çiy damlası gibi saflığı anlatır.
+Derya|derya|f|Farsça|0|Deniz, okyanus. Bilgisi ve gönlü geniş kişi.
+Deniz|deniz|f|Türkçe|0|Geniş tuzlu su kütlesi. Hem kızlara hem erkeklere verilir.
+Ebru|ebru|f|Farsça|0|Kaş; su üzerine boyalarla yapılan geleneksel Türk sanatı.
+Gizem|gizem|f|Türkçe|0|Sır, anlaşılması güç olan, merak uyandıran.
+Hilal|hilal|f|Arapça|0|Yeni ay, ayın ince parlak hali.
+İpek|ipek|f|Türkçe|0|İpek böceğinin ürettiği yumuşak, parlak kumaş. Yumuşaklığı ve değeri anlatır.
+Melek|melek|f|Arapça|2|Allah'ın nurdan yarattığı varlık; iyi kalpli, güzel kimse.
+Melis|melis|f|Rumca|0|Bal arısı; çalışkan ve tatlı kişi.
+Nisa|nisa|f|Arapça|2|Kadınlar. Kur'an'da bir surenin adıdır.
+Nur|nur|f|Arapça|2|Işık, aydınlık, parlaklık.
+Öykü|oyku|f|Türkçe|0|Hikâye; yaşanmış ya da tasarlanmış olayları anlatan yazı.
+Pınar|pinar|f|Türkçe|0|Yerden kaynayan su, kaynak. Tazeliği ve bereketi simgeler.
+Rabia|rabia|f|Arapça|0|Dördüncü; ünlü veli Rabia el-Adeviyye'nin adıdır.
+Selin|selin|f|Türkçe|0|Sel gibi akan, coşkulu; ay anlamına gelen Selene ile de ilişkilendirilir.
+Sena|sena|f|Arapça|0|Övme, övgü; parlaklık ve yücelik.
+Sevgi|sevgi|f|Türkçe|0|İnsanı bir şeye ya da kimseye bağlayan güçlü duygu.
+Sıla|sila|f|Arapça|0|Kavuşma, ayrılıktan sonra yurda dönme; akrabayı ziyaret.
+Şeyma|seyma|f|Arapça|0|Beni olan, benli; Hz. Muhammed'in süt kardeşinin adı.
+Tuba|tuba|f|Arapça|0|Cennette bulunduğuna inanılan büyük ağaç; güzellik ve mutluluk.
+Tuğba|tugba|f|Arapça|0|Cennetteki Tuba ağacının bir başka söylenişi; güzellik ve mutluluk.
+Yaren|yaren|f|Farsça|0|Dost, arkadaş, sevgili.
+Yasemin|yasemin|f|Farsça|0|Beyaz ya da sarı çiçekli, güzel kokulu bir bitki.
+Zümra|zumra|f|Arapça|2|Topluluk, bölük. Kur'an'da bir surenin adıdır.
+Hiranur|hiranur|f|Arapça|0|Hira dağının nuru; Hira ve Nur isimlerinin birleşimi.
+Hira|hira|f|Arapça|0|Mekke'de Peygamberimize ilk vahyin geldiği mağaranın bulunduğu dağ.
+Asya|asya|f|Rumca|0|Dünyanın en büyük kıtası; doğu, güneşin doğduğu yer.
+Duru|duru|f|Türkçe|0|Berrak, saf, bulanık olmayan.
+Ada|ada|f|Türkçe|0|Dört yanı suyla çevrili kara parçası.
+Alya|alya|f|Arapça|0|Yüce, yüksek, ulu.
+Beren|beren|f|Türkçe|0|Güçlü, akıllı, cesur kadın.
+Cemre|cemre|f|Arapça|0|Şubat ayında havaya, suya ve toprağa düştüğüne inanılan sıcaklık; baharın habercisi.
+Dilara|dilara|f|Farsça|0|Gönül süsleyen, gönlü süsleyen sevgili.
+Ecem|ecem|f|Türkçe|0|Kraliçe, hükümdar eşi.
+Eda|eda|f|Arapça|0|Naz, cilve, davranıştaki incelik.
+Feyza|feyza|f|Arapça|0|Bolluk, bereket, feyiz.
+Gül|gul|f|Farsça|0|Güzel kokulu ve renkli çiçeklerin sembolü olan gül.
+Lina|lina|f|Arapça|2|Hurma ağacı; yumuşaklık ve incelik.
+Masal|masal|f|Türkçe|0|Olağanüstü olayları anlatan hikâye.
+Nisanur|nisanur|f|Arapça|0|Kadınların nuru; Nisa ve Nur isimlerinin birleşimi.
+Ahsen|ahsen|f|Arapça|0|En güzel, en iyi.
+Aleyna|aleyna|f|Arapça|0|Yüce, yüksek; ilahi ışık olarak da yorumlanır.
+Begüm|begum|f|Türkçe|0|Hanımefendi, prenses, soylu kadın.
+Buse|buse|f|Farsça|0|Öpücük.
+Ezgi|ezgi|f|Türkçe|0|Melodi, nağme, ahenkli ses.
+Gökçe|gokce|f|Türkçe|0|Gök renginde, mavi; güzel ve hoş.
+Hande|hande|f|Farsça|0|Gülen, güleç yüzlü.
+Kumsal|kumsal|f|Türkçe|0|Deniz kıyısındaki kumluk yer.
+Mina|mina|f|Farsça|0|Mavi renkli mine; Mekke yakınındaki kutsal yer.
+Neslihan|neslihan|f|Arapça|0|Hanların neslinden gelen, soylu kadın.
+Nilay|nilay|f|Türkçe|0|Nil nehri ve ay isimlerinin birleşimi; ay gibi güzel.
+Rüya|ruya|f|Arapça|0|Uykuda görülen düş; hayal.
+Selma|selma|f|Arapça|0|Sağlam, kusursuz, esen.
+Sümeyye|sumeyye|f|Arapça|0|İslam'ın ilk şehidi Hz. Sümeyye'nin adı.
+Şura|sura|f|Arapça|2|Danışma, istişare. Kur'an'da bir surenin adıdır.
+Yüsra|yusra|f|Arapça|2|Kolaylık, rahatlık.
+Zeren|zeren|f|Farsça|0|Ceylan.
+Medine|medine|f|Arapça|0|Şehir; Peygamberimizin hicret ettiği mübarek şehir.
+Beyza|beyza|f|Arapça|0|Çok beyaz, ak, temiz.
+Eslem|eslem|f|Arapça|0|En sağlam, en esen, kusursuz.
+Ravza|ravza|f|Arapça|0|Bahçe, çimenlik; Peygamberimizin kabri ile minberi arasındaki yer.
+Seda|seda|f|Arapça|0|Ses, yankı.
+Yusuf|yusuf|m|İbranice|1|"Allah artırsın" anlamına gelir. Güzelliğiyle bilinen Hz. Yusuf'un adıdır.
+Eymen|eymen|m|Arapça|2|Uğurlu, bereketli, sağdaki; Tur dağının sağ yanı.
+Ömer|omer|m|Arapça|0|Yaşayan, uzun ömürlü. İkinci halife Hz. Ömer'in adıdır.
+Mustafa|mustafa|m|Arapça|2|Seçilmiş, seçkin. Hz. Muhammed'in sıfatlarından biridir.
+Mehmet|mehmet|m|Arapça|1|Muhammed isminin Türkçe söylenişi; övülmüş, övgüye değer.
+Muhammed|muhammed|m|Arapça|1|Çok övülen, övülmeye layık. Peygamberimizin adıdır.
+Ahmet|ahmet|m|Arapça|1|Çok övülen, övgüye değer. Peygamberimizin adlarından biridir.
+Ali|ali|m|Arapça|0|Yüce, yüksek, ulu. Dördüncü halife Hz. Ali'nin adıdır.
+Kerem|kerem|m|Arapça|0|Cömertlik, iyilik, bağış.
+Emir|emir|m|Arapça|0|Buyruk; bey, yönetici, komutan.
+Miraç|mirac|m|Arapça|0|Merdiven; Peygamberimizin göğe yükselişi.
+Aras|aras|m|Türkçe|0|Doğu Anadolu'dan doğan nehrin adı; gür akan.
+Çınar|cinar|m|Türkçe|0|Uzun ömürlü, ulu ve gölgeli ağaç.
+Alparslan|alparslan|m|Türkçe|0|Aslan gibi yiğit, cesur. Büyük Selçuklu sultanının adıdır.
+Poyraz|poyraz|m|Rumca|0|Kuzeydoğudan esen soğuk ve sert rüzgâr.
+Göktuğ|goktug|m|Türkçe|0|Gök renkli tuğ; mavi sancaklı.
+Yiğit|yigit|m|Türkçe|0|Cesur, yürekli, kahraman genç.
+Mert|mert|m|Farsça|0|Sözünün eri, dürüst, yiğit.
+Burak|burak|m|Arapça|0|Peygamberimizi Miraç gecesinde taşıyan binek; şimşek gibi hızlı.
+Emre|emre|m|Türkçe|0|Âşık, dost, kardeş. Yunus Emre ile tanınır.
+Can|can|m|Farsça|0|Ruh, yaşam; sevgili, candan dost.
+Cem|cem|m|Farsça|0|Hükümdar; toplanma, bir araya gelme.
+Hakan|hakan|m|Türkçe|0|Hükümdar, imparator, kağanların kağanı.
+Murat|murat|m|Arapça|0|İstek, dilek, amaç.
+Oğuz|oguz|m|Türkçe|0|Türk boylarının atası Oğuz Kağan'ın adı; yiğit, saf.
+Ozan|ozan|m|Türkçe|0|Şiirler söyleyen halk şairi.
+Tolga|tolga|m|Türkçe|0|Savaşta giyilen miğfer.
+Uğur|ugur|m|Türkçe|0|Şans, talih; iyiliğe yorulan şey.
+Arda|arda|m|Türkçe|0|Balkanlarda bir nehir; ardıl, ardından gelen.
+Baran|baran|m|Farsça|0|Yağmur.
+Batuhan|batuhan|m|Türkçe|0|Güçlü, sağlam han; Altın Orda hükümdarı Batu Han'ın adı.
+Berat|berat|m|Arapça|0|Kurtuluş, temize çıkma; Berat Kandili.
+Berk|berk|m|Türkçe|0|Sağlam, güçlü, dayanıklı.
+Doruk|doruk|m|Türkçe|0|Zirve, en yüksek nokta.
+Efe|efe|m|Türkçe|0|Ege'de yiğit, cesur ve gözü pek kişi; ağabey.
+Ege|ege|m|Türkçe|0|Ege denizi ve bölgesi; büyük kardeş, ağabey.
+Emirhan|emirhan|m|Türkçe|0|Emir ve Han isimlerinin birleşimi; yönetici, hükümdar.
+Enes|enes|m|Arapça|0|Yakınlık, dostluk, cana yakınlık. Sahabe Hz. Enes'in adıdır.
+Furkan|furkan|m|Arapça|2|Doğruyu yanlıştan ayıran; Kur'an'ın adlarından biri.
+Hamza|hamza|m|Arapça|0|Aslan; güçlü. Peygamberimizin amcası Hz. Hamza'nın adıdır.
+Hüseyin|huseyin|m|Arapça|0|Güzel, iyi, hoş. Hz. Ali'nin oğlunun adıdır.
+İbrahim|ibrahim|m|İbranice|1|Milletlerin babası. Peygamberlerin atası Hz. İbrahim'in adıdır.
+İsmail|ismail|m|İbranice|1|"Allah işitti" anlamına gelir. Hz. İbrahim'in oğlu Hz. İsmail'in adıdır.
+Kaan|kaan|m|Türkçe|0|Hükümdar, kağan.
+Kağan|kagan|m|Türkçe|0|Eski Türklerde hükümdar.
+Metehan|metehan|m|Türkçe|0|Hun hükümdarı Mete Han'ın adı; cesur önder.
+Onur|onur|m|Fransızca|0|Haysiyet, şeref, saygınlık.
+Ramazan|ramazan|m|Arapça|2|Oruç tutulan mübarek ay; Kur'an'da adı geçen tek ay.
+Selim|selim|m|Arapça|2|Kusursuz, sağlam; yumuşak huylu, temiz kalpli.
+Talha|talha|m|Arapça|0|Muz ağacı ya da gölgeli bir ağaç. Sahabe Hz. Talha'nın adıdır.
+Taha|taha|m|Arapça|2|Kur'an'da bir surenin adı; Peygamberimizin isimlerinden biri olarak da anılır.
+Umut|umut|m|Türkçe|0|Bir şeyin gerçekleşmesini bekleme duygusu.
+Yasin|yasin|m|Arapça|2|Kur'an'ın kalbi sayılan Yasin suresinin adı.
+Yunus|yunus|m|İbranice|1|Güvercin. Balığın karnında kalan Hz. Yunus'un adıdır.
+Abdullah|abdullah|m|Arapça|2|Allah'ın kulu. Allah'ın en sevdiği isimlerden biridir.
+Halil|halil|m|Arapça|0|Samimi dost; Hz. İbrahim'in lakabı Halilullah'tan gelir.
+Hasan|hasan|m|Arapça|0|Güzel, iyi. Hz. Ali'nin büyük oğlunun adıdır.
+Osman|osman|m|Arapça|0|Üçüncü halife Hz. Osman'ın adı; Osmanlı Devleti'nin kurucusu Osman Gazi.
+Bilal|bilal|m|Arapça|0|Islaklık, serinlik. İslam'ın ilk müezzini Hz. Bilal'in adıdır.
+Eren|eren|m|Türkçe|0|Ermiş, Allah dostu; yiğit, olgun kişi.
+Barış|baris|m|Türkçe|0|Savaşın olmadığı huzur ortamı; uzlaşma.
+Görkem|gorkem|m|Türkçe|0|Gösteriş, ihtişam, parlaklık.
+Kuzey|kuzey|m|Türkçe|0|Dört ana yönden biri; kutup yıldızının yönü.
+Atlas|atlas|m|Rumca|0|Yunan mitolojisinde gökyüzünü taşıyan dev; dünya haritaları kitabı.
+Ayaz|ayaz|m|Türkçe|0|Açık havada esen kuru ve soğuk rüzgâr.
+Asaf|asaf|m|İbranice|0|Hz. Süleyman'ın akıllı ve bilge veziri; bilge, akıllı.
+Muhammet|muhammet|m|Arapça|1|Muhammed isminin farklı yazılışı; çok övülen.
+Mirza|mirza|m|Farsça|0|Emirzade; bey oğlu, şehzade.
+Kerim|kerim|m|Arapça|2|Cömert, iyiliksever; Allah'ın isimlerinden biri.
+Serkan|serkan|m|Türkçe|0|Önder, başkan; soylu kandan gelen.
+Volkan|volkan|m|Latince|0|Yanardağ; enerjik, hareketli.
+Kemal|kemal|m|Arapça|0|Olgunluk, erginlik, mükemmellik.
+Mahmut|mahmut|m|Arapça|2|Övülmüş, övgüye değer.
+Recep|recep|m|Arapça|0|Hicri takvimin yedinci ayı; üç ayların ilki.
+Süleyman|suleyman|m|İbranice|1|Barış ve esenlik içinde olan. Hz. Süleyman'ın adıdır.
+Yahya|yahya|m|Arapça|1|Yaşayan, diri. Hz. Yahya'nın adıdır.
+Zakir|zakir|m|Arapça|0|Allah'ı anan, zikreden.
+Nuh|nuh|m|İbranice|1|Huzur, dinlenme. Tufan ile bilinen Hz. Nuh'un adıdır.
+Davut|davut|m|İbranice|1|Sevgili. Hz. Davut'un adıdır.
+İlyas|ilyas|m|İbranice|1|"Benim Rabbim Allah'tır" anlamına gelir. Hz. İlyas'ın adıdır.

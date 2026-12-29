@@ -492,6 +492,25 @@ const FANCY = (() => {
   const mk = (A, a, ex = {}) => (s) => [...s].map((ch) => { if (ex[ch]) return ex[ch]; const c = ch.charCodeAt(0); if (c >= 65 && c <= 90) return String.fromCodePoint(A + c - 65); if (c >= 97 && c <= 122) return String.fromCodePoint(a + c - 97); return ch; }).join("");
   return [mk(0x1d4d0, 0x1d4ea), mk(0x1d56c, 0x1d586), mk(0x1d5d4, 0x1d5ee), mk(0x1d538, 0x1d552, { C: "ℂ", H: "ℍ", N: "ℕ", P: "ℙ", Q: "ℚ", R: "ℝ", Z: "ℤ" }), mk(0x1d670, 0x1d68a), mk(0x24b6, 0x24d0), (s) => [...s.toUpperCase()].map((ch) => /[A-Z]/.test(ch) ? String.fromCodePoint(0x1f130 + ch.charCodeAt(0) - 65) : ch).join(""), (s) => `꧁${s}꧂`, (s) => `★彡 ${s} 彡★`, (s) => `𓆩${mk(0x1d4d0, 0x1d4ea)(s)}𓆪`];
 })();
+// ===== معاني الأسماء =====
+const NMJ = JSON.parse(fs.readFileSync(SRC("content", "name-meanings.json"), "utf8"));
+const NMT = {
+  ar: { hub: "maani-al-asmaa", page: (n) => `maana-ism-${n.s}`, nav: "معاني الأسماء", title: "معاني الأسماء: معنى اسمك وأصله ودلعه وزخرفته ({c} اسم)", h1: "معاني الأسماء", desc: "ابحث عن معنى أي اسم: أصله، وهل ورد في القرآن، ودلعه، وكتابته بالإنجليزي، وزخرفته جاهزة للنسخ. أكثر من {c} اسم للأولاد والبنات.", intro: "اكتب الاسم أو اختره من القوائم، وتعرّف على معناه وأصله ودلعه وكتابته بالإنجليزي وزخرفته.",
+    ph: "اكتب الاسم…", none: "ما لقينا هالاسم، جرّب كتابة ثانية أو اختر من القوائم.", male: "أسماء أولاد ومعانيها", female: "أسماء بنات ومعانيها", quran: "أسماء وردت في القرآن الكريم",
+    t: { title: "معنى اسم {n}: أصله ودلعه وزخرفته و{n} بالإنجليزي", h1: "معنى اسم {n}", lead: "{n} اسم علم {gw}، {ow}، ومعناه: {m}.", desc: "معنى اسم {n}: {m}. تعرّف على أصل الاسم ودلع اسم {n} وكتابته بالإنجليزي وزخرفته جاهزة للنسخ.",
+      card: "بطاقة الاسم", meaning: "المعنى", origin: "الأصل", gender: "النوع", gm: "اسم ولد", gf: "اسم بنت", quran: "في القرآن", q1: "ورد اسمًا في القرآن الكريم", q2: "ورد لفظه في القرآن الكريم", en: "بالإنجليزي", dl: "دلع اسم {n}", dlTip: "اضغط على أي دلع لنسخه", zk: "زخرفة اسم {n}", zkEn: "اسم {n} مزخرف بالإنجليزي", copy: "نسخ", copied: "تم النسخ", moreZk: "زخارف أكثر لاسم {n}", enMore: "كل طرق كتابة {n} بالإنجليزي", sim: "أسماء قريبة من {n}", all: "كل معاني الأسماء",
+      oW: { "عربي": "عربي الأصل", "فارسي": "فارسي الأصل", "عبري": "عبري الأصل", "سرياني": "سرياني الأصل", "يوناني": "يوناني الأصل", "روسي": "روسي الأصل" },
+      faq: (n, x, en) => [[`ما معنى اسم ${n}؟`, `معنى اسم ${n}: ${x.m}.`], [`ما أصل اسم ${n}؟`, `اسم ${n} ${NMT.ar.t.oW[x.o] || x.o}، وهو اسم ${x.g === "m" ? "مذكر يُسمّى به الأولاد" : "مؤنث تُسمّى به البنات"}.`], ...(x.q ? [[`هل اسم ${n} مذكور في القرآن؟`, x.q === 1 ? `نعم، ورد اسم ${n} في القرآن الكريم.` : `ورد لفظ «${n}» في القرآن الكريم.`]] : []), [`ما هو دلع اسم ${n}؟`, `من أشهر أسماء الدلع لاسم ${n}: ${x.dl.join("، ")}.`], ...(en ? [[`كيف يُكتب اسم ${n} بالإنجليزي؟`, `يُكتب اسم ${n} بالإنجليزي غالبًا ${en[0]}${en[1].length ? `، ومن الطرق الأخرى: ${en[1].join("، ")}` : ""}.`]] : [])] } },
+  tr: { hub: "isim-anlamlari", page: (n) => `${n.s}-isminin-anlami`, nav: "İsim anlamları", title: "İsim Anlamları: Kız ve Erkek İsimleri ve Anlamları ({c} İsim)", h1: "İsim anlamları", desc: "{c} kız ve erkek isminin anlamı, kökeni ve Kur'an'da geçip geçmediği. İsmini ara, anlamını öğren, şekilli yazısını kopyala.", intro: "İsmi yaz ya da listeden seç; anlamını, kökenini ve şekilli yazılışını gör.",
+    ph: "İsim yaz…", none: "Bu isim listede yok, başka bir yazılış dene.", male: "Erkek isimleri ve anlamları", female: "Kız isimleri ve anlamları", quran: "Kur'an'da geçen isimler",
+    t: { title: "{n} İsminin Anlamı Nedir? {n} Ne Demek, Kökeni Nedir?", h1: "{n} isminin anlamı", lead: "{n}, {ow} bir {gw} ismidir. Anlamı: {m}", desc: "{n} isminin anlamı: {m} {n} isminin kökeni, Kur'an'da geçip geçmediği ve şekilli yazılışı.",
+      card: "İsim kartı", meaning: "Anlamı", origin: "Kökeni", gender: "Cinsiyet", gm: "Erkek ismi", gf: "Kız ismi", quran: "Kur'an'da", q1: "Kur'an'da isim olarak geçer", q2: "Kelime olarak Kur'an'da geçer", zkEn: "{n} şekilli yazı", copy: "Kopyala", copied: "Kopyalandı", moreZk: "{n} için daha fazla şekilli yazı", sim: "{n} ismine benzer isimler", all: "Tüm isim anlamları",
+      oW: { "Arapça": "Arapça kökenli", "Türkçe": "Türkçe kökenli", "Farsça": "Farsça kökenli", "İbranice": "İbranice kökenli", "Rumca": "Rumca kökenli", "Fransızca": "Fransızca kökenli", "Latince": "Latince kökenli" },
+      faq: (n, x) => [[`${n} isminin anlamı nedir?`, `${n} isminin anlamı: ${x.m}`], [`${n} isminin kökeni nedir?`, `${n}, ${NMT.tr.t.oW[x.o] || x.o} bir ${x.g === "m" ? "erkek" : "kız"} ismidir.`], ...(x.q ? [[`${n} ismi Kur'an'da geçiyor mu?`, x.q === 1 ? `Evet, ${n} ismi Kur'an'da geçer.` : `${n} kelimesi Kur'an'da geçer.`]] : [])] } },
+};
+const AR_NOJOIN = "اأإآدذرزوؤةىء ";
+const zkAr = (n) => { const k = (m) => [...n].map((c, i, a) => (i < a.length - 1 && !AR_NOJOIN.includes(c) && a[i + 1] !== " ") ? c + m : c).join(""); return [k("ـ"), k("ـ͜ـ"), k("ـ꯭"), k("ـۜ"), `꧁ ${n} ꧂`, `𓆩${n}𓆪`, `『${k("ـ")}』`, `★彡 ${n} 彡★`, `• ${k("ـ")} •`, `﴿ ${n} ﴾`]; };
+const V_NM = VER("names.js");
 // ===== أدوات للانتشار: مين بيعرفني، رسالة بتنفتح بموعد، فانوس رمضان =====
 const V_FQ = VER("fq.js"), V_TC = VER("tc.js"), V_LAN = VER("lantern.js"), V_NY = VER("ny.js");
 const FQT = {
@@ -711,6 +730,7 @@ function linkFor(lk, key) {
   if (key === "calc") return `${invBase(lk)}${calcFor(lk).hub.slug}.html`;
   if (key === "fq") return FQT[INV_HOST[lk]] ? `${invBase(lk)}${FQT[INV_HOST[lk]].slug}.html` : null;
   if (key === "tc") return TCT[INV_HOST[lk]] ? `${invBase(lk)}${TCT[INV_HOST[lk]].slug}.html` : null;
+  if (key === "nm") return NMT[INV_HOST[lk]] ? `${invBase(lk)}${NMT[INV_HOST[lk]].hub}.html` : null;
   if (key === "ny") return NYT[INV_HOST[lk]] ? `${invBase(lk)}${NYT[INV_HOST[lk]].slug}.html` : null;
   if (key === "lan") return LANT[INV_HOST[lk]] ? `${invBase(lk)}${LANT[INV_HOST[lk]].slug}.html` : null;
   if (key === "sal") return SAL[INV_HOST[lk]] ? `${invBase(lk)}${SAL[INV_HOST[lk]].hub.slug}.html` : null;
@@ -736,13 +756,13 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { ny: "spark", fq: "quiz", tc: "gift", lan: "moon", ims: "moon", sal: "moon", qb: "moon", dr: "spark", lat: "font", sh: "feather", az: "env", sadu: "brush", lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { nm: "font", ny: "spark", fq: "quiz", tc: "gift", lan: "moon", ims: "moon", sal: "moon", qb: "moon", dr: "spark", lat: "font", sh: "feather", az: "env", sadu: "brush", lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ny", "fq", "lan", "tc", "ims", "dr", "sal", "qb", "lat", "ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ny", "nm", "fq", "lan", "tc", "ims", "dr", "sal", "qb", "lat", "ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
   if (["ramadan", "firstramadan", "ramadanduas", "iftar", "qadr", "shaban"].includes(k)) return "ims";
   if (/^bio/.test(k)) return "zk";
@@ -765,10 +785,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { ny: "ny", fq: "fq", tc: "tc", lan: "lan", ims: "ims", sal: "sal", qb: "qb", dr: "dr", lat: "lat", sh: "sh", az: "az", sadu: "sadu", lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { nm: "nm", ny: "ny", fq: "fq", tc: "tc", lan: "lan", ims: "ims", sal: "sal", qb: "qb", dr: "dr", lat: "lat", sh: "sh", az: "az", sadu: "sadu", lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [...(NYT[INV_HOST[lk]] ? [["ny", NYT[INV_HOST[lk]].nav.replace("{y}", NY_Y)]] : []), ...(FQT[INV_HOST[lk]] ? [["fq", FQT[INV_HOST[lk]].nav], ["lan", LANT[INV_HOST[lk]].nav], ["tc", TCT[INV_HOST[lk]].nav]] : []), ...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ...(DRT[INV_HOST[lk]] ? [["dr", DRT[INV_HOST[lk]].nav]] : []), ...(SAL[INV_HOST[lk]] ? [["sal", SAL[INV_HOST[lk]].hub.nav], ["qb", SAL[INV_HOST[lk]].qhub.nav]] : []), ...(INV_HOST[lk] === "ar" ? [["lat", LAT.nav]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [...(NYT[INV_HOST[lk]] ? [["ny", NYT[INV_HOST[lk]].nav.replace("{y}", NY_Y)]] : []), ...(NMT[INV_HOST[lk]] ? [["nm", NMT[INV_HOST[lk]].nav]] : []), ...(FQT[INV_HOST[lk]] ? [["fq", FQT[INV_HOST[lk]].nav], ["lan", LANT[INV_HOST[lk]].nav], ["tc", TCT[INV_HOST[lk]].nav]] : []), ...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ...(DRT[INV_HOST[lk]] ? [["dr", DRT[INV_HOST[lk]].nav]] : []), ...(SAL[INV_HOST[lk]] ? [["sal", SAL[INV_HOST[lk]].hub.nav], ["qb", SAL[INV_HOST[lk]].qhub.nav]] : []), ...(INV_HOST[lk] === "ar" ? [["lat", LAT.nav]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -785,7 +805,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [...(NYT[INV_HOST[lk]] ? [["ny", NYT[INV_HOST[lk]].nav.replace("{y}", NY_Y)]] : []), ...(FQT[INV_HOST[lk]] ? [["fq", FQT[INV_HOST[lk]].nav], ["lan", LANT[INV_HOST[lk]].nav], ["tc", TCT[INV_HOST[lk]].nav]] : []), ...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ...(DRT[INV_HOST[lk]] ? [["dr", DRT[INV_HOST[lk]].nav]] : []), ...(SAL[INV_HOST[lk]] ? [["sal", SAL[INV_HOST[lk]].hub.nav], ["qb", SAL[INV_HOST[lk]].qhub.nav]] : []), ...(INV_HOST[lk] === "ar" ? [["lat", LAT.nav]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [...(NYT[INV_HOST[lk]] ? [["ny", NYT[INV_HOST[lk]].nav.replace("{y}", NY_Y)]] : []), ...(NMT[INV_HOST[lk]] ? [["nm", NMT[INV_HOST[lk]].nav]] : []), ...(FQT[INV_HOST[lk]] ? [["fq", FQT[INV_HOST[lk]].nav], ["lan", LANT[INV_HOST[lk]].nav], ["tc", TCT[INV_HOST[lk]].nav]] : []), ...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ...(DRT[INV_HOST[lk]] ? [["dr", DRT[INV_HOST[lk]].nav]] : []), ...(SAL[INV_HOST[lk]] ? [["sal", SAL[INV_HOST[lk]].hub.nav], ["qb", SAL[INV_HOST[lk]].qhub.nav]] : []), ...(INV_HOST[lk] === "ar" ? [["lat", LAT.nav]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -1519,6 +1539,41 @@ ${lk !== "tr" && sibs.length ? `<nav class="others"><h2>${esc(sub(S.others, { co
 <h2 class="dr-try">${esc(T.tryIt)}</h2>${tool("")}${symGrid(x)}${toolsHtml(lk, "dr")}${js}` }));
     }
   }
+  // معاني الأسماء (عربي + تركي)
+  if (NMT[lk]) {
+    const T = NMT[lk], t = T.t, B = l.base, D = NMJ[lk], hub = `${B}${T.hub}.html`, pu = (n) => `${B}${T.page(n)}.html`, js = `<script src="/assets/names.js?v=${V_NM}" defer></script>`;
+    const LAT_BY = lk === "ar" ? Object.fromEntries(LATIN.map((n) => [n.s, n])) : {};
+    const enOf = (n) => lk !== "ar" ? null : LAT_BY[n.s] ? [LAT_BY[n.s].main, LAT_BY[n.s].alts] : n.en ? [n.en, []] : null;
+    const faqLd = (faq) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, x]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: x } })) });
+    const crumbs = (last) => `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span>${last ? `<a href="${hub}">${esc(T.nav)}</a><span aria-hidden="true">/</span><span>${esc(last)}</span>` : `<span>${esc(T.nav)}</span>`}</nav>`;
+    const chip = (x) => `<button type="button" class="nm-c" data-copy="${esc(x)}">${esc(x)}</button>`;
+    const links = (arr) => `<div class="ims-cities">${arr.map((x) => `<a href="${pu(x)}">${esc(x.n)}</a>`).join("")}</div>`;
+    const sorted = (g) => D.filter((x) => x.g === g).sort((a, b) => a.n.localeCompare(b.n, lk));
+    const C = D.length, cs = (x) => x.replace("{c}", C);
+    const hubFaq = lk === "ar" ? [["كيف أعرف معنى اسمي؟", "اكتب اسمك في خانة البحث أعلى الصفحة، أو اختره من قائمة أسماء الأولاد أو البنات، لتفتح صفحة فيها معناه وأصله ودلعه وزخرفته."], ["هل المعاني مأخوذة من مصادر موثوقة؟", "اعتمدنا على معاجم اللغة العربية وما هو مشهور في كتب الأسماء، وذكرنا الخلاف في الأسماء غير العربية."]] : [["İsmimin anlamını nasıl öğrenirim?", "Sayfanın üstündeki arama kutusuna ismini yaz ya da kız ve erkek isimleri listesinden seç."], ["Anlamlar nereden alındı?", "Anlamlar sözlüklerde ve isim kaynaklarında yaygın olarak kabul edilen açıklamalara dayanır."]];
+    write(hub, layout(lk, { url: hub, title: `${cs(T.title)} | ${l.name}`, desc: cs(T.desc), active: "nm", schema: faqLd(hubFaq),
+      body: `${crumbs()}<section class="hero hcalc"><h1>${esc(T.h1)}</h1><p>${esc(T.intro)}</p></section>
+<section class="calc nm-find" data-nm><input type="search" placeholder="${esc(T.ph)}" autocomplete="off" enterkeyhint="search"><div class="nm-hits"></div><p class="calc-note" hidden>${esc(T.none)}</p></section>
+<section class="ims-all nm-all"><h2 class="ims-co">${esc(T.male)}</h2>${links(sorted("m"))}<h2 class="ims-co">${esc(T.female)}</h2>${links(sorted("f"))}<h2 class="ims-co">${esc(T.quran)}</h2>${links(D.filter((x) => x.q))}</section>
+<section class="ivinfo">${hubFaq.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join("")}</section>${toolsHtml(lk, "nm")}${js}` }));
+    D.forEach((x, i) => {
+      const url = pu(x), en = enOf(x), sub = (s) => s.replace(/\{n\}/g, x.n).replace("{m}", x.m).replace("{gw}", lk === "ar" ? (x.g === "m" ? "مذكر" : "مؤنث") : (x.g === "m" ? "erkek" : "kız")).replace("{ow}", t.oW[x.o] || x.o);
+      const faq = t.faq(x.n, x, en);
+      const sims = D.filter((y) => y !== x && y.g === x.g).map((y, j) => [y, (y.n[0] === x.n[0] ? 0 : 1000) + Math.abs(D.indexOf(y) - i)]).sort((a, b) => a[1] - b[1]).slice(0, 14).map((a) => a[0]);
+      const rows = [[t.meaning, x.m], [t.origin, t.oW[x.o] || x.o], [t.gender, x.g === "m" ? t.gm : t.gf], ...(x.q ? [[t.quran, x.q === 1 ? t.q1 : t.q2]] : []), ...(en ? [[t.en, en[0]]] : [])];
+      const latin = lk === "ar" ? (en ? en[0] : null) : x.n.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+      const latLink = lk === "ar" && LAT_BY[x.s] ? `${B}ism-${x.s}-bil-injilizi.html` : null;
+      write(url, layout(lk, { url, title: `${sub(t.title)} | ${l.name}`, desc: sub(t.desc).slice(0, 300), active: "nm", schema: faqLd(faq),
+        body: `${crumbs(x.n)}<section class="hero hcalc"><h1>${esc(sub(t.h1))}</h1><p>${esc(sub(t.lead))}</p></section>
+<section class="calc nm-card"><h2>${esc(t.card)}</h2><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd${a === t.en ? ' dir="ltr"' : ""}>${esc(b)}</dd></div>`).join("")}</dl></section>
+${lk === "ar" ? `<section class="calc"><h2>${esc(sub(t.dl))}</h2><div class="nm-chips">${x.dl.map(chip).join("")}</div><p class="calc-note">${esc(t.dlTip)}</p></section>` : ""}
+${lk === "ar" ? `<section class="calc"><h2>${esc(sub(t.zk))}</h2><div class="nm-chips nm-zk">${zkAr(x.n).map(chip).join("")}</div></section>` : ""}
+${latin ? `<section class="calc"><h2>${esc(sub(t.zkEn))}</h2><div class="lat-fancy">${FANCY.map((f) => { const v = f(latin); return `<button type="button" class="lat-f" data-copy="${esc(v)}"><span>${esc(v)}</span><small>${esc(t.copy)}</small></button>`; }).join("")}</div></section>` : ""}
+<div class="nm-more"><a class="spot" href="${linkFor(lk, "zk")}?n=${encodeURIComponent(x.n)}"><span class="ii">${I.font}</span><span class="st"><b>${esc(sub(t.moreZk))}</b><small>${esc(zkFor(lk).nav)}</small></span></a>${latLink ? `<a class="spot" href="${latLink}"><span class="ii">${I.globe}</span><span class="st"><b>${esc(sub(t.enMore))}</b><small>${esc(LAT.nav)}</small></span></a>` : ""}</div>
+<section class="ivinfo">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+<nav class="others"><h2>${esc(sub(t.sim))}</h2><div>${sims.map((y) => `<a href="${pu(y)}">${esc(y.n)}</a>`).join("")}</div><p><a href="${hub}">${esc(t.all)}</a></p></nav>${js}<script>window.__NMC=${JSON.stringify(t.copied)}</script>` }));
+    });
+  }
   // اسمك بالإنجليزي (عربي فقط)
   if (lk === "ar") {
     const T = LAT, B = l.base, hub = `${B}${T.slug}.html`, nUrl = (n) => `${B}ism-${n.s}-bil-injilizi.html`;
@@ -1538,7 +1593,7 @@ ${lk !== "tr" && sibs.length ? `<nav class="others"><h2>${esc(sub(S.others, { co
         body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${hub}">${esc(T.nav)}</a><span aria-hidden="true">/</span><span>${esc(n.ar)}</span></nav>
 <section class="hero hcalc"><h1>${esc(sub(T.name.h1))}</h1><p>${esc(sub(T.name.intro))}</p></section>
 <section class="calc lat-res"><div class="lat-main"><small>${esc(T.l.main)}</small><b dir="ltr">${esc(n.main)}</b><button type="button" class="lt-copy" data-copy="${esc(n.main)}">${esc(T.l.copy)}</button></div><p class="mk-l">${esc(T.l.alts)}</p><div class="lat-alts" dir="ltr">${n.alts.map((a) => `<button type="button" data-copy="${esc(a)}">${esc(a)}</button>`).join("")}</div><p class="calc-note">${esc(T.l.note)}</p></section>
-${fancy(n.main)}<a class="spot" data-k="zk" href="${linkFor(lk, "zk")}"><span class="ii">${I.font}</span><span class="st"><b>${esc(zkFor(lk).nav)}</b><small>${esc(n.ar)} · ${esc(n.main)}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>
+${fancy(n.main)}${NMJ.ar.some((y) => y.s === n.s) ? `<a class="spot" href="/${NMT.ar.page(n)}.html"><span class="ii">${I.spark}</span><span class="st"><b>معنى اسم ${esc(n.ar)}</b><small>أصله ودلعه وزخرفته</small></span></a>` : ""}<a class="spot" data-k="zk" href="${linkFor(lk, "zk")}"><span class="ii">${I.font}</span><span class="st"><b>${esc(zkFor(lk).nav)}</b><small>${esc(n.ar)} · ${esc(n.main)}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>
 <h2 class="dr-try">${esc(T.h1)}</h2>${tool}<nav class="others"><h2>${esc(n.g === "m" ? T.l.male : T.l.female)}</h2><div>${sibs.map((x) => `<a href="${nUrl(x)}">${esc(x.ar)}</a>`).join("")}</div></nav>${js}` }));
     }
   }
@@ -1672,7 +1727,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js", "pt.js", "imsak.js", "salah.js", "dream.js", "fq.js", "tc.js", "lantern.js", "ny.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js", "pt.js", "imsak.js", "salah.js", "dream.js", "fq.js", "tc.js", "lantern.js", "ny.js", "names.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

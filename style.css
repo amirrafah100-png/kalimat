@@ -959,3 +959,10 @@ html.noscroll{overflow:hidden}
 .ny-row{display:flex;gap:8px;align-items:stretch}.ny-row .fq-in{flex:1;min-width:0;margin:0}.ny-row .sc-go{width:auto;margin:0;padding:0 18px;white-space:nowrap}
 .ny-friend{margin:10px 0 0;font-weight:600;color:var(--ink)}.ny-fun{margin:10px 0 0;font-size:13px;color:var(--mute,#777);text-align:center}
 .lan-g [data-g=city] i{background:radial-gradient(circle at 35% 35%,#FFD67A,#FF9FB2 45%,#141B4A 75%)}.lan-g [data-g=snow] i{background:linear-gradient(135deg,#E8F1FF,#5B7DB8)}.lan-g [data-g=sky] i{background:linear-gradient(135deg,#C9A7FF,#141B4A)}
+/* معاني الأسماء */
+.nm-find input{width:100%;font:inherit;font-size:17px;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.nm-hits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.nm-hits a{padding:8px 14px;border-radius:999px;background:var(--accent,#c89b3c);color:#fff;font-weight:700;text-decoration:none}
+.nm-card dl{margin:0;display:grid;gap:0}.nm-card dl div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.nm-card dl div:last-child{border:0}
+.nm-card dt{color:var(--mute,#777);font-weight:600}.nm-card dd{margin:0;font-weight:600;line-height:1.7}
+.nm-chips{display:flex;flex-wrap:wrap;gap:8px}.nm-c{font:inherit;font-size:17px;padding:9px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.nm-c:active{transform:scale(.97)}
+.nm-zk .nm-c{font-size:19px}.nm-more{display:grid;gap:10px;margin:14px 0}

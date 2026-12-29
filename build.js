@@ -571,6 +571,15 @@ const POET_LANGS = ["ar", "khaleeji"]; // القسمين العربيين بيع
 const poetUrl = (slug) => `/${slug}.html`;
 const verseCount = POETRY.themes.reduce((n, t) => n + t.verses.length, 0);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// عدد العبارات في العنوان (يرفع نسبة النقر من نتائج البحث)
+const DUA_K = /^(dua|duas$|faraj|anxiety|jobint|children|spouse|sick|dead|parents|rizq|travel|exam|ramadanduas)/;
+function boostTitle(lk, k, t, n) {
+  if (n < 15 || /\(\d/.test(t)) return t;
+  const r = n >= 20 ? Math.floor(n / 10) * 10 : n;
+  const lab = lk === "tr" ? `${r}+ ${/Dua/i.test(t) && !/Mesaj/i.test(t) ? "Dua" : /Mesaj/i.test(t) ? "Mesaj" : /Bio|Biyografi/i.test(t) ? "Bio" : "Söz"}` : lk === "en" ? `${r}+ ${(() => { const w = /Wishes/i.test(t) ? "Wishes" : /Messages/i.test(t) ? "Messages" : /Bio/i.test(t) ? "Ideas" : "Quotes"; return t.split(":")[0].includes(w) ? "" : w; })()}`.trim() : `${r} ${DUA_K.test(k) ? "دعاء" : "عبارة"}`;
+  const i = t.indexOf(":");
+  return i > 0 ? `${t.slice(0, i)} (${lab})${t.slice(i)}` : `${t} (${lab})`;
+}
 const catUrl = (lk, key) => `${L[lk].base}${C[lk][key].slug}.html`;
 const pages = [];
 function write(rel, html) {
@@ -1517,10 +1526,10 @@ ${toolsHtml(lk, "poetry")}
 
   // صفحات المواضيع
   for (const k of cats) {
-    const c = C[lk][k], url = catUrl(lk, k);
+    const c = C[lk][k], url = catUrl(lk, k); c.quotes = [...new Set(c.quotes)];
     const others = cats.filter((x) => x !== k).map((x) => `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("");
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
-    write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
+    write(url, layout(lk, { url, title: `${boostTitle(lk, k, c.title, c.quotes.length)} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
 <section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}${dialAlt(lk, k)}${k === "ramadanduas" && (lk === "ar" || lk === "khaleeji") ? `<a class="dial-alt" href="/${RDAYS.hub.slug}.html">دعاء لكل يوم من أيام رمضان: من اليوم الأول إلى الثلاثين</a>` : ""}
 <section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i) + (i === 4 && c.quotes.length > 8 ? spotHtml(lk, k) : "")).join("")}</section>

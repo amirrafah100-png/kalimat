@@ -3,6 +3,7 @@
 // المحتوى: content/<lang>.json (المواضيع الأساسية) + content/<lang>-2.json (عبارات إضافية "more" ومواضيع جديدة "new")
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "site");
@@ -1205,7 +1206,21 @@ ${toolsHtml(lk, spotKey(k))}
 // 404، sitemap، robots، ads.txt، الأيقونة، والملفات الثابتة
 write("404.html", layout("ar", { url: "/404.html", title: `الصفحة غير موجودة | ${CFG.nameAr}`, desc: "", body: `<section class="intro"><h1>الصفحة غير موجودة</h1><p>الرابط قديم أو فيه خطأ. <a href="/">ارجع للرئيسية</a> واختر موضوعًا.</p></section>` }));
 pages.pop();
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// تاريخ آخر تعديل حقيقي لكل صفحة (يقارن مع نسخة الموقع المنشورة) + قائمة التغييرات لـ IndexNow
+const INDEXNOW_KEY = "107b3b6860bfc7744f83b5bff8df142a";
+const PREV = (() => { try { return JSON.parse(fs.readFileSync("prev-manifest.json", "utf8")); } catch { return {}; } })();
+const TODAY = new Date().toISOString().slice(0, 10), MAN = {}, CHANGED = [];
+for (const u of pages) {
+  const f = path.join(OUT, u.endsWith("/") ? u + "index.html" : u);
+  let h = ""; try { h = crypto.createHash("sha1").update(fs.readFileSync(f, "utf8").replace(/\?v=[0-9a-z]+/g, "")).digest("hex").slice(0, 12); } catch {}
+  const p = PREV[u]; MAN[u] = p && p[0] === h ? p : [h, TODAY];
+  if (!p || p[0] !== h) CHANGED.push(ORIGIN + u);
+}
+write("indexnow-manifest.json", JSON.stringify(MAN));
+write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+fs.writeFileSync("indexnow-changed.json", JSON.stringify({ host: new URL(ORIGIN).host, key: INDEXNOW_KEY, keyLocation: `${ORIGIN}/${INDEXNOW_KEY}.txt`, urlList: CHANGED.slice(0, 9000) }));
+console.log(`IndexNow: ${CHANGED.length} صفحة جديدة أو معدّلة`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${MAN[u][1]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 if (CFG.adsenseClient) write("ads.txt", `google.com, ${CFG.adsenseClient.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2942"/><stop offset="1" stop-color="#0E1322"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98321"/><stop offset=".45" stop-color="#E2AE3F"/><stop offset="1" stop-color="#F6D77B"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bg)"/><rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="#E2AE3F" stroke-opacity=".35" stroke-width="1"/><g transform="translate(9.68,102.99) scale(0.10704,-0.10704)"><path d="M307 503Q270 503 248.0 527.5Q226 552 226 594Q226 642 244.5 677.0Q263 712 293.5 744.0Q324 776 359 814L368 810Q346 784 328.0 765.0Q310 746 299.0 728.5Q288 711 288 689Q288 672 298.0 663.0Q308 654 322.5 648.5Q337 643 351.5 636.0Q366 629 376.0 616.0Q386 603 386 579Q386 544 364.0 523.5Q342 503 307 503ZM112 503Q75 503 53.0 527.5Q31 552 31 594Q31 642 49.5 677.0Q68 712 98.5 744.0Q129 776 164 814L173 810Q151 784 133.0 765.0Q115 746 104.0 728.5Q93 711 93 689Q93 672 103.0 663.0Q113 654 127.5 648.5Q142 643 156.5 636.0Q171 629 181.0 616.0Q191 603 191 579Q191 544 169.0 523.5Q147 503 112 503Z" fill="url(#gd)"/></g></svg>`);

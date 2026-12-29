@@ -135,16 +135,16 @@ const VID = { ar: ["فيديو", "جارٍ تجهيز الفيديو…", "مت�
 const vidFor = (lk) => VID[lk] || VID.ar;
 const UX = {
   ar: { tagline: "كلمات تليق بلحظاتك: عبارات وأدعية وشعر ودعوات وبطاقات، بأربع لغات.", menu: "القائمة", search: "بحث", close: "إغلاق", tools: "الأدوات", poetry: "الشعر والقصائد", langs: "اللغة", top: "للأعلى", popular: "الأكثر بحثًا:", want: "شو بدك اليوم؟", page: "قسم",
-    intents: [["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["lt", "أدوات اللغة العربية", "إعراب، تشكيل، تدقيق إملائي، إعادة صياغة"], ["calc", "حاسبات", "كم عمري، التاريخ الهجري، كم باقي على رمضان"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم أي شخص"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["gb", "بطاقة جماعية", "الكل بيكتب كلمة على بطاقة وحدة برابط"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
+    intents: [["ims", "إمساكية رمضان", "الإمساك والإفطار لمدينتك مع عدّاد مباشر"], ["ai", "اكتبلي بالذكاء الاصطناعي", "احكِ قصتك فيكتب لك رسالة أو ردًّا أو شعرًا"], ["lt", "أدوات اللغة العربية", "إعراب، تشكيل، تدقيق إملائي، إعادة صياغة"], ["calc", "حاسبات", "كم عمري، التاريخ الهجري، كم باقي على رمضان"], ["sc", "رسالة سرّية بالخدش", "مفاجأة برابط تنكشف بإصبعه: حمل، عيدية، طلب زواج"], ["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم أي شخص"], ["sky", "سماء ليلة ميلادك", "النجوم وشكل القمر ليلة ولادتك أو عرسك"], ["gb", "بطاقة جماعية", "الكل بيكتب كلمة على بطاقة وحدة برابط"], ["ft", "شجرة العائلة", "من الجد الكبير للأحفاد، للطباعة والمشاركة"], ["kh", "اسمك بالخط العربي", "لوحة فنية باسمك: مرآة، شمسة، نجمة"], ["vt", "قوالب فيديو", "صورك واسمك بفيديو متحرك للحالة"], ["inv", "دعوة إلكترونية", "زفاف، خطوبة، عيد ميلاد… برابط وعدّاد"], ["card", "بطاقة تهنئة باسم", "بطاقة متحركة ترسلها بالواتساب"], ["duas", "أدعية", "للمريض والميت والوالدين والرزق"], ["maker", "صمّم صورة", "اكتب عبارتك وحمّلها صورة أو فيديو"], ["poetry", "قصائد وشعر", "أجمل الأبيات بالتشكيل"], ["replies", "ردود جاهزة", "ردّ على التهاني والمديح"], ["zk", "زخرفة أسماء", "عربي وإنجليزي لببجي وانستا"]],
     chips: [["inv:wedding", "دعوة زفاف"], ["t:dead", "دعاء للميت"], ["t:isra", "الإسراء والمعراج"], ["t:ramadan", "تهنئة رمضان"], ["t:birthday", "عيد ميلاد"], ["t:love", "عبارات حب"], ["t:bio", "بايو انستا"], ["t:condolence", "تعزية"]] },
   tr: { tagline: "Anlarına yakışan sözler: mesajlar, dualar, şiirler, davetiyeler ve kartlar.", menu: "Menü", search: "Ara", close: "Kapat", tools: "Araçlar", poetry: "Şiir", langs: "Dil", top: "Yukarı", popular: "En çok arananlar:", want: "Ne yapmak istersin?", page: "Bölüm",
-    intents: [["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["lt", "Dil araçları", "Yazım denetimi, yeniden yazma, cümlenin ögeleri"], ["calc", "Hesaplamalar", "Yaş, hicri takvim, Ramazana kaç gün kaldı"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["gb", "Toplu tebrik kartı", "Herkes tek bağlantıda bir not yazsın"], ["ft", "Soy ağacı", "Dededen torunlara aile ağacı"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
+    intents: [["ims", "Ramazan imsakiyesi", "İl il iftar ve sahur saatleri, canlı sayaç"], ["ai", "Yapay zekâ bana yazsın", "Hikâyeni anlat; mesaj, cevap ya da şiir yazsın"], ["lt", "Dil araçları", "Yazım denetimi, yeniden yazma, cümlenin ögeleri"], ["calc", "Hesaplamalar", "Yaş, hicri takvim, Ramazana kaç gün kaldı"], ["sc", "Kazı kazan gizli mesaj", "Parmakla kazınınca açılan sürpriz bağlantı"], ["sky", "Doğduğun gecenin gökyüzü", "O geceki yıldızlar ve Ay'ın şekli"], ["gb", "Toplu tebrik kartı", "Herkes tek bağlantıda bir not yazsın"], ["ft", "Soy ağacı", "Dededen torunlara aile ağacı"], ["kh", "İsminle hat sanatı", "İsmin Arapça hatla tablo olsun"], ["vt", "Video şablonları", "Fotoğraflarınla hareketli durum videosu"], ["inv", "Dijital davetiye", "Düğün, nişan, kına, doğum günü… linkle"], ["card", "İsimli tebrik kartı", "WhatsApp'tan hareketli kart gönder"], ["t:kandil", "Kandil mesajları", "Miraç ve Berat Kandili için"], ["maker", "Resim yap", "Sözünü yaz, resim ya da video indir"], ["replies", "Hazır cevaplar", "Tebrik ve iltifatlara cevap"], ["quiz", "Kişilik testi", "Sonucu isminle resim olarak al"], ["zk", "Şekilli yazı", "PUBG ve Instagram için süslü nick"]],
     chips: [["t:isra", "Miraç Kandili"], ["t:kandil", "Kandil mesajları"], ["inv:wedding", "Düğün davetiyesi"], ["t:condolence", "Başsağlığı"], ["t:birthday", "Doğum günü"], ["t:ramadan", "Ramazan"], ["t:love", "Aşk sözleri"], ["t:bio", "Instagram bio"]] },
   en: { tagline: "Words for every moment: quotes, prayers, poems, invitations and cards.", menu: "Menu", search: "Search", close: "Close", tools: "Tools", poetry: "Poetry", langs: "Language", top: "Top", popular: "Popular:", want: "What do you need today?", page: "Section",
     intents: [["ai", "AI writes it for you", "Tell your story, get a message, reply or poem"], ["lt", "Writing tools", "Grammar checker, paraphraser, summarizer"], ["calc", "Calculators", "Age, Hijri dates, days until Ramadan"], ["sc", "Secret scratch message", "A surprise link they scratch to reveal"], ["sky", "Your birth night sky", "The real stars and moon the night you were born"], ["gb", "Group card", "Everyone signs one card by link"], ["ft", "Family tree maker", "From grandparents to grandkids"], ["kh", "Name in Arabic calligraphy", "Your name as calligraphy art"], ["vt", "Video templates", "Your photos in an animated status video"], ["inv", "Online invitation", "Wedding, birthday, engagement… by link"], ["card", "Greeting card", "Animated card sent on WhatsApp"], ["maker", "Image maker", "Turn any quote into an image or video"], ["replies", "Ready replies", "Answers to wishes and compliments"], ["quiz", "Personality quiz", "Get your result as an image"], ["t:love", "Love quotes", "Short and sweet"], ["zk", "Fancy text", "Cool fonts for bios and nicknames"]],
     chips: [["inv:wedding", "Wedding invitation"], ["t:birthday", "Birthday wishes"], ["t:love", "Love quotes"], ["t:ramadan", "Ramadan wishes"], ["t:bio", "Instagram bio"], ["t:morning", "Good morning"]] },
 };
-UX.khaleeji = { ...UX.ar, intents: [["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم العريس أو أي شخص"], ["az", "عزيمة برابط", "دلة تصب قهوة وموعد وموقع ورد بالواتساب"], ["sadu", "اسمك بالسدو", "اسمك منسوج بنقشة السدو التراثية"], ...UX.ar.intents], chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"], ["t:madh_men", "مدح رجال"], ["t:umrah", "تهنئة بالعمرة"], ["t:invtext", "صيغ دعوة زواج"], ["t:welcome", "ترحيب"], ["t:coffee", "عبارات قهوة"]] };
+UX.khaleeji = { ...UX.ar, intents: [["ims", "إمساكية رمضان", "الإمساك والإفطار لمدينتك مع عدّاد مباشر"], ["sh", "شيلة باسمك", "شيلة نبطية جديدة باسم العريس أو أي شخص"], ["az", "عزيمة برابط", "دلة تصب قهوة وموعد وموقع ورد بالواتساب"], ["sadu", "اسمك بالسدو", "اسمك منسوج بنقشة السدو التراثية"], ...UX.ar.intents], chips: [["t:founding", "يوم التأسيس"], ["t:short", "عبارات خليجية قصيرة"], ["t:ramadan", "تهنئة رمضان"], ["t:eid", "عيدكم مبارك"], ["t:bio", "بايو خليجي"], ["t:classy", "عبارات فخمة"], ["t:love", "عبارات حب"], ["t:nabati", "شعر نبطي"], ["t:thanks", "عبارات شكر"], ["t:madh_men", "مدح رجال"], ["t:umrah", "تهنئة بالعمرة"], ["t:invtext", "صيغ دعوة زواج"], ["t:welcome", "ترحيب"], ["t:coffee", "عبارات قهوة"]] };
 const AIPOEM = {
   ar: { slug: "iktibli-shier", nav: "اكتبلي شعر", link: "بدك شعر؟ اكتبلي شعر", title: "اكتبلي شعر بالذكاء الاصطناعي: اكتب لي شعر عن أمي وحبيبتي وصديقي مجانًا", h1: "اكتبلي شعر", desc: "اكتب لمن تريد الشعر وعن ماذا، ويكتب لك الذكاء الاصطناعي 3 قصائد قصيرة موزونة بالقافية: شعر عن الأم والأب والحبيبة والصديق والعيد والرثاء، بالفصحى والعامية، مجانًا.", intro: "قل لنا لمن تريد القصيدة وما المناسبة، واختر الطابع، فيكتب لك الذكاء الاصطناعي ثلاث قصائد قصيرة جديدة لم تُكتب من قبل، ثم يرسمها لوحة للحالة.",
     examples: ["شعر لأمي بعيد ميلادها، هي كل حياتي", "شعر غزل لزوجتي في ذكرى زواجنا العاشرة", "رثاء لأبي اللي توفى من سنة", "شعر عن صديق عمري اللي سافر", "شعر عن الغربة والحنين لحلب", "شعر تهنئة لأخي بتخرجه من الطب"],
@@ -349,6 +349,50 @@ const CALC = {
     yr: null },
 };
 const calcFor = (lk) => CALC[INV_HOST[lk]];
+// ===== إمساكية رمضان (مواقيت محسوبة فلكيًا وقت البناء) =====
+new Function(fs.readFileSync(SRC("assets", "pt.js"), "utf8"))();
+const V_PT = VER("pt.js"), V_IMS = VER("imsak.js");
+const IMS_CO = { sa: "السعودية", kw: "الكويت", ae: "الإمارات", qa: "قطر", bh: "البحرين", om: "عُمان", ye: "اليمن", eg: "مصر", sd: "السودان", jo: "الأردن", sy: "سوريا", lb: "لبنان", ps: "فلسطين", iq: "العراق", ma: "المغرب", dz: "الجزائر", tn: "تونس", ly: "ليبيا", tr: "تركيا" };
+// [slug, الاسم, عرض, طول, المنطقة الزمنية, طريقة الحساب, الدولة]
+const IMS_AR = [
+  ["riyadh", "الرياض", 24.7136, 46.6753, "Asia/Riyadh", "umm", "sa"], ["jeddah", "جدة", 21.4858, 39.1925, "Asia/Riyadh", "umm", "sa"], ["makkah", "مكة المكرمة", 21.4225, 39.8262, "Asia/Riyadh", "umm", "sa"], ["madinah", "المدينة المنورة", 24.4672, 39.6111, "Asia/Riyadh", "umm", "sa"], ["dammam", "الدمام", 26.4207, 50.0888, "Asia/Riyadh", "umm", "sa"], ["taif", "الطائف", 21.2703, 40.4158, "Asia/Riyadh", "umm", "sa"], ["abha", "أبها", 18.2164, 42.5053, "Asia/Riyadh", "umm", "sa"], ["buraidah", "بريدة", 26.326, 43.975, "Asia/Riyadh", "umm", "sa"], ["tabuk", "تبوك", 28.3835, 36.5662, "Asia/Riyadh", "umm", "sa"],
+  ["kuwait", "الكويت", 29.3759, 47.9774, "Asia/Kuwait", "kw", "kw"],
+  ["dubai", "دبي", 25.2048, 55.2708, "Asia/Dubai", "gulf", "ae"], ["abu-dhabi", "أبوظبي", 24.4539, 54.3773, "Asia/Dubai", "gulf", "ae"], ["sharjah", "الشارقة", 25.3463, 55.4209, "Asia/Dubai", "gulf", "ae"], ["al-ain", "العين", 24.2075, 55.7447, "Asia/Dubai", "gulf", "ae"],
+  ["doha", "الدوحة", 25.2854, 51.531, "Asia/Qatar", "qa", "qa"], ["manama", "المنامة", 26.2285, 50.586, "Asia/Bahrain", "qa", "bh"], ["muscat", "مسقط", 23.588, 58.3829, "Asia/Muscat", "jo", "om"], ["sanaa", "صنعاء", 15.3694, 44.191, "Asia/Aden", "umm", "ye"], ["aden", "عدن", 12.7855, 45.0187, "Asia/Aden", "umm", "ye"],
+  ["cairo", "القاهرة", 30.0444, 31.2357, "Africa/Cairo", "egypt", "eg"], ["alexandria", "الإسكندرية", 31.2001, 29.9187, "Africa/Cairo", "egypt", "eg"], ["khartoum", "الخرطوم", 15.5007, 32.5599, "Africa/Khartoum", "egypt", "sd"],
+  ["amman", "عمّان", 31.9539, 35.9106, "Asia/Amman", "jo", "jo"], ["damascus", "دمشق", 33.5138, 36.2765, "Asia/Damascus", "mwl", "sy"], ["aleppo", "حلب", 36.2021, 37.1343, "Asia/Damascus", "mwl", "sy"], ["homs", "حمص", 34.7324, 36.7137, "Asia/Damascus", "mwl", "sy"], ["idlib", "إدلب", 35.9306, 36.6339, "Asia/Damascus", "mwl", "sy"], ["beirut", "بيروت", 33.8938, 35.5018, "Asia/Beirut", "mwl", "lb"],
+  ["jerusalem", "القدس", 31.7683, 35.2137, "Asia/Hebron", "jo", "ps"], ["gaza", "غزة", 31.5017, 34.4668, "Asia/Gaza", "jo", "ps"], ["baghdad", "بغداد", 33.3152, 44.3661, "Asia/Baghdad", "mwl", "iq"], ["basra", "البصرة", 30.5085, 47.7804, "Asia/Baghdad", "mwl", "iq"], ["erbil", "أربيل", 36.1911, 44.0092, "Asia/Baghdad", "mwl", "iq"],
+  ["casablanca", "الدار البيضاء", 33.5731, -7.5898, "Africa/Casablanca", "ma", "ma"], ["rabat", "الرباط", 34.0209, -6.8416, "Africa/Casablanca", "ma", "ma"], ["algiers", "الجزائر العاصمة", 36.7538, 3.0588, "Africa/Algiers", "mwl", "dz"], ["tunis", "تونس العاصمة", 36.8065, 10.1815, "Africa/Tunis", "tn", "tn"], ["tripoli", "طرابلس", 32.8872, 13.1913, "Africa/Tripoli", "mwl", "ly"],
+  ["istanbul", "إسطنبول", 41.0082, 28.9784, "Europe/Istanbul", "tr", "tr"], ["gaziantep", "غازي عنتاب", 37.0662, 37.3833, "Europe/Istanbul", "tr", "tr"],
+];
+const IMS_TR = [
+  ["istanbul", "İstanbul", 41.0082, 28.9784], ["ankara", "Ankara", 39.9334, 32.8597], ["izmir", "İzmir", 38.4237, 27.1428], ["bursa", "Bursa", 40.1885, 29.061], ["antalya", "Antalya", 36.8969, 30.7133], ["konya", "Konya", 37.8746, 32.4932], ["adana", "Adana", 37.0, 35.3213], ["gaziantep", "Gaziantep", 37.0662, 37.3833], ["sanliurfa", "Şanlıurfa", 37.1591, 38.7969], ["kayseri", "Kayseri", 38.7312, 35.4787],
+  ["diyarbakir", "Diyarbakır", 37.9144, 40.2306], ["mersin", "Mersin", 36.8, 34.6333], ["hatay", "Hatay", 36.2023, 36.1613], ["kocaeli", "Kocaeli", 40.7654, 29.9408], ["samsun", "Samsun", 41.2867, 36.33], ["trabzon", "Trabzon", 41.0027, 39.7168], ["eskisehir", "Eskişehir", 39.7767, 30.5206], ["malatya", "Malatya", 38.3552, 38.3095], ["erzurum", "Erzurum", 39.9043, 41.2679], ["van", "Van", 38.5012, 43.373],
+  ["sakarya", "Sakarya", 40.7569, 30.3783], ["denizli", "Denizli", 37.7765, 29.0864], ["manisa", "Manisa", 38.6191, 27.4289], ["kahramanmaras", "Kahramanmaraş", 37.5753, 36.9228], ["mardin", "Mardin", 37.3212, 40.7245], ["tekirdag", "Tekirdağ", 40.978, 27.511], ["balikesir", "Balıkesir", 39.6484, 27.8826], ["elazig", "Elazığ", 38.681, 39.2264], ["sivas", "Sivas", 39.7477, 37.0179], ["batman", "Batman", 37.8812, 41.1351],
+].map(([s, n, la, lo]) => [s, n, la, lo, "Europe/Istanbul", "tr", "tr"]);
+const IMS = {
+  ar: { cities: IMS_AR, imsOff: (m) => (m === "tr" ? 0 : 10), slug: (s) => `imsakiyat-ramadan-${s}`, loc: "ar-u-nu-latn",
+    hub: { slug: "imsakiyat-ramadan", nav: "إمساكية رمضان", title: "إمساكية رمضان {gy} – {hy}: مواعيد الإمساك والإفطار في كل المدن", h1: "إمساكية رمضان {gy}", desc: "إمساكية رمضان {hy} لأكثر من 40 مدينة عربية: مواعيد الإمساك والسحور والإفطار وأوقات الصلاة لكل أيام الشهر، مع عدّاد مباشر لأذان المغرب حسب موقعك.", intro: "اختر مدينتك لترى جدول رمضان كاملًا من أول يوم لآخر يوم، أو اضغط «حسب موقعي» فنحسب لك مواقيت اليوم لمكانك بالضبط." },
+    city: { nav: "{c}", title: "إمساكية رمضان {gy} {c}: موعد الإفطار والسحور {hy}", h1: "إمساكية رمضان {gy} في {c}", desc: "مواعيد الإمساك والإفطار وأوقات الصلاة في {c} لكل أيام رمضان {hy}، مع عدّاد مباشر لأذان المغرب. أول يوم: الإمساك {im} والإفطار {mg}.",
+      intro: "يبدأ رمضان {hy} يوم {d}. في أول يوم يكون الإمساك في {c} الساعة {im} وأذان المغرب الساعة {mg}، أي أن الصيام نحو {fh}. وفي آخر يوم يؤذَّن المغرب الساعة {mg2} وتصبح مدة الصيام نحو {fh2}." },
+    th: ["اليوم", "التاريخ", "الإمساك", "الفجر", "الظهر", "العصر", "المغرب", "العشاء"], imsCol: true,
+    l: { toRam: "باقي على أول يوم رمضان", toIms: "باقي على الإمساك", toIft: "باقي على الإفطار", toSuhur: "باقي على إمساك الغد", done: "انتهى رمضان، تقبّل الله منا ومنكم 🌙", u: ["يوم", "ساعة", "دقيقة", "ثانية"], today: "اليوم", imsak: "الإمساك", fajr: "الفجر", maghrib: "الإفطار (المغرب)", geo: "حسب موقعي", geoWait: "جارٍ تحديد موقعك…", geoErr: "ما قدرنا نحدد موقعك. اسمح للمتصفح بالوصول للموقع أو اختر مدينتك من القائمة.", geoNote: "حسبنا المواقيت لموقعك الحالي بتوقيت جهازك." },
+    print: "اطبع الإمساكية", share: "أرسل الإمساكية", others: "مدن أخرى في {co}", all: "كل المدن", duaDay: "دعاء اليوم", related: "صفحات رمضان",
+    note: "المواقيت محسوبة فلكيًا لمركز المدينة بزاوية فجر {f}° وعشاء {i}، وقد تختلف دقيقة أو دقيقتين عن التقويم الرسمي أو أذان مسجدك، فاحتط لصيامك. {imn}قد تختلف بداية رمضان يومًا حسب إعلان رؤية الهلال في بلدك.",
+    imn: "الإمساك قبل الفجر بعشر دقائق للاحتياط، والصيام يبدأ فعليًا عند أذان الفجر. ", ishaMin: "{n} دقيقة بعد المغرب", dur: (h, m) => `${h} ${h >= 3 && h <= 10 ? "ساعات" : "ساعة"}${m ? ` و${m === 1 ? "دقيقة واحدة" : m === 2 ? "دقيقتان" : `${m} ${m <= 10 ? "دقائق" : "دقيقة"}`}` : ""}`,
+    faq: [["متى موعد الإفطار في {c} أول يوم رمضان {gy}؟", "أذان المغرب في {c} يوم {d} الساعة {mg} بالتوقيت المحلي."], ["متى الإمساك والسحور في {c} أول يوم رمضان؟", "الإمساك الساعة {im} وأذان الفجر الساعة {fj}، فاحرص أن تنهي سحورك قبل ذلك."], ["كم ساعة الصيام في {c} في رمضان {gy}؟", "نحو {fh} في أول يوم، وتزيد تدريجيًا حتى نحو {fh2} في آخر يوم (من أذان الفجر إلى أذان المغرب)."]] },
+  tr: { cities: IMS_TR, imsOff: () => 0, slug: (s) => `${s}-imsakiye`, loc: "tr",
+    hub: { slug: "ramazan-imsakiyesi", nav: "İmsakiye {gy}", title: "{gy} Ramazan İmsakiyesi: İl İl İftar ve Sahur Saatleri", h1: "{gy} Ramazan imsakiyesi", desc: "{gy} Ramazan imsakiyesi: 30 ilin iftar, sahur (imsak) ve namaz vakitleri, ayın her günü için tablo halinde. Akşam ezanına canlı geri sayım ve konumuna göre vakitler.", intro: "Şehrini seç, Ramazan'ın ilk gününden son gününe tüm tabloyu gör. Ya da «Konumuma göre»ye bas, bugünün vakitlerini tam bulunduğun yer için hesaplayalım." },
+    city: { nav: "{c}", title: "{c} İmsakiye {gy}: İftar ve Sahur Saatleri", h1: "{c} İmsakiye {gy}", desc: "{c} {gy} Ramazan imsakiyesi: her gün için imsak (sahur), iftar ve namaz vakitleri. İlk gün imsak {im}, iftar {mg}. Akşam ezanına canlı geri sayım.",
+      intro: "{hy} Ramazan'ı {d} günü başlıyor. İlk gün {c} için imsak {im}, iftar (akşam ezanı) {mg}; oruç yaklaşık {fh} sürüyor. Son gün iftar {mg2}, oruç süresi yaklaşık {fh2}." },
+    th: ["Gün", "Tarih", "İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"], imsCol: false,
+    l: { toRam: "Ramazan'ın ilk gününe kalan", toIms: "İmsaka kalan süre", toIft: "İftara kalan süre", toSuhur: "Yarınki imsaka kalan", done: "Ramazan sona erdi. Allah kabul etsin 🌙", u: ["gün", "saat", "dakika", "saniye"], today: "Bugün", imsak: "İmsak", fajr: "Sabah", maghrib: "İftar (akşam)", geo: "Konumuma göre", geoWait: "Konumun bulunuyor…", geoErr: "Konumun alınamadı. Tarayıcıya konum izni ver ya da listeden şehrini seç.", geoNote: "Vakitler şu anki konumuna ve cihazının saatine göre hesaplandı." },
+    print: "İmsakiyeyi yazdır", share: "İmsakiyeyi gönder", others: "Diğer iller", all: "Tüm iller", duaDay: "", related: "Ramazan sayfaları",
+    note: "Vakitler şehir merkezi için astronomik olarak hesaplanmış olup Diyanet'in temkin süreleri uygulanmıştır; resmî takvimle bir iki dakika fark olabilir. İlçeler için Diyanet takvimini esas alın.", imn: "", ishaMin: "", dur: (h, m) => `${h} saat${m ? ` ${m} dakika` : ""}`,
+    faq: [["{c} ilk iftar saat kaçta?", "{d} günü {c} için akşam ezanı (iftar) saat {mg}."], ["{c} ilk sahur saat kaçta bitiyor?", "İlk gün imsak vakti {im}; sahurun bu saatten önce bitirilmesi gerekir."], ["{c} oruç kaç saat sürüyor?", "İlk gün yaklaşık {fh}, Ramazan'ın son günü yaklaşık {fh2}."]] },
+};
+const RDJ = JSON.parse(fs.readFileSync(SRC("content", "ramadan-days.json"), "utf8"));
+const RDAYS = { hub: RDJ.hub, ord: RDJ.ord, days: RDJ.days, slug: (n) => `dua-alyawm-${n}-ramadan` };
 const GULF = {
   sh: { slug: "sheila-bismak", nav: "شيلة باسمك", title: "شيلة باسمك بالذكاء الاصطناعي: اكتب شيلة باسم العريس أو أي اسم مجانًا", h1: "شيلة باسمك",
     desc: "اكتب الاسم والمناسبة، ويكتب لك الذكاء الاصطناعي شيلة نبطية جديدة باسمه: شيلة باسم العريس، شيلة تخرج، شيلة مولود، شيلة مدح وترحيب. مع كرت جاهز للسناب.",
@@ -507,6 +551,7 @@ function linkFor(lk, key) {
   if (key === "sh" || key === "az" || key === "sadu") return `${invBase(lk) === "/tr/" || invBase(lk) === "/en/" ? "/" : invBase(lk)}${GULF[key].slug}.html`;
   if (key === "lt") return `${invBase(lk)}${ltFor(lk).hub.slug}.html`;
   if (key === "calc") return `${invBase(lk)}${calcFor(lk).hub.slug}.html`;
+  if (key === "ims") return IMS[INV_HOST[lk]] ? `${invBase(lk)}${IMS[INV_HOST[lk]].hub.slug}.html` : null;
   if (key.startsWith("sc:")) return `${invBase(lk)}${scFor(lk).pages[key.slice(3)].slug}.html`;
   if (key === "gb") return `${invBase(lk)}${gbFor(lk).slug}.html`;
   if (key === "ft") return `${invBase(lk)}${ftFor(lk).slug}.html`;
@@ -525,14 +570,15 @@ function linkFor(lk, key) {
   if (key.startsWith("t:")) { const k = key.slice(2); return C[lk][k] ? catUrl(lk, k) : null; }
   return null;
 }
-const ICO_FOR = { sh: "feather", az: "env", sadu: "brush", lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
+const ICO_FOR = { ims: "moon", sh: "feather", az: "env", sadu: "brush", lt: "pen", calc: "calc", gb: "chat", ft: "tree", sc: "gift", sky: "moon", kh: "brush", vt: "film", zk: "font", ai: "spark", inv: "env", card: "gift", duas: "hands", maker: "img", poetry: "feather", replies: "chat", quiz: "quiz", names: "feather" };
 const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key === "t:kandil" ? "hands" : "feather"];
 
 // أدوات الموقع داخل صفحات المحتوى (حتى يشوفها الزائر الجاي من جوجل)
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
-const TOOL_KEYS = ["ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
+const TOOL_KEYS = ["ims", "ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
 function spotKey(k) {
+  if (["ramadan", "firstramadan", "ramadanduas", "iftar", "qadr", "shaban"].includes(k)) return "ims";
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
   if (["mother", "father", "siblings", "friendship", "eid", "newyear", "ramadan"].includes(k)) return "card";
@@ -553,10 +599,10 @@ function toolsHtml(lk, skip) {
   const items = UX[lk].intents.filter(([x]) => TOOL_KEYS.includes(x) && x !== skip).map(([x, t, sub]) => { const u = linkFor(lk, x); return u ? `<a class="intent" data-k="${x}" href="${u}"><span class="ii">${icoFor(x)}</span><b>${esc(t)}</b><small>${esc(sub)}</small></a>` : ""; }).join("");
   return items ? `<section class="intents tools"><h2>${esc(toolsH(lk)[0])}</h2><div class="igrid">${items}</div></section>` : "";
 }
-const ACTIVE_OF = { sh: "sh", az: "az", sadu: "sadu", lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
+const ACTIVE_OF = { ims: "ims", sh: "sh", az: "az", sadu: "sadu", lt: "lt", calc: "calc", gb: "gb", ft: "ft", sc: "sc", sky: "sky", kh: "kh", vt: "vt", zk: "zk", ai: "ai", inv: "invite", card: "card", quiz: "quiz", maker: "maker", poetry: "poetry", replies: "replies", names: "names" };
 function menuHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
+  const tools = [...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.h1], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""], ["poetry", POETRY.hub.nav], ["names", NAMES[NAME_HOST[lk]] ? NAMES[NAME_HOST[lk]].hub.nav : ""]]
     .map(([k, t]) => { const u = linkFor(lk, k); return u && t ? `<a class="mt" href="${u}">${icoFor(k)}<span>${esc(t)}</span></a>` : ""; }).join("");
   const groups = GROUPS.map(([g, ks]) => { const list = ks.filter((k) => C[lk][k]); return list.length ? `<section><h3>${esc(l.ui.groups[g])}</h3><div class="mchips">${list.map((k) => `<a data-c="${k}" href="${catUrl(lk, k)}">${esc(C[lk][k].nav)}</a>`).join("")}</div></section>` : ""; }).join("");
   const poet = POET_LANGS.includes(lk) ? `<section><h3>${esc(U.poetry)}</h3><div class="mchips">${POETRY.themes.map((t) => `<a data-c="${t.color}" href="${poetUrl(t.slug)}">${esc(t.nav || t.h1)}</a>`).join("")}</div></section>` : "";
@@ -573,7 +619,7 @@ ${groups}${poet}
 function footerHtml(lk) {
   const l = L[lk], U = UX[lk], FU = funFor(lk);
   const col = (title, links) => links.length ? `<details class="f-col"><summary>${esc(title)}</summary><ul>${links.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul></details>` : "";
-  const tools = [["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
+  const tools = [...(IMS[INV_HOST[lk]] ? [["ims", IMS[INV_HOST[lk]].hub.nav.replace("{gy}", "").trim()]] : []), ["ai", aiFor(lk).h1], ["vt", vtFor(lk).nav], ...(INV_HOST[lk] === "ar" ? [["sh", GULF.sh.nav], ["az", GULF.az.nav], ["sadu", GULF.sadu.nav]] : []), ["lt", ltFor(lk).hub.nav], ["calc", calcFor(lk).hub.nav], ["sc", scFor(lk).pages.secret.nav], ["gb", gbFor(lk).nav], ["sky", skyFor(lk).nav], ["ft", ftFor(lk).nav], ["kh", khFor(lk).nav], ["zk", zkFor(lk).nav], ["inv", invFor(lk).hub.h1], ["card", FU.card.nav], ["maker", l.ui.mk.nav], ["quiz", FU.quiz.nav], ["replies", REPLIES[lk] ? REPLIES[lk].hub.nav : ""]].map(([k, t]) => [linkFor(lk, k), t]).filter(([u, t]) => u && t);
   const groups = GROUPS.map(([g, ks]) => col(l.ui.groups[g], ks.filter((k) => C[lk][k]).map((k) => [catUrl(lk, k), C[lk][k].nav]))).join("");
   const poet = POET_LANGS.includes(lk) ? col(U.poetry, POETRY.themes.map((t) => [poetUrl(t.slug), t.nav])) : "";
   const langs = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
@@ -840,7 +886,7 @@ ${T.styles ? `<div class="aichips">${Object.entries(Lx.styles).map(([k, v], i) =
     // المحور
     write(`${B}${X.hub.slug}.html`, layout(lk, { url: `${B}${X.hub.slug}.html`, title: `${X.hub.title} | ${l.name}`, desc: X.hub.desc, active: "calc",
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(X.hub.nav)}</span></nav>
-<section class="hero hcalc"><h1>${esc(X.hub.h1)}</h1><p>${esc(X.hub.intro)}</p></section><section class="intents">${cardsHtml(null)}</section>${yearLinks}${toolsHtml(lk, "calc")}` }));
+<section class="hero hcalc"><h1>${esc(X.hub.h1)}</h1><p>${esc(X.hub.intro)}</p></section><section class="intents">${cardsHtml(null)}</section>${IMS[lk] ? spotHtml(lk, "ramadan") : ""}${yearLinks}${toolsHtml(lk, "calc")}` }));
     const page = (P, inner, extraTop = "") => write(`${B}${P.slug}.html`, layout(lk, { url: `${B}${P.slug}.html`, title: `${P.title} | ${l.name}`, desc: P.desc, active: "calc", extra: data, schema: faqLd(P),
       body: `${crumb(P.nav)}<section class="hero hcalc"><h1>${esc(P.h1)}</h1><p>${esc(P.intro)}</p></section>${extraTop}${inner}${faqH(P)}<section class="intents"><h2>${esc(X.hub.h1)}</h2>${cardsHtml(P)}</section>${js}` }));
     const sel = (n, lab) => `<label class="sky-f"><b>${esc(lab)}</b><select name="${n}"></select></label>`;
@@ -852,7 +898,7 @@ ${T.styles ? `<div class="aichips">${Object.entries(Lx.styles).map(([k, v], i) =
       const ev = P0.ev.replace("{hy}", hy).replace("{gy}", gy);
       P.intro = k === "newyear" ? X.cdIntroNY.replace("{d}", grgLong(lk, tg)) : X.cdIntro.replace("{ev}", ev).replace("{d}", grgLong(lk, tg)).replace("{h}", hijLong(lk, tg));
       P.desc = `${P.intro} ${k === "newyear" ? "" : X.cdSight}`.trim();
-      page(P, `<section class="cd" data-cd="${k}"><div class="cd-box"></div><p class="cd-meta"><span>${esc(Lx.cdDate)}:</span> <b class="cd-date"></b><br><span class="cd-hdate"></span></p>${k === "newyear" ? "" : `<p class="calc-note">${esc(X.cdSight)}</p>`}</section>${rel(P0.t)}`);
+      page(P, `<section class="cd" data-cd="${k}"><div class="cd-box"></div><p class="cd-meta"><span>${esc(Lx.cdDate)}:</span> <b class="cd-date"></b><br><span class="cd-hdate"></span></p>${k === "newyear" ? "" : `<p class="calc-note">${esc(X.cdSight)}</p>`}</section>${k === "ramadan" && IMS[lk] ? spotHtml(lk, "ramadan") : ""}${rel(P0.t)}`);
     }
     // صفحات السنوات
     if (yrs) {
@@ -1152,6 +1198,80 @@ ${aiFillBtn(lk, "card")}
 <section class="quiz" data-quiz><div class="qz-stage"><h1>${esc(QZ.h1)}</h1><p>${esc(QZ.intro)}</p><label class="fld"><span>${esc(QZ.l.name)}</span><input data-qname maxlength="30" placeholder="${esc(QZ.l.namePh)}" autocomplete="off"></label><button type="button" class="mk-save" data-qstart>${I.quiz}<span>${esc(QZ.l.start)}</span></button></div></section>` }));
   }
 
+  // إمساكية رمضان
+  if (INV_HOST[lk] === lk && IMS[lk]) {
+    const M = IMS[lk], B = l.base, DAY = 864e5, nowMs = Date.now(), t0 = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+    let hy = toHij(t0).y; if (t0 >= fromHij(hy, 10, 1)) hy += 1;
+    const st = fromHij(hy, 9, 1), nD = Math.round((fromHij(hy, 10, 1) - st) / DAY), gy = new Date(st).getUTCFullYear();
+    const sub = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (o[k] != null ? o[k] : m));
+    const tzOff = (ms, tz) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(ms)).map((x) => [x.type, x.value])); return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(ms / 6e4) * 6e4; };
+    const hm = (ms, tz) => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: lk === "ar" ? "numeric" : "2-digit", minute: "2-digit", hourCycle: lk === "ar" ? "h12" : "h23" }).format(new Date(ms)).replace(/\s?[ap]m/i, "");
+    const hmTxt = (ms, tz) => lk === "ar" ? `${hm(ms, tz)} ${new Date(ms + tzOff(ms, tz)).getUTCHours() < 12 ? "صباحًا" : "مساءً"}` : hm(ms, tz);
+    const dDate = (ms) => new Intl.DateTimeFormat(M.loc, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(ms));
+    const dShort = (ms) => new Intl.DateTimeFormat(M.loc, { timeZone: "UTC", day: "numeric", month: lk === "ar" ? "long" : "short" }).format(new Date(ms));
+    const dur = (a, b) => { const m = Math.round((b - a) / 6e4); return M.dur(Math.floor(m / 60), m % 60); };
+    const table = (c) => {
+      const [, , lat, lng, tz, meth] = c, off = M.imsOff(meth);
+      return Array.from({ length: nD }, (_, i) => { const d = st + i * DAY, t = PT.times(d, lat, lng, meth, true); return { i, d, t, ims: t.fajr - off * 6e4, start: d - tzOff(d, tz) }; });
+    };
+    const crumbs = (name) => `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span>${name ? `<a href="${B}${M.hub.slug}.html">${esc(sub(M.hub.nav, { gy }))}</a><span aria-hidden="true">/</span><span>${esc(name)}</span>` : `<span>${esc(sub(M.hub.nav, { gy }))}</span>`}</nav>`;
+    const lv = (extra) => `;window.__IMS=${JSON.stringify({ l: M.l, ...extra })}`;
+    const scripts = (geo) => `${geo ? `<script src="/assets/pt.js?v=${V_PT}" defer></script>` : ""}<script src="/assets/imsak.js?v=${V_IMS}" defer></script>`;
+    const ramLinks = () => { const a = [["t:ramadanduas"], ["t:firstramadan"], ["t:iftar"], ["t:ramadan"]].map(([k]) => [linkFor(lk, k), (C[lk][k.slice(2)] || {}).nav]).filter(([u, n]) => u && n); const cd = CALC[lk] && CALC[lk].cd.ramadan; if (cd) a.unshift([`${B}${cd.slug}.html`, cd.nav]); if (lk === "ar") a.unshift([`${B}${RDAYS.hub.slug}.html`, RDAYS.hub.nav]); return a.length ? `<nav class="others"><h2>${esc(M.related)}</h2><div>${a.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join("")}</div></nav>` : ""; };
+    const byCo = {}; for (const c of M.cities) (byCo[c[6]] = byCo[c[6]] || []).push(c);
+    const cityGrid = (skip) => lk === "ar" ? Object.entries(byCo).map(([co, cs]) => `<h3 class="ims-co">${esc(IMS_CO[co])}</h3><div class="ims-cities">${cs.filter((c) => c !== skip).map((c) => `<a href="${B}${M.slug(c[0])}.html">${esc(c[1])}</a>`).join("")}</div>`).join("") : `<div class="ims-cities">${M.cities.filter((c) => c !== skip).map((c) => `<a href="${B}${M.slug(c[0])}.html">${esc(c[1])}</a>`).join("")}</div>`;
+    const live = `<section class="cd ims-live" data-ims-live><p class="ims-lbl"></p><div class="cd-box"></div><p class="cd-meta ims-today"></p></section>`;
+    // المحور
+    { const H = M.hub, url = `${B}${H.slug}.html`;
+      write(url, layout(lk, { url, title: `${sub(H.title, { gy, hy })} | ${l.name}`, desc: sub(H.desc, { gy, hy }), active: "ims", extra: lv({ geo: 1, loc: M.loc, ar: lk === "ar" }),
+        body: `${crumbs("")}<section class="hero hcalc"><h1>${esc(sub(H.h1, { gy, hy }))}</h1><p>${esc(H.intro)}</p></section>
+<section class="ims-geo"><button type="button" class="sc-go" data-geo>${I.moon}<span>${esc(M.l.geo)}</span></button></section>${live.replace("data-ims-live", "data-ims-live hidden")}
+<section class="ims-all"><h2>${esc(M.all)}</h2>${cityGrid(null)}</section>${ramLinks()}${toolsHtml(lk, "ims")}${scripts(true)}` })); }
+    // صفحات المدن
+    for (const c of M.cities) {
+      const [s, name, , , tz, meth, co] = c, rows = table(c), a = rows[0], z = rows[rows.length - 1], url = `${B}${M.slug(s)}.html`;
+      const v = { c: name, gy, hy, d: dDate(a.d), im: hmTxt(a.ims, tz), fj: hmTxt(a.t.fajr, tz), mg: hmTxt(a.t.maghrib, tz), mg2: hmTxt(z.t.maghrib, tz), fh: dur(a.t.fajr, a.t.maghrib), fh2: dur(z.t.fajr, z.t.maghrib) };
+      const P = { title: sub(M.city.title, v), h1: sub(M.city.h1, v), desc: sub(M.city.desc, v), intro: sub(M.city.intro, v), faq: M.faq.map(([q, x]) => [sub(q, v), sub(x, v)]) };
+      const m = PT.M[meth], note = sub(M.note, { f: m.f, i: typeof m.i === "number" ? `${m.i}°` : sub(M.ishaMin, { n: m.ir || m.i }), imn: M.imsOff(meth) ? M.imn : "" });
+      const cell = (ms) => `<td>${hm(ms, tz)}</td>`;
+      const tbl = `<div class="ims-tw"><table class="calc-t ims-t"><thead><tr>${M.th.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr data-day="${r.i}"${new Date(r.d).getUTCDay() === 5 ? ' class="fri"' : ""}><td>${lk === "ar" ? `<a href="${B}${RDAYS.slug(r.i + 1)}.html" title="${esc(M.duaDay)}">${r.i + 1}</a>` : r.i + 1}</td><td>${esc(dShort(r.d))}</td>${M.imsCol ? `<td class="ims-k">${hm(r.ims, tz)}</td>${cell(r.t.fajr)}` : `<td class="ims-k">${hm(r.t.fajr, tz)}${"</td>"}${cell(r.t.sunrise)}`}${cell(r.t.dhuhr)}${cell(r.t.asr)}<td class="ims-k">${hm(r.t.maghrib, tz)}</td>${cell(r.t.isha)}</tr>`).join("")}</tbody></table></div>`;
+      const sibs = M.cities.filter((x) => x[6] === co && x !== c);
+      const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: P.faq.map(([q, x]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: x } })) };
+      write(url, layout(lk, { url, title: `${P.title} | ${l.name}`, desc: P.desc, active: "ims", schema: faqLd, extra: lv({ r: rows.map((r) => [r.start, r.ims, r.t.maghrib]), loc: M.loc, tz, ar: lk === "ar" }),
+        body: `${crumbs(name)}<section class="hero hcalc"><h1>${esc(P.h1)}</h1><p>${esc(P.intro)}</p></section>${live}
+<div class="ims-acts"><button type="button" class="sc-go" data-print>${esc(M.print)}</button><button type="button" class="sc-go alt" data-share>${esc(M.share)}</button></div>
+<section class="calc ims">${tbl}<p class="calc-note">${esc(note)}</p></section>
+<section class="ivinfo">${P.faq.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join("")}</section>
+${lk === "ar" && sibs.length ? `<nav class="others"><h2>${esc(sub(M.others, { co: IMS_CO[co] }))}</h2><div>${sibs.map((x) => `<a href="${B}${M.slug(x[0])}.html">${esc(x[1])}</a>`).join("")}</div></nav>` : ""}
+<section class="ims-all"><h2>${esc(M.all)}</h2>${cityGrid(c)}</section>${ramLinks()}${scripts(false)}` }));
+    }
+  }
+
+  // أدعية أيام رمضان (عربي فقط)
+  if (lk === "ar") {
+    const R = RDAYS, B = l.base, DAY = 864e5, t0 = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate());
+    let hy = toHij(t0).y; if (t0 >= fromHij(hy, 10, 1)) hy += 1;
+    const st = fromHij(hy, 9, 1), hubUrl = `${B}${R.hub.slug}.html`;
+    const grid = (cur) => `<nav class="rd-grid" aria-label="${esc(R.hub.nav)}">${R.days.map((d, i) => i + 1 === cur ? `<span aria-current="page">${i + 1}</span>` : `<a href="${B}${R.slug(i + 1)}.html" title="${esc(`دعاء اليوم ${R.ord[i]} من رمضان`)}">${i + 1}</a>`).join("")}</nav>`;
+    const imsU = linkFor(lk, "ims"), extraLinks = () => { const a = [[imsU, IMS.ar.hub.nav], [linkFor(lk, "t:ramadanduas"), (C[lk].ramadanduas || {}).nav], [linkFor(lk, "t:qadr"), (C[lk].qadr || {}).nav], [linkFor(lk, "t:iftar"), (C[lk].iftar || {}).nav]].filter(([u, n]) => u && n); return `<nav class="others"><h2>صفحات رمضان</h2><div>${a.map(([u, n]) => `<a href="${u}">${esc(n)}</a>`).join("")}</div></nav>`; };
+    write(hubUrl, layout(lk, { url: hubUrl, title: `${R.hub.title.replace("{hy}", hy)} | ${l.name}`, desc: R.hub.desc, color: "ramadanduas", active: "ramadanduas", tash: true,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(R.hub.nav)}</span></nav>
+<section class="hero"><h1>${esc(R.hub.h1)}</h1><p>${esc(R.hub.intro)}</p><span class="nb">30 يومًا</span></section>
+<div class="rd-list">${R.days.map((d, i) => `<a class="rd-it" href="${B}${R.slug(i + 1)}.html"><b>${i + 1}</b><span><strong>دعاء اليوم ${esc(R.ord[i])}</strong><small>${esc(d.t)} · ${esc(grgLong("ar", st + i * DAY, true).replace(/\s\d{4}$/, ""))}</small></span></a>`).join("")}</div>
+${extraLinks()}${toolsHtml(lk, "vt")}` }));
+    R.days.forEach((d, i) => {
+      const n = i + 1, url = `${B}${R.slug(n)}.html`, h1 = `دعاء اليوم ${R.ord[i]} من رمضان`, date = grgLong("ar", st + i * DAY, true);
+      const intro = `${d.intro} يوافق هذا اليوم في رمضان ${hy} يوم ${date} حسب تقويم أم القرى.`;
+      const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${B}` }, { "@type": "ListItem", position: 2, name: R.hub.nav, item: `${ORIGIN}${hubUrl}` }, { "@type": "ListItem", position: 3, name: h1, item: `${ORIGIN}${url}` }] };
+      write(url, layout(lk, { url, title: `${h1} ${hy}: ${d.t} | ${l.name}`, desc: `${h1} مكتوب بالتشكيل: ${d.t}. ${d.duas[0].replace(/[\u064B-\u0652]/g, "").slice(0, 110).replace(/[،.]?\s*\S*$/, "")}…`, color: "ramadanduas", active: "ramadanduas", tash: true, schema: crumbs,
+        body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span><a href="${hubUrl}">${esc(R.hub.nav)}</a><span aria-hidden="true">/</span><span>اليوم ${n}</span></nav>
+<section class="hero"><h1>${esc(h1)}</h1><p>${esc(intro)}</p><span class="nb">${esc(d.t)}</span></section>
+<section class="list">${d.duas.map((q, j) => `<figure class="q" id="d${n}-${j + 1}"><blockquote>${esc(q)}</blockquote>${acts(l)}</figure>${j === 3 && imsU ? `<a class="spot" data-k="ims" href="${imsU}"><span class="ii">${I.moon}</span><span class="st"><b>${esc(IMS.ar.hub.nav)}</b><small>موعد الإمساك والإفطار في مدينتك مع عدّاد مباشر</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>` : ""}`).join("")}</section>
+<nav class="sibs rd-pn">${n > 1 ? `<a href="${B}${R.slug(n - 1)}.html">← دعاء اليوم ${esc(R.ord[n - 2])}</a>` : ""}${n < 30 ? `<a href="${B}${R.slug(n + 1)}.html">دعاء اليوم ${esc(R.ord[n])} →</a>` : ""}</nav>
+<section class="intents"><h2>${esc(R.hub.h1)}</h2>${grid(n)}</section>${extraLinks()}${toolsHtml(lk, "vt")}` }));
+    });
+  }
+
   // صانع البطاقات
   { const m = l.ui.mk, url = `${l.base}maker.html`;
     const cols = ["love", "mother", "ramadan", "eid", "birthday", "night", "morning", "wedding", "friendship", "long"];
@@ -1192,7 +1312,7 @@ ${toolsHtml(lk, "poetry")}
     const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: l.name, item: `${ORIGIN}${l.base}` }, { "@type": "ListItem", position: 2, name: c.h1, item: `${ORIGIN}${url}` }] };
     write(url, layout(lk, { url, title: `${c.title} | ${l.name}`, desc: c.desc, color: c.color, active: k, tash: lk === "ar" && TASH_ON.has(k), alts: l.hreflang ? altsFor(k) : null, schema: crumbs,
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(c.nav)}</span></nav>
-<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}${dialAlt(lk, k)}
+<section class="hero"><h1>${esc(c.h1)}</h1><p>${esc(c.intro)}</p><span class="nb">${l.ui.count(c.quotes.length)}</span></section>${sibsOf(lk, k)}${dialAlt(lk, k)}${k === "ramadanduas" && (lk === "ar" || lk === "khaleeji") ? `<a class="dial-alt" href="/${RDAYS.hub.slug}.html">دعاء لكل يوم من أيام رمضان: من اليوم الأول إلى الثلاثين</a>` : ""}
 <section class="list">${c.quotes.map((q, i) => quoteHtml(lk, k, q, i) + (i === 4 && c.quotes.length > 8 ? spotHtml(lk, k) : "")).join("")}</section>
 ${toolsHtml(lk, spotKey(k))}
 <nav class="others" aria-label="${l.ui.more}"><h2>${l.ui.more}</h2><div>${others}</div></nav>` }));
@@ -1229,7 +1349,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js", "pt.js", "imsak.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

@@ -27,10 +27,10 @@ const GROUPS = [
   ["daily", ["morning", "night", "welcome", "motivation"]],
   ["people", ["love", "mother", "father", "madh_parents", "siblings", "friendship", "madh_friends"]],
   ["moments", ["wedding", "newborn", "birthday", "graduation", "sad"]],
-  ["duas", ["duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
+  ["duas", ["duas", "dua_quran", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]],
   ["featured", ["poems", "nabati", "long", "proverbs"]],
 ];
-const TASH_ON = new Set(["ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
+const TASH_ON = new Set(["dua_quran", "ramadanduas", "iftar", "isra", "shaban", "firstramadan", "qadr", "duas", "faraj", "anxiety", "jobint", "children", "spouse", "dua_ghurba", "dua_pregnancy", "dua_debt", "dua_surgery", "dua_marriage", "sick", "dead", "condolence", "parents", "rizq", "travel", "exam"]);
 const ORDER = GROUPS.flatMap(([, ks]) => ks);
 
 // ألوان كل موضوع: [غامق، أغمق، فاتح للتمييز]

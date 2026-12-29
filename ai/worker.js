@@ -131,7 +131,7 @@ async function langTool(req, env, h, ip) {
   const task = langTask(b.mode, text, lang, b.style); if (!task) return json({ error: "mode" }, h, 400);
   const [schema, temp, prompt] = task;
   const body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: temp, maxOutputTokens: 4000, responseMimeType: "application/json", responseSchema: schema } };
-  const models = [...new Set([env.GEMINI_LANG_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash"].filter(Boolean))];
+  const models = [...new Set([b.mode === "dream" ? "gemini-3.5-flash" : null, env.GEMINI_LANG_MODEL, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3.8-flash"].filter(Boolean))];
   const tried = [];
   for (const [k, m] of models.slice(0, 4).entries()) {
     const r = await gemini(env, m, body, k === 0 ? 20000 : 11000);

@@ -511,6 +511,11 @@ const NMT = {
 const AR_NOJOIN = "اأإآدذرزوؤةىء ";
 const zkAr = (n) => { const k = (m) => [...n].map((c, i, a) => (i < a.length - 1 && !AR_NOJOIN.includes(c) && a[i + 1] !== " ") ? c + m : c).join(""); return [k("ـ"), k("ـ͜ـ"), k("ـ꯭"), k("ـۜ"), `꧁ ${n} ꧂`, `𓆩${n}𓆪`, `『${k("ـ")}』`, `★彡 ${n} 彡★`, `• ${k("ـ")} •`, `﴿ ${n} ﴾`]; };
 const V_NM = VER("names.js");
+// ===== ادعم الموقع =====
+const SUP = { usdt: "TM8e4hF2zVHsB2JxE6e4HcP6YpQ6j1nhsW", sham: "5dc539ffbf0ec2931721f1b3ed52ba40",
+  ar: { slug: "idaam-al-mawqi", nav: "ادعم الموقع", title: "ادعم موقع كلمات", h1: "ادعم الموقع", intro: "كلمات موقع مجاني وبدون تسجيل، ونضيف له عبارات وأدوات جديدة كل أسبوع. إذا أعجبك الموقع وحابب تساعدنا نستمر، فدعمك مهما كان صغيرًا بيفرق معنا كتير. وإذا ما بتقدر، فمشاركة الموقع مع أصحابك دعم كمان ❤️", sham: "شام كاش (من سوريا)", shamH: "افتح تطبيق شام كاش ← تحويل، وامسح الكود أو انسخ رقم الحساب.", usdt: "USDT أو TRX (من أي دولة)", usdtH: "الشبكة: Tron (TRC20) فقط. لا ترسل من شبكة ثانية لأن المبلغ بيضيع.", net: "الشبكة", copy: "نسخ", copied: "تم النسخ", thanks: "شكرًا من القلب لكل من يدعم ولو بكلمة أو مشاركة 🌷" },
+  tr: { slug: "destek-ol", nav: "Bize destek ol", title: "SözKalimat'a Destek Ol", h1: "Bize destek ol", intro: "SözKalimat ücretsiz ve üyeliksiz bir site; her hafta yeni sözler ve araçlar ekliyoruz. Siteyi seviyorsan ve devam etmemize yardım etmek istersen, küçük bir destek bile çok şey değiştirir. Siteyi arkadaşlarınla paylaşmak da bir destek ❤️", sham: "Sham Cash (Suriye'den)", shamH: "Sham Cash uygulamasında Gönder'e bas, kodu okut ya da hesap numarasını kopyala.", usdt: "USDT veya TRX (her ülkeden)", usdtH: "Ağ: sadece Tron (TRC20). Başka ağdan gönderme, para kaybolur.", net: "Ağ", copy: "Kopyala", copied: "Kopyalandı", thanks: "Bir paylaşımla bile destek olan herkese içten teşekkürler 🌷" },
+  en: { slug: "support-us", nav: "Support us", title: "Support SözKalimat", h1: "Support us", intro: "SözKalimat is free with no sign-up, and we add new quotes and tools every week. If you enjoy the site and want to help us keep going, even a small tip makes a real difference. Sharing the site with friends helps too ❤️", sham: "Sham Cash (from Syria)", shamH: "Open the Sham Cash app, tap Send, then scan the code or copy the account number.", usdt: "USDT or TRX (from any country)", usdtH: "Network: Tron (TRC20) only. Sending on any other network will lose the funds.", net: "Network", copy: "Copy", copied: "Copied", thanks: "Heartfelt thanks to everyone who supports us, even with a share 🌷" } };
 // ===== أدوات للانتشار: مين بيعرفني، رسالة بتنفتح بموعد، فانوس رمضان =====
 const V_FQ = VER("fq.js"), V_TC = VER("tc.js"), V_LAN = VER("lantern.js"), V_NY = VER("ny.js");
 const FQT = {
@@ -812,7 +817,7 @@ function footerHtml(lk) {
   return `<footer class="foot"><div class="wrap">
 <div class="f-top"><div class="f-brand"><a class="mark fm" href="${l.base}"><img class="logo" src="/favicon.svg?v=${V_ICO}" width="34" height="34" alt=""><span>${esc(l.name)}</span></a><p>${esc(U.tagline)}</p><nav class="f-langs" aria-label="${esc(U.langs)}">${langs}</nav></div>
 <div class="f-cols">${col(U.tools, tools)}${groups}${poet}</div></div>
-<div class="f-bot"><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)} · sozkalimat.com</p></div>
+<div class="f-bot"><nav class="fl">${["about", "privacy", "terms", "contact"].map((k) => `<a href="${legalUrl(lk, k)}">${l.ui[k]}</a>`).join("")}${SUP[INV_HOST[lk]] ? `<a href="${L[INV_HOST[lk]].base}${SUP[INV_HOST[lk]].slug}.html">${esc(SUP[INV_HOST[lk]].nav)} ❤️</a>` : ""}</nav><p>© ${new Date().getFullYear()} ${esc(l.name)} · sozkalimat.com</p></div>
 </div></footer>`;
 }
 
@@ -1539,6 +1544,14 @@ ${lk !== "tr" && sibs.length ? `<nav class="others"><h2>${esc(sub(S.others, { co
 <h2 class="dr-try">${esc(T.tryIt)}</h2>${tool("")}${symGrid(x)}${toolsHtml(lk, "dr")}${js}` }));
     }
   }
+  // ادعم الموقع
+  if (SUP[lk]) {
+    const T = SUP[lk], url = `${l.base}${T.slug}.html`;
+    const box = (h, img, code, hint, net) => `<section class="calc sup-box"><h2>${esc(h)}</h2><img src="/assets/${img}?v=${VER(img)}" width="420" height="420" alt="QR" loading="lazy"><div class="sup-code" dir="ltr"><code>${esc(code)}</code><button type="button" class="sc-go" data-copy="${esc(code)}">${esc(T.copy)}</button></div>${net ? `<p class="sup-net"><b>${esc(T.net)}:</b> <span dir="ltr">Tron (TRC20)</span></p>` : ""}<p class="calc-note">${esc(hint)}</p></section>`;
+    const sham = box(T.sham, "qr-sham.png", SUP.sham, T.shamH), usdt = box(T.usdt, "qr-usdt.png", SUP.usdt, T.usdtH, 1);
+    write(url, layout(lk, { url, title: `${T.title} | ${l.name}`, desc: T.intro.slice(0, 160), noads: true,
+      body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(T.nav)}</span></nav><section class="hero hcalc"><h1>${esc(T.h1)}</h1><p>${esc(T.intro)}</p></section>${lk === "ar" ? sham + usdt : usdt + sham}<p class="sup-thx">${esc(T.thanks)}</p><script src="/assets/names.js?v=${V_NM}" defer></script><script>window.__NMC=${JSON.stringify(T.copied)}</script>` }));
+  }
   // معاني الأسماء (عربي + تركي)
   if (NMT[lk]) {
     const T = NMT[lk], t = T.t, B = l.base, D = NMJ[lk], hub = `${B}${T.hub}.html`, pu = (n) => `${B}${T.page(n)}.html`, js = `<script src="/assets/names.js?v=${V_NM}" defer></script>`;
@@ -1727,7 +1740,7 @@ for (const f of ["favicon.ico", "icon-192.png", "icon-512.png", "apple-touch-ico
 write("site.webmanifest", JSON.stringify({ name: L.ar.name, short_name: L.ar.name, icons: [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icon-512.png", sizes: "512x512", type: "image/png" }], theme_color: "#161B26", background_color: "#161B26", display: "standalone", start_url: "/" }));
 if (!BASE) write("CNAME", `${CFG.domain}\n`);
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
-for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js", "pt.js", "imsak.js", "salah.js", "dream.js", "fq.js", "tc.js", "lantern.js", "ny.js", "names.js"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "invite.js", "ai.js", "zkh.js", "vid.js", "kht.js", "sky.js", "sky.json", "sc.js", "ft.js", "gb.js", "calc.js", "lang.js", "sheila.js", "az.js", "sadu.js", "pt.js", "imsak.js", "salah.js", "dream.js", "fq.js", "tc.js", "lantern.js", "ny.js", "names.js", "qr-usdt.png", "qr-sham.png"]) fs.copyFileSync(SRC("assets", f), path.join(OUT, "assets", f));
 const cssColors = Object.entries(COLORS).map(([k, [a, b, c]]) => `[data-c="${k}"]{--c1:${a};--c2:${b};--c3:${c}}`).join("\n");
 fs.appendFileSync(path.join(OUT, "assets", "style.css"), `\n${cssColors}\n`);
 console.log(`✓ ${pages.length} صفحة → site/`);

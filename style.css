@@ -966,3 +966,7 @@ html.noscroll{overflow:hidden}
 .nm-card dt{color:var(--mute,#777);font-weight:600}.nm-card dd{margin:0;font-weight:600;line-height:1.7}
 .nm-chips{display:flex;flex-wrap:wrap;gap:8px}.nm-c{font:inherit;font-size:17px;padding:9px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.nm-c:active{transform:scale(.97)}
 .nm-zk .nm-c{font-size:19px}.nm-more{display:grid;gap:10px;margin:14px 0}
+/* ادعم الموقع */
+.sup-box{text-align:center}.sup-box img{display:block;width:min(260px,80%);height:auto;margin:6px auto 14px;border-radius:14px;border:1px solid var(--line)}
+.sup-code{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.sup-code code{font-size:13.5px;word-break:break-all;background:var(--bg,#f4f4f4);padding:9px 11px;border-radius:10px;max-width:100%}.sup-code .sc-go{width:auto;margin:0;padding:9px 16px}
+.sup-net{margin:10px 0 0}.sup-thx{text-align:center;margin:18px 0 8px;font-weight:600}

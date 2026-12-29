@@ -5,7 +5,7 @@
   const box = $("[data-ims-live]"); if (!box) return;
   const lbl = box.querySelector(".ims-lbl"), cdb = box.querySelector(".cd-box"), tdy = box.querySelector(".ims-today");
   let rows = D.r || null, tz = D.tz || undefined;
-  const hm = (ms) => new Date(ms).toLocaleTimeString(D.ar ? "ar-u-nu-latn" : D.loc, { timeZone: tz, hour: "numeric", minute: "2-digit" });
+  const hm = (ms) => new Date(ms).toLocaleTimeString(D.ar ? "ar-u-nu-latn" : D.loc, { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: D.loc !== "tr" });
   const pad = (n) => String(n).padStart(2, "0");
   function show(label, ms) {
     lbl.textContent = label;
@@ -47,12 +47,12 @@
   };
   // حسب موقعي
   const gb = $("[data-geo]"); if (!gb || !window.PT) return;
-  const METH = { "Asia/Riyadh": "umm", "Asia/Aden": "umm", "Asia/Kuwait": "kw", "Asia/Dubai": "gulf", "Asia/Qatar": "qa", "Asia/Bahrain": "qa", "Africa/Cairo": "egypt", "Africa/Khartoum": "egypt", "Asia/Amman": "jo", "Asia/Hebron": "jo", "Asia/Gaza": "jo", "Asia/Muscat": "jo", "Africa/Tunis": "tn", "Africa/Casablanca": "ma", "Europe/Istanbul": "tr" };
+  const METH = { "Asia/Riyadh": "umm", "Asia/Aden": "umm", "Asia/Kuwait": "kw", "Asia/Dubai": "gulf", "Asia/Qatar": "qa", "Asia/Bahrain": "qa", "Africa/Cairo": "egypt", "Africa/Khartoum": "egypt", "Asia/Amman": "jo", "Asia/Hebron": "jo", "Asia/Gaza": "jo", "Asia/Muscat": "jo", "Africa/Tunis": "tn", "Africa/Casablanca": "ma", "Europe/Istanbul": "tr", "Asia/Karachi": "kar", "Asia/Dhaka": "kar", "Asia/Kolkata": "kar", "Asia/Kuala_Lumpur": "jakim", "Asia/Singapore": "jakim", "Asia/Jakarta": "jakim" };
   gb.onclick = () => {
     const sp = gb.querySelector("span"), orig = sp.textContent; sp.textContent = L.geoWait;
     navigator.geolocation ? navigator.geolocation.getCurrentPosition((p) => {
       sp.textContent = orig;
-      const z = Intl.DateTimeFormat().resolvedOptions().timeZone, meth = METH[z] || "mwl", off = meth === "tr" ? 0 : 10;
+      const z = Intl.DateTimeFormat().resolvedOptions().timeZone, meth = METH[z] || (/^America\//.test(z) ? "isna" : "mwl"), off = D.ar && meth !== "tr" ? 10 : 0;
       const t = new Date(), day = (k) => Date.UTC(t.getFullYear(), t.getMonth(), t.getDate() + k);
       rows = [0, 1].map((k) => { const x = PT.times(day(k), p.coords.latitude, p.coords.longitude, meth, true); return [new Date(t.getFullYear(), t.getMonth(), t.getDate() + k).getTime(), x.fajr - off * 6e4, x.maghrib]; });
       D.geoMode = true; tz = undefined; box.hidden = false; tick(); setInterval(tick, 1000);

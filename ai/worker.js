@@ -285,6 +285,26 @@ async function lanBg(req, env, h, ip) {
   return json({ image: img }, h);
 }
 
+// ---------- خلفيات بطاقة السنة الجديدة (تُرسم مرة وتُحفظ) ----------
+const NY_BG = {
+  city: "A breathtaking New Year's Eve fireworks show exploding over a modern city skyline at night, huge golden and white firework bursts high in the sky, city lights reflected in calm water below",
+  gold: "Elegant abstract dark background filled with glowing golden bokeh lights, falling gold glitter and sparkling golden confetti, luxurious festive New Year atmosphere, deep black and warm gold tones",
+  snow: "A quiet snowy winter night in an old European-style street with warm glowing windows and string lights, gentle snowflakes falling, distant golden fireworks in the dark blue sky, magical cozy New Year atmosphere",
+  sky: "A vast starry night sky over calm desert dunes with a glowing milky way and colorful fireworks bursting high above the horizon, deep blue and purple tones, magical New Year night",
+};
+async function nyBg(req, env, h, ip) {
+  const b = await req.json().catch(() => ({}));
+  const s = NY_BG[b.s] ? b.s : "city", key = `nbg:${s}:v1`;
+  if (env.BOARDS) { const c = await env.BOARDS.get(key); if (c) return json({ image: c, cached: true }, h); }
+  if (limited(ip, "img")) return json({ error: "limit" }, h, 429);
+  let out;
+  try { out = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", { prompt: `${NY_BG[s]}. Photorealistic, cinematic wide photography, ultra detailed, the brightest action in the upper half of the frame, the lower half darker and calm. No text, no numbers, no letters, no watermark, no people, no alcohol.`, steps: 8 }); }
+  catch (e) { return json({ error: "img", detail: String(e && e.message || e).slice(0, 200) }, h, 502); }
+  const img = out && out.image; if (!img) return json({ error: "img" }, h, 502);
+  if (env.BOARDS) await env.BOARDS.put(key, img);
+  return json({ image: img }, h);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -299,6 +319,7 @@ export default {
       if (path.endsWith("/lang")) return await langTool(req, env, h, ip);
       if (path.endsWith("/treebg")) return await treeBg(req, env, h, ip);
       if (path.endsWith("/lanbg")) return await lanBg(req, env, h, ip);
+      if (path.endsWith("/nybg")) return await nyBg(req, env, h, ip);
       const bm = path.match(/\/board\/(new|get|add|del)$/); if (bm) return await board(req, env, h, ip, bm[1]);
       const fm = path.match(/\/fq\/(new|get|play)$/); if (fm) return await friendQuiz(req, env, h, ip, fm[1]);
       const tm = path.match(/\/tc\/(new|get)$/); if (tm) return await capsule(req, env, h, ip, tm[1]);

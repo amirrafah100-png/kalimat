@@ -955,3 +955,7 @@ html.noscroll{overflow:hidden}
 .lan-g [data-g=street] i{background:linear-gradient(135deg,#FFB547,#5BC0FF,#FF7A7A)}.lan-g [data-g=table] i{background:linear-gradient(135deg,#8A5A12,#F3D27A)}.lan-g [data-g=gold] i{background:linear-gradient(135deg,#FFB547,#C25E0A)}.lan-g [data-g=blue] i{background:linear-gradient(135deg,#5BC0FF,#1D4E9E)}.lan-g [data-g=green] i{background:linear-gradient(135deg,#6EE7A8,#0F6B45)}.lan-g [data-g=red] i{background:linear-gradient(135deg,#FF7A7A,#9E1D3A)}
 .lan-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.lan-btns [data-vid]{grid-column:1/-1}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+/* سنتك الجديدة باسمك */
+.ny-row{display:flex;gap:8px;align-items:stretch}.ny-row .fq-in{flex:1;min-width:0;margin:0}.ny-row .sc-go{width:auto;margin:0;padding:0 18px;white-space:nowrap}
+.ny-friend{margin:10px 0 0;font-weight:600;color:var(--ink)}.ny-fun{margin:10px 0 0;font-size:13px;color:var(--mute,#777);text-align:center}
+.lan-g [data-g=city] i{background:radial-gradient(circle at 35% 35%,#FFD67A,#FF9FB2 45%,#141B4A 75%)}.lan-g [data-g=snow] i{background:linear-gradient(135deg,#E8F1FF,#5B7DB8)}.lan-g [data-g=sky] i{background:linear-gradient(135deg,#C9A7FF,#141B4A)}

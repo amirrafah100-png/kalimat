@@ -11,6 +11,10 @@ jobs:
           echo "== image"; curl -s -X POST $U/image -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"scene":"calm sea at sunrise, soft golden light"}' | head -c 120; echo
           echo "== bad origin"; curl -s -o /dev/null -w '%{http_code}\n' -X POST $U/write -H 'Origin: https://evil.com' -H 'Content-Type: application/json' -d '{"text":"hello"}'
           echo "== translit"; curl -s -X POST $U/write -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"mode":"translit","text":"Ayşe"}' | head -c 300; echo
+          echo "== fq"; F=$(curl -s -X POST $U/fq/new -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"name":"CI","lang":"ar","ans":[0,1,2,3,0,1,2,3,0,1]}'); echo "$F"; FID=$(echo "$F" | sed -n 's/.*"id":"\([a-z0-9]*\)".*/\1/p')
+          curl -s -X POST $U/fq/play -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$FID\",\"n\":\"Tester\",\"picks\":[0,1,2,3,0,0,0,0,0,0]}"; echo
+          echo "== tc"; T=$(curl -s -X POST $U/tc/new -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"to\":\"CI\",\"msg\":\"hello\",\"at\":$(( $(date +%s) * 1000 + 86400000 ))}"); echo "$T"; TID=$(echo "$T" | sed -n 's/.*"id":"\([a-z0-9]*\)".*/\1/p')
+          curl -s -X POST $U/tc/get -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$TID\"}"; echo
           echo "== board"; B=$(curl -s -X POST $U/board/new -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d '{"to":"Test","title":"CI test","occ":"thanks","lang":"en"}'); echo "$B"
           ID=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('id',''))"); KEY=$(echo "$B" | python3 -c "import sys,json;print(json.load(sys.stdin).get('key',''))")
           curl -s -X POST $U/board/add -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"n\":\"CI\",\"m\":\"hello from CI\"}" | head -c 300; echo

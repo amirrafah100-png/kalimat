@@ -16,7 +16,7 @@ const TONES = { touching: "touching and heartfelt", romantic: "romantic", funny:
 
 const hits = new Map(); // حد بسيط لكل IP (ضمن نفس النسخة)
 function limited(ip, kind) {
-  const now = Date.now(), key = ip + ":" + kind, max = { img: 6, bnew: 10, badd: 15, bget: 300, lang: 40 }[kind] || 20, win = 3600e3;
+  const now = Date.now(), key = ip + ":" + kind, max = { img: 6, bnew: 10, badd: 15, bget: 300, lang: 40, qnew: 10, qplay: 40, qget: 300, tnew: 10, tget: 300 }[kind] || 20, win = 3600e3;
   const arr = (hits.get(key) || []).filter((t) => now - t < win);
   if (arr.length >= max) return true;
   arr.push(now); hits.set(key, arr);
@@ -185,6 +185,61 @@ async function board(req, env, h, ip, op) {
   return json({ error: "op" }, h, 400);
 }
 
+
+// ---------- مين بيعرفني أكتر (KV) ----------
+async function friendQuiz(req, env, h, ip, op) {
+  if (!env.BOARDS) return json({ error: "storage" }, h, 503);
+  const b = await req.json().catch(() => ({}));
+  const okAns = (a) => Array.isArray(a) && a.length === 10 && a.every((x) => Number.isInteger(x) && x >= 0 && x <= 3);
+  if (op === "new") {
+    if (limited(ip, "qnew")) return json({ error: "limit" }, h, 429);
+    const name = clean(b.name, 30); if (!name) return json({ error: "short" }, h, 400);
+    if (BAD.test(name) || LINK.test(name)) return json({ error: "bad" }, h, 422);
+    if (!okAns(b.ans)) return json({ error: "ans" }, h, 400);
+    const id = rid(8), key = rid(16);
+    await env.BOARDS.put("fq:" + id, JSON.stringify({ name, lang: clean(b.lang, 9), ans: b.ans, key, created: Date.now(), board: [] }), { expirationTtl: 60 * 60 * 24 * 365 });
+    return json({ id, key }, h);
+  }
+  const id = String(b.id || "").replace(/[^a-z0-9]/g, "").slice(0, 10);
+  const raw = id && await env.BOARDS.get("fq:" + id); if (!raw) return json({ error: "notfound" }, h, 404);
+  const o = JSON.parse(raw), top = () => o.board.slice().sort((x, y) => y.s - x.s || x.t - y.t).slice(0, 50).map(({ n, s }) => ({ n, s }));
+  if (op === "get") { if (limited(ip, "qget")) return json({ error: "limit" }, h, 429); return json({ name: o.name, lang: o.lang, board: top(), plays: o.board.length, owner: b.key === o.key }, h); }
+  if (op === "play") {
+    if (limited(ip, "qplay")) return json({ error: "limit" }, h, 429);
+    const n = clean(b.n, 30); if (!n) return json({ error: "short" }, h, 400);
+    if (BAD.test(n) || LINK.test(n)) return json({ error: "bad" }, h, 422);
+    if (!okAns(b.picks)) return json({ error: "ans" }, h, 400);
+    const sc = b.picks.reduce((a, x, i) => a + (x === o.ans[i] ? 1 : 0), 0);
+    if (o.board.length < 300) { o.board.push({ n, s: sc, t: Date.now() }); await env.BOARDS.put("fq:" + id, JSON.stringify(o), { expirationTtl: 60 * 60 * 24 * 365 }); }
+    return json({ s: sc, ans: o.ans, name: o.name, board: top() }, h);
+  }
+  return json({ error: "op" }, h, 400);
+}
+
+// ---------- رسالة بتنفتح بموعد (KV، ما بتنكشف قبل الموعد) ----------
+async function capsule(req, env, h, ip, op) {
+  if (!env.BOARDS) return json({ error: "storage" }, h, 503);
+  const b = await req.json().catch(() => ({})), now = Date.now();
+  if (op === "new") {
+    if (limited(ip, "tnew")) return json({ error: "limit" }, h, 429);
+    const to = clean(b.to, 40), from = clean(b.from, 40), msg = String(b.msg || "").replace(/[\u0000-\u0009\u000b-\u001f<>]/g, " ").trim().slice(0, 700), at = Number(b.at);
+    if (!to || msg.length < 2) return json({ error: "short" }, h, 400);
+    if (!(at > now - 864e5 && at < now + 400 * 864e5)) return json({ error: "date" }, h, 400);
+    if (BAD.test(to + " " + from + " " + msg) || LINK.test(to + " " + from + " " + msg)) return json({ error: "bad" }, h, 422);
+    const id = rid(10);
+    await env.BOARDS.put("tc:" + id, JSON.stringify({ to, from, msg, at, occ: clean(b.occ, 20), lang: clean(b.lang, 9), created: now }), { expirationTtl: Math.ceil((Math.max(at, now) - now) / 1000) + 60 * 60 * 24 * 90 });
+    return json({ id }, h);
+  }
+  if (op === "get") {
+    if (limited(ip, "tget")) return json({ error: "limit" }, h, 429);
+    const id = String(b.id || "").replace(/[^a-z0-9]/g, "").slice(0, 12);
+    const raw = id && await env.BOARDS.get("tc:" + id); if (!raw) return json({ error: "notfound" }, h, 404);
+    const o = JSON.parse(raw), open = now >= o.at;
+    return json({ to: o.to, from: o.from, occ: o.occ, lang: o.lang, at: o.at, now, open, ...(open ? { msg: o.msg } : {}) }, h);
+  }
+  return json({ error: "op" }, h, 400);
+}
+
 // ---------- خلفيات شجرة العائلة (تُرسم مرة وتُحفظ) ----------
 const TREE_BG = {
   olive: "A majestic ancient olive tree with a thick twisted gnarled trunk and a very wide, lush, round symmetrical canopy full of green and purple olives, roots over old stones, framed by a rustic stone arch covered in ivy with two lanterns, Mediterranean village with a mosque dome and golden sunset in the background, bougainvillea flowers, ultra detailed, photorealistic, warm golden light, centered composition",
@@ -221,6 +276,8 @@ export default {
       if (path.endsWith("/lang")) return await langTool(req, env, h, ip);
       if (path.endsWith("/treebg")) return await treeBg(req, env, h, ip);
       const bm = path.match(/\/board\/(new|get|add|del)$/); if (bm) return await board(req, env, h, ip, bm[1]);
+      const fm = path.match(/\/fq\/(new|get|play)$/); if (fm) return await friendQuiz(req, env, h, ip, fm[1]);
+      const tm = path.match(/\/tc\/(new|get)$/); if (tm) return await capsule(req, env, h, ip, tm[1]);
       if (path.endsWith("/image")) { if (limited(ip, "img")) return json({ error: "limit" }, h, 429); return await image(req, env, h); }
       if (limited(ip, "txt")) return json({ error: "limit" }, h, 429);
       return await write(req, env, h);

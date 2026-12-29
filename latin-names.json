@@ -1,0 +1,1182 @@
+[
+{
+"ar": "محمد",
+"s": "mohammed",
+"main": "Mohammed",
+"alts": [
+"Muhammad",
+"Mohamed",
+"Mohammad",
+"Mohamad"
+],
+"g": "m"
+},
+{
+"ar": "أحمد",
+"s": "ahmed",
+"main": "Ahmed",
+"alts": [
+"Ahmad"
+],
+"g": "m"
+},
+{
+"ar": "علي",
+"s": "ali",
+"main": "Ali",
+"alts": [
+"Aly"
+],
+"g": "m"
+},
+{
+"ar": "عمر",
+"s": "omar",
+"main": "Omar",
+"alts": [
+"Umar"
+],
+"g": "m"
+},
+{
+"ar": "يوسف",
+"s": "youssef",
+"main": "Yousef",
+"alts": [
+"Youssef",
+"Yusuf",
+"Yousif"
+],
+"g": "m"
+},
+{
+"ar": "خالد",
+"s": "khaled",
+"main": "Khaled",
+"alts": [
+"Khalid"
+],
+"g": "m"
+},
+{
+"ar": "عبدالله",
+"s": "abdullah",
+"main": "Abdullah",
+"alts": [
+"Abdallah",
+"Abdulla",
+"Abdellah"
+],
+"g": "m"
+},
+{
+"ar": "إبراهيم",
+"s": "ibrahim",
+"main": "Ibrahim",
+"alts": [
+"Ebrahim",
+"Ibraheem"
+],
+"g": "m"
+},
+{
+"ar": "حسن",
+"s": "hassan",
+"main": "Hassan",
+"alts": [
+"Hasan"
+],
+"g": "m"
+},
+{
+"ar": "حسين",
+"s": "hussein",
+"main": "Hussein",
+"alts": [
+"Hussain",
+"Husain",
+"Hossein"
+],
+"g": "m"
+},
+{
+"ar": "مصطفى",
+"s": "mustafa",
+"main": "Mustafa",
+"alts": [
+"Mostafa",
+"Moustafa"
+],
+"g": "m"
+},
+{
+"ar": "محمود",
+"s": "mahmoud",
+"main": "Mahmoud",
+"alts": [
+"Mahmud",
+"Mahmood"
+],
+"g": "m"
+},
+{
+"ar": "سعيد",
+"s": "saeed",
+"main": "Saeed",
+"alts": [
+"Said",
+"Saied"
+],
+"g": "m"
+},
+{
+"ar": "كريم",
+"s": "karim",
+"main": "Karim",
+"alts": [
+"Kareem"
+],
+"g": "m"
+},
+{
+"ar": "طارق",
+"s": "tariq",
+"main": "Tariq",
+"alts": [
+"Tarek",
+"Tareq"
+],
+"g": "m"
+},
+{
+"ar": "ياسر",
+"s": "yasser",
+"main": "Yasser",
+"alts": [
+"Yaser",
+"Yasir"
+],
+"g": "m"
+},
+{
+"ar": "سامي",
+"s": "sami",
+"main": "Sami",
+"alts": [
+"Samy"
+],
+"g": "m"
+},
+{
+"ar": "رامي",
+"s": "rami",
+"main": "Rami",
+"alts": [
+"Ramy"
+],
+"g": "m"
+},
+{
+"ar": "فادي",
+"s": "fadi",
+"main": "Fadi",
+"alts": [
+"Fady"
+],
+"g": "m"
+},
+{
+"ar": "مازن",
+"s": "mazen",
+"main": "Mazen",
+"alts": [
+"Mazin"
+],
+"g": "m"
+},
+{
+"ar": "زياد",
+"s": "ziad",
+"main": "Ziad",
+"alts": [
+"Ziyad",
+"Zeyad"
+],
+"g": "m"
+},
+{
+"ar": "حمزة",
+"s": "hamza",
+"main": "Hamza",
+"alts": [
+"Hamzah"
+],
+"g": "m"
+},
+{
+"ar": "أنس",
+"s": "anas",
+"main": "Anas",
+"alts": [
+"Anes"
+],
+"g": "m"
+},
+{
+"ar": "آدم",
+"s": "adam",
+"main": "Adam",
+"alts": [
+"Aadam"
+],
+"g": "m"
+},
+{
+"ar": "إياد",
+"s": "iyad",
+"main": "Iyad",
+"alts": [
+"Eyad",
+"Iyaad"
+],
+"g": "m"
+},
+{
+"ar": "عمار",
+"s": "ammar",
+"main": "Ammar",
+"alts": [
+"Amar"
+],
+"g": "m"
+},
+{
+"ar": "بلال",
+"s": "bilal",
+"main": "Bilal",
+"alts": [
+"Belal"
+],
+"g": "m"
+},
+{
+"ar": "سليمان",
+"s": "suleiman",
+"main": "Suleiman",
+"alts": [
+"Sulaiman",
+"Soliman",
+"Sulayman"
+],
+"g": "m"
+},
+{
+"ar": "فيصل",
+"s": "faisal",
+"main": "Faisal",
+"alts": [
+"Faysal",
+"Feisal"
+],
+"g": "m"
+},
+{
+"ar": "فهد",
+"s": "fahad",
+"main": "Fahad",
+"alts": [
+"Fahd"
+],
+"g": "m"
+},
+{
+"ar": "سلطان",
+"s": "sultan",
+"main": "Sultan",
+"alts": [
+"Soltan"
+],
+"g": "m"
+},
+{
+"ar": "ماجد",
+"s": "majed",
+"main": "Majed",
+"alts": [
+"Majid"
+],
+"g": "m"
+},
+{
+"ar": "راشد",
+"s": "rashid",
+"main": "Rashid",
+"alts": [
+"Rashed"
+],
+"g": "m"
+},
+{
+"ar": "سالم",
+"s": "salem",
+"main": "Salem",
+"alts": [
+"Salim"
+],
+"g": "m"
+},
+{
+"ar": "ناصر",
+"s": "nasser",
+"main": "Nasser",
+"alts": [
+"Naser",
+"Nasir"
+],
+"g": "m"
+},
+{
+"ar": "جاسم",
+"s": "jassim",
+"main": "Jassim",
+"alts": [
+"Jasim",
+"Jassem"
+],
+"g": "m"
+},
+{
+"ar": "عبدالرحمن",
+"s": "abdulrahman",
+"main": "Abdulrahman",
+"alts": [
+"Abdelrahman",
+"Abdul Rahman",
+"Abdurrahman"
+],
+"g": "m"
+},
+{
+"ar": "عبدالعزيز",
+"s": "abdulaziz",
+"main": "Abdulaziz",
+"alts": [
+"Abdelaziz",
+"Abdul Aziz"
+],
+"g": "m"
+},
+{
+"ar": "تركي",
+"s": "turki",
+"main": "Turki",
+"alts": [
+"Torki"
+],
+"g": "m"
+},
+{
+"ar": "نواف",
+"s": "nawaf",
+"main": "Nawaf",
+"alts": [
+"Nawwaf"
+],
+"g": "m"
+},
+{
+"ar": "بدر",
+"s": "bader",
+"main": "Bader",
+"alts": [
+"Badr"
+],
+"g": "m"
+},
+{
+"ar": "هشام",
+"s": "hisham",
+"main": "Hisham",
+"alts": [
+"Hesham"
+],
+"g": "m"
+},
+{
+"ar": "وليد",
+"s": "waleed",
+"main": "Waleed",
+"alts": [
+"Walid"
+],
+"g": "m"
+},
+{
+"ar": "ماهر",
+"s": "maher",
+"main": "Maher",
+"alts": [
+"Mahir"
+],
+"g": "m"
+},
+{
+"ar": "جمال",
+"s": "jamal",
+"main": "Jamal",
+"alts": [
+"Gamal"
+],
+"g": "m"
+},
+{
+"ar": "أيمن",
+"s": "ayman",
+"main": "Ayman",
+"alts": [
+"Aiman"
+],
+"g": "m"
+},
+{
+"ar": "باسل",
+"s": "basel",
+"main": "Basel",
+"alts": [
+"Basil"
+],
+"g": "m"
+},
+{
+"ar": "رياض",
+"s": "riyad",
+"main": "Riyad",
+"alts": [
+"Riad",
+"Riyadh"
+],
+"g": "m"
+},
+{
+"ar": "يحيى",
+"s": "yahya",
+"main": "Yahya",
+"alts": [
+"Yehia",
+"Yahia"
+],
+"g": "m"
+},
+{
+"ar": "زكريا",
+"s": "zakaria",
+"main": "Zakaria",
+"alts": [
+"Zakariya",
+"Zakariyya"
+],
+"g": "m"
+},
+{
+"ar": "إسماعيل",
+"s": "ismail",
+"main": "Ismail",
+"alts": [
+"Ismael",
+"Esmail"
+],
+"g": "m"
+},
+{
+"ar": "موسى",
+"s": "musa",
+"main": "Musa",
+"alts": [
+"Mousa",
+"Moussa"
+],
+"g": "m"
+},
+{
+"ar": "عيسى",
+"s": "issa",
+"main": "Issa",
+"alts": [
+"Eisa",
+"Isa"
+],
+"g": "m"
+},
+{
+"ar": "هادي",
+"s": "hadi",
+"main": "Hadi",
+"alts": [
+"Hady"
+],
+"g": "m"
+},
+{
+"ar": "مالك",
+"s": "malek",
+"main": "Malek",
+"alts": [
+"Malik"
+],
+"g": "m"
+},
+{
+"ar": "تيم",
+"s": "taim",
+"main": "Taim",
+"alts": [
+"Taym",
+"Teem"
+],
+"g": "m"
+},
+{
+"ar": "كنان",
+"s": "kinan",
+"main": "Kinan",
+"alts": [
+"Kenan"
+],
+"g": "m"
+},
+{
+"ar": "سيف",
+"s": "saif",
+"main": "Saif",
+"alts": [
+"Seif",
+"Sayf"
+],
+"g": "m"
+},
+{
+"ar": "غيث",
+"s": "ghaith",
+"main": "Ghaith",
+"alts": [
+"Gaith",
+"Ghayth"
+],
+"g": "m"
+},
+{
+"ar": "ليث",
+"s": "laith",
+"main": "Laith",
+"alts": [
+"Layth",
+"Leith"
+],
+"g": "m"
+},
+{
+"ar": "عثمان",
+"s": "othman",
+"main": "Othman",
+"alts": [
+"Osman",
+"Uthman"
+],
+"g": "m"
+},
+{
+"ar": "نزار",
+"s": "nizar",
+"main": "Nizar",
+"alts": [
+"Nezar"
+],
+"g": "m"
+},
+{
+"ar": "وسيم",
+"s": "waseem",
+"main": "Waseem",
+"alts": [
+"Wasim"
+],
+"g": "m"
+},
+{
+"ar": "أسامة",
+"s": "osama",
+"main": "Osama",
+"alts": [
+"Usama",
+"Osamah"
+],
+"g": "m"
+},
+{
+"ar": "فاطمة",
+"s": "fatima",
+"main": "Fatima",
+"alts": [
+"Fatma",
+"Fatimah",
+"Fatemah"
+],
+"g": "f"
+},
+{
+"ar": "عائشة",
+"s": "aisha",
+"main": "Aisha",
+"alts": [
+"Aysha",
+"Aicha",
+"Ayesha"
+],
+"g": "f"
+},
+{
+"ar": "مريم",
+"s": "maryam",
+"main": "Maryam",
+"alts": [
+"Mariam",
+"Meryem"
+],
+"g": "f"
+},
+{
+"ar": "سارة",
+"s": "sara",
+"main": "Sara",
+"alts": [
+"Sarah"
+],
+"g": "f"
+},
+{
+"ar": "نور",
+"s": "nour",
+"main": "Nour",
+"alts": [
+"Noor",
+"Nur"
+],
+"g": "f"
+},
+{
+"ar": "ليلى",
+"s": "layla",
+"main": "Layla",
+"alts": [
+"Leila",
+"Laila",
+"Leyla"
+],
+"g": "f"
+},
+{
+"ar": "هبة",
+"s": "heba",
+"main": "Heba",
+"alts": [
+"Hiba",
+"Hibah"
+],
+"g": "f"
+},
+{
+"ar": "رنا",
+"s": "rana",
+"main": "Rana",
+"alts": [
+"Ranaa"
+],
+"g": "f"
+},
+{
+"ar": "ريم",
+"s": "reem",
+"main": "Reem",
+"alts": [
+"Rim",
+"Riem"
+],
+"g": "f"
+},
+{
+"ar": "دانة",
+"s": "dana",
+"main": "Dana",
+"alts": [
+"Danah"
+],
+"g": "f"
+},
+{
+"ar": "جنى",
+"s": "jana",
+"main": "Jana",
+"alts": [
+"Janaa"
+],
+"g": "f"
+},
+{
+"ar": "لين",
+"s": "leen",
+"main": "Leen",
+"alts": [
+"Lin",
+"Lean"
+],
+"g": "f"
+},
+{
+"ar": "ملك",
+"s": "malak",
+"main": "Malak",
+"alts": [
+"Malek"
+],
+"g": "f"
+},
+{
+"ar": "رغد",
+"s": "raghad",
+"main": "Raghad",
+"alts": [
+"Rghad"
+],
+"g": "f"
+},
+{
+"ar": "شهد",
+"s": "shahad",
+"main": "Shahad",
+"alts": [
+"Shahd"
+],
+"g": "f"
+},
+{
+"ar": "لمى",
+"s": "lama",
+"main": "Lama",
+"alts": [
+"Lamaa"
+],
+"g": "f"
+},
+{
+"ar": "هيا",
+"s": "haya",
+"main": "Haya",
+"alts": [
+"Hayaa"
+],
+"g": "f"
+},
+{
+"ar": "أمل",
+"s": "amal",
+"main": "Amal",
+"alts": [
+"Amel"
+],
+"g": "f"
+},
+{
+"ar": "سلمى",
+"s": "salma",
+"main": "Salma",
+"alts": [
+"Selma"
+],
+"g": "f"
+},
+{
+"ar": "يارا",
+"s": "yara",
+"main": "Yara",
+"alts": [
+"Yarah"
+],
+"g": "f"
+},
+{
+"ar": "تالا",
+"s": "tala",
+"main": "Tala",
+"alts": [
+"Talaa"
+],
+"g": "f"
+},
+{
+"ar": "ميار",
+"s": "mayar",
+"main": "Mayar",
+"alts": [
+"Mayyar"
+],
+"g": "f"
+},
+{
+"ar": "غلا",
+"s": "ghala",
+"main": "Ghala",
+"alts": [
+"Ghla"
+],
+"g": "f"
+},
+{
+"ar": "جود",
+"s": "joud",
+"main": "Joud",
+"alts": [
+"Jood",
+"Jude"
+],
+"g": "f"
+},
+{
+"ar": "رهف",
+"s": "rahaf",
+"main": "Rahaf",
+"alts": [
+"Rahf"
+],
+"g": "f"
+},
+{
+"ar": "ديما",
+"s": "dima",
+"main": "Dima",
+"alts": [
+"Deema"
+],
+"g": "f"
+},
+{
+"ar": "رزان",
+"s": "razan",
+"main": "Razan",
+"alts": [
+"Razane"
+],
+"g": "f"
+},
+{
+"ar": "لانا",
+"s": "lana",
+"main": "Lana",
+"alts": [
+"Lanaa"
+],
+"g": "f"
+},
+{
+"ar": "بيان",
+"s": "bayan",
+"main": "Bayan",
+"alts": [
+"Bayane"
+],
+"g": "f"
+},
+{
+"ar": "آية",
+"s": "aya",
+"main": "Aya",
+"alts": [
+"Ayah",
+"Aia"
+],
+"g": "f"
+},
+{
+"ar": "زينب",
+"s": "zainab",
+"main": "Zainab",
+"alts": [
+"Zaynab",
+"Zeinab"
+],
+"g": "f"
+},
+{
+"ar": "خديجة",
+"s": "khadija",
+"main": "Khadija",
+"alts": [
+"Khadijah",
+"Khadeeja"
+],
+"g": "f"
+},
+{
+"ar": "حلا",
+"s": "hala",
+"main": "Hala",
+"alts": [
+"Halaa"
+],
+"g": "f"
+},
+{
+"ar": "روان",
+"s": "rawan",
+"main": "Rawan",
+"alts": [
+"Rawane"
+],
+"g": "f"
+},
+{
+"ar": "هند",
+"s": "hind",
+"main": "Hind",
+"alts": [
+"Hend"
+],
+"g": "f"
+},
+{
+"ar": "نادية",
+"s": "nadia",
+"main": "Nadia",
+"alts": [
+"Nadiya"
+],
+"g": "f"
+},
+{
+"ar": "منى",
+"s": "mona",
+"main": "Mona",
+"alts": [
+"Muna"
+],
+"g": "f"
+},
+{
+"ar": "ياسمين",
+"s": "yasmin",
+"main": "Yasmin",
+"alts": [
+"Yasmine",
+"Yasmeen",
+"Jasmine"
+],
+"g": "f"
+},
+{
+"ar": "إسراء",
+"s": "israa",
+"main": "Israa",
+"alts": [
+"Esraa",
+"Isra"
+],
+"g": "f"
+},
+{
+"ar": "آلاء",
+"s": "alaa",
+"main": "Alaa",
+"alts": [
+"Ala'a",
+"Alaa'"
+],
+"g": "f"
+},
+{
+"ar": "أسماء",
+"s": "asmaa",
+"main": "Asmaa",
+"alts": [
+"Asma",
+"Asmaa'"
+],
+"g": "f"
+},
+{
+"ar": "رحمة",
+"s": "rahma",
+"main": "Rahma",
+"alts": [
+"Rahmah"
+],
+"g": "f"
+},
+{
+"ar": "سلوى",
+"s": "salwa",
+"main": "Salwa",
+"alts": [
+"Salwaa"
+],
+"g": "f"
+},
+{
+"ar": "لجين",
+"s": "lujain",
+"main": "Lujain",
+"alts": [
+"Loujain",
+"Lojain"
+],
+"g": "f"
+},
+{
+"ar": "جميلة",
+"s": "jamila",
+"main": "Jamila",
+"alts": [
+"Jamilah",
+"Jameela"
+],
+"g": "f"
+},
+{
+"ar": "حنان",
+"s": "hanan",
+"main": "Hanan",
+"alts": [
+"Hanane"
+],
+"g": "f"
+},
+{
+"ar": "إيمان",
+"s": "iman",
+"main": "Iman",
+"alts": [
+"Eman",
+"Imane"
+],
+"g": "f"
+},
+{
+"ar": "ريما",
+"s": "rima",
+"main": "Rima",
+"alts": [
+"Reema"
+],
+"g": "f"
+},
+{
+"ar": "سدرة",
+"s": "sidra",
+"main": "Sidra",
+"alts": [
+"Sedra"
+],
+"g": "f"
+},
+{
+"ar": "تسنيم",
+"s": "tasneem",
+"main": "Tasneem",
+"alts": [
+"Tasnim"
+],
+"g": "f"
+},
+{
+"ar": "لينا",
+"s": "lina",
+"main": "Lina",
+"alts": [
+"Leena"
+],
+"g": "f"
+},
+{
+"ar": "رؤى",
+"s": "roaa",
+"main": "Roaa",
+"alts": [
+"Ruaa"
+],
+"g": "f"
+},
+{
+"ar": "شيماء",
+"s": "shaimaa",
+"main": "Shaimaa",
+"alts": [
+"Shaima",
+"Shaymaa"
+],
+"g": "f"
+},
+{
+"ar": "دعاء",
+"s": "duaa",
+"main": "Duaa",
+"alts": [
+"Doaa",
+"Dua"
+],
+"g": "f"
+},
+{
+"ar": "بتول",
+"s": "batoul",
+"main": "Batoul",
+"alts": [
+"Batool",
+"Batul"
+],
+"g": "f"
+},
+{
+"ar": "غدير",
+"s": "ghadeer",
+"main": "Ghadeer",
+"alts": [
+"Ghadir"
+],
+"g": "f"
+},
+{
+"ar": "لبنى",
+"s": "lubna",
+"main": "Lubna",
+"alts": [
+"Lobna"
+],
+"g": "f"
+},
+{
+"ar": "عبير",
+"s": "abeer",
+"main": "Abeer",
+"alts": [
+"Abir"
+],
+"g": "f"
+},
+{
+"ar": "نسرين",
+"s": "nesreen",
+"main": "Nesreen",
+"alts": [
+"Nisrin",
+"Nasrin"
+],
+"g": "f"
+},
+{
+"ar": "ولاء",
+"s": "walaa",
+"main": "Walaa",
+"alts": [
+"Wala'a"
+],
+"g": "f"
+}
+]

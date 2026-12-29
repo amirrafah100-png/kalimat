@@ -17,6 +17,9 @@ jobs:
           curl -s -X POST $U/board/get -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"id\":\"$ID\",\"key\":\"$KEY\"}" | head -c 300; echo
           for S in olive fig courtyard oak blossom night; do echo "== treebg $S"; curl -s -m 90 -X POST $U/treebg -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "{\"s\":\"$S\"}" | head -c 120; echo; done
           lt() { echo "== lang $1 $2"; curl -s -m 60 -w '  [%{time_total}s %{http_code}]' -X POST $U/lang -H 'Origin: https://sozkalimat.com' -H 'Content-Type: application/json' -d "$3" | head -c 1500; echo; }
+          lt dream ar '{"mode":"dream","lang":"ar","style":"fs","text":"رأيت أني أمشي على شاطئ البحر وسقطت سني في يدي بدون ألم ثم نزل مطر خفيف"}'
+          lt dream tr '{"mode":"dream","lang":"tr","style":"m","text":"Rüyamda evimde büyük bir yılan gördüm ve onu öldürdüm"}'
+          lt latin ar '{"mode":"latin","lang":"ar","text":"عبد الرحمن الشامي"}'
           lt irab ar '{"mode":"irab","lang":"ar","text":"ذهب الطالب إلى المدرسة مبكرا"}'
           lt irab ar '{"mode":"irab","lang":"ar","text":"قفا نبك من ذكرى حبيب ومنزل بسقط اللوى بين الدخول فحومل"}'
           lt irab ar '{"mode":"irab","lang":"ar","text":"إذا غامرت في شرف مروم فلا تقنع بما دون النجوم"}'

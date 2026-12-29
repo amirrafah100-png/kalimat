@@ -888,3 +888,39 @@ html.noscroll{overflow:hidden}
 .rd-pn{justify-content:space-between}
 @media print{header.top,footer,nav,.ims-live,.ims-acts,.ims-all,.intents,.others,.ivinfo,ins,.adsbygoogle,.mnav,.tash-t{display:none!important}.ims-tw{overflow:visible}.ims-t{font-size:11px}body{background:#fff!important;color:#000!important}.ims-t th,.ims-t td{padding:4px 3px}}
 .calc.ims{padding:12px 6px}.ims-t{font-size:12.5px}.ims-t th,.ims-t td{padding:8px 4px}.ims-t th{font-size:12px}
+/* مواقيت الصلاة */
+.sal-today{margin-top:14px;padding:18px 14px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#1F3366,#0A1430);color:#F6EED8}
+.sal-next{margin:0 0 10px;text-align:center;font:600 15px/1.4 var(--ui)}
+.sal-cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.sal-cd div{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(233,196,106,.3);text-align:center}
+.sal-cd b{display:block;font:700 clamp(26px,7vw,40px)/1 var(--ui);color:#F3D78A;font-variant-numeric:tabular-nums}.sal-cd span{font:500 12px/1 var(--ui);opacity:.8}
+.sal-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sal-list li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font:500 15px/1 var(--ui)}
+.sal-list b{font:700 17px/1 var(--ui);font-variant-numeric:tabular-nums}.sal-list li.on{background:linear-gradient(135deg,#B8862A,#E9C46A);color:#1A1205}
+.sal-today .calc-note{color:rgba(246,238,216,.65);margin:10px 0 0}
+/* بوصلة القبلة */
+.qbox{margin-top:14px;padding:20px 16px;border-radius:22px;background:radial-gradient(120% 100% at 50% 0%,#14532D,#062012);color:#F6EED8;display:grid;gap:14px;justify-items:center;text-align:center}
+.qb{position:relative;width:min(78vw,300px);aspect-ratio:1}.qb-dial{width:100%;height:100%;transform:rotate(var(--r));transition:transform .25s ease-out}.qb-dial svg{width:100%;height:100%;display:block}
+.qb-ring{fill:rgba(255,255,255,.05);stroke:rgba(233,196,106,.55);stroke-width:2}.qb-tick{stroke:rgba(246,238,216,.5);stroke-width:1.2}
+.qb-l{fill:rgba(246,238,216,.85);font:700 15px var(--ui);text-anchor:middle}.qb-l.n{fill:#F38A6A}
+.qb-needle{transform-origin:100px 100px}.qb-needle line{stroke:#E9C46A;stroke-width:4;stroke-linecap:round}.kb{fill:#111}.kbb{fill:#E9C46A}.qb-c{fill:#E9C46A}
+.qb-top{position:absolute;top:-10px;left:50%;width:0;height:0;border:9px solid transparent;border-top:14px solid #F6EED8;transform:translateX(-50%)}
+.qbox.ok{background:radial-gradient(120% 100% at 50% 0%,#1E7A44,#0A3019)}.qbox.ok .qb-top{border-top-color:#7CF0A8}
+.qb-st{margin:0;font:600 16px/1.4 var(--ui)}.qb-info{display:flex;gap:10px;width:100%}.qb-info div{flex:1;padding:10px;border-radius:14px;background:rgba(255,255,255,.07)}
+.qb-info small{display:block;font:500 12px/1.3 var(--ui);opacity:.75}.qb-info b{font:700 18px/1.4 var(--ui);color:#F3D78A}
+.qbox .calc-note{color:rgba(246,238,216,.65);margin:0}.qb-how{margin:0;padding-inline-start:20px;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.qb-dial{transition:none}}
+/* تفسير الأحلام واسمك بالإنجليزي */
+.hai{background:linear-gradient(150deg,#2A1E5C,#120C2E)}
+.dr textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 16px/1.7 var(--ui);resize:vertical}
+.dr-out{display:grid;gap:10px}.dr-wait{text-align:center;color:var(--muted);animation:drp 1.4s ease-in-out infinite}@keyframes drp{50%{opacity:.4}}
+.dr-card{padding:16px;border-radius:16px;background:linear-gradient(180deg,rgba(124,92,255,.08),transparent);border:1px solid rgba(124,92,255,.25)}
+.dr-card h3{margin:4px 0 6px;font:700 16px/1.4 var(--ui);color:#7C5CFF}.dr-card p,.dr-card li{line-height:1.9}.dr-card ul{margin:0;padding-inline-start:18px}
+.dr-acts{display:flex;gap:8px;margin-top:10px}.dr-acts .lt-copy{position:static}
+.dr-items{margin-top:14px;display:grid;gap:10px}.dr-items p{margin:0;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);line-height:1.9}
+.dr-try{margin:22px 0 0;font:700 18px/1.4 var(--ui)}
+.lat-in{display:flex;gap:8px}.lat-in input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 18px/1.3 var(--ui)}.lat-in .sc-go{width:auto;padding:12px 16px;font-size:15px}
+.lat-out{display:grid;gap:8px}.lat-main{position:relative;padding:16px 16px 48px;border-radius:16px;background:var(--goldBg);border:1px solid var(--goldLine);text-align:center}
+.lat-main small{display:block;color:var(--muted);font:600 12px/1.4 var(--ui)}.lat-main b{display:block;font:800 clamp(28px,9vw,40px)/1.3 var(--ui);color:var(--gold);word-break:break-word}
+.lat-alts{display:flex;flex-wrap:wrap;gap:7px}.lat-alts button{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1 var(--ui);cursor:pointer}
+.lat-fancy{display:grid;gap:7px}.lat-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;direction:ltr;text-align:start}
+.lat-f span{font-size:20px;overflow-wrap:anywhere}.lat-f small{flex:none;color:var(--gold);font:600 12px/1 var(--ui)}.lat-more{color:var(--gold);font-weight:700}

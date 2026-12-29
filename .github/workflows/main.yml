@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Send every page to IndexNow
+        type: boolean
+        default: false
   schedule:
     - cron: "17 3 * * *" # إعادة بناء يومية حتى تبقى تواريخ العدّادات صحيحة
 permissions:
@@ -26,7 +31,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: indexnow
-          path: indexnow-changed.json
+          path: |
+            indexnow-changed.json
+            indexnow-all.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -44,7 +51,16 @@ jobs:
           name: indexnow
       - name: Tell Bing/Yandex about new and changed pages (IndexNow)
         continue-on-error: true
+        env:
+          ALL: ${{ inputs.indexnow_all }}
         run: |
-          N=$(python3 -c "import json;print(len(json.load(open('indexnow-changed.json'))['urlList']))")
-          echo "Changed pages: $N"
-          if [ "$N" -gt 0 ]; then sleep 20; curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @indexnow-changed.json; fi
+          F=indexnow-changed.json; [ "$ALL" = "true" ] && F=indexnow-all.json
+          N=$(python3 -c "import json;print(len(json.load(open('$F'))['urlList']))")
+          echo "Pages to send: $N"
+          [ "$N" -gt 0 ] || exit 0
+          for i in 1 2 3 4 5 6; do
+            sleep 30
+            C=$(curl -s -o /dev/null -w "%{http_code}" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @$F)
+            echo "IndexNow try $i: HTTP $C"
+            case $C in 200|202) exit 0;; esac
+          done

@@ -1219,6 +1219,7 @@ for (const u of pages) {
 write("indexnow-manifest.json", JSON.stringify(MAN));
 write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 fs.writeFileSync("indexnow-changed.json", JSON.stringify({ host: new URL(ORIGIN).host, key: INDEXNOW_KEY, keyLocation: `${ORIGIN}/${INDEXNOW_KEY}.txt`, urlList: CHANGED.slice(0, 9000) }));
+fs.writeFileSync("indexnow-all.json", JSON.stringify({ host: new URL(ORIGIN).host, key: INDEXNOW_KEY, keyLocation: `${ORIGIN}/${INDEXNOW_KEY}.txt`, urlList: pages.map((u) => ORIGIN + u) }));
 console.log(`IndexNow: ${CHANGED.length} صفحة جديدة أو معدّلة`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${ORIGIN}${u}</loc><lastmod>${MAN[u][1]}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

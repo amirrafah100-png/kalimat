@@ -1062,3 +1062,15 @@ html.noscroll{overflow:hidden}
 .pg-dw,.pg-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.pg-dw span{font-size:11.5px;color:var(--mute,#777)}
 .pg-days i{font-style:normal;padding:7px 0;border-radius:9px;font-size:14px;font-weight:600}.pg-days i.now{outline:2px solid var(--ink);outline-offset:-2px}
 .pg-tbl{display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pg-tr{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px;padding:10px;border-bottom:1px solid var(--line);font-size:14px}.pg-tr:last-child{border:0}.pg-th{background:var(--card);font-weight:700;font-size:13px}
+/* ألغاز ونكت ومسابقات */
+.rd-day{margin:6px 0 14px}.rd-day h2,.rd-sec h2{font-size:19px;margin:18px 0 10px}.rd-sec h2 a{color:inherit;text-decoration:none}
+.rd,.jk{position:relative;padding:14px 16px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.rd-day .rd,.rd-day .jk{border-color:#C89B3C;box-shadow:0 6px 20px rgba(200,155,60,.15)}
+.rd-q,.jk p{margin:0 0 8px;font-weight:600;line-height:1.8;font-size:16.5px}.rd details summary{cursor:pointer;color:#B07E1E;font-weight:700;list-style:none;display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(200,155,60,.12)}
+.rd details summary::-webkit-details-marker{display:none}.rd details[open] summary{display:none}.rd-a{margin:6px 0 0;font-size:16.5px;color:#2F8A4E}.rd-x{margin:6px 0 0;color:var(--mute,#777);line-height:1.7;font-size:14.5px}
+.rd-c{font:inherit;font-size:13px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);background:var(--bg,#f5f5f5);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.rd>.rd-c{position:absolute;inset-inline-end:10px;bottom:10px}.jk-b{display:flex;gap:8px}
+.rd-more{display:inline-block;margin:4px 0 8px;font-weight:700;color:#B07E1E;text-decoration:none}
+.md-a.ok{border-color:#2F8A4E;background:rgba(47,138,78,.14)}.md-a.no{border-color:#C0392B;background:rgba(192,57,43,.1)}
+.qz-x{margin:10px 0;line-height:1.7;color:var(--mute,#666)}.qz .sc-go[data-next]{margin-top:10px}.qz-end{text-align:center}.qz-score{font-size:42px;font-weight:800;margin:6px 0 0}.qz-t{font-size:19px;font-weight:700;margin:4px 0 10px}
+.fr-cv{aspect-ratio:1;touch-action:none;cursor:grab}.fr-p button{font-size:13.5px}.fr .im-f{margin:10px 0}.fr-up{margin-bottom:6px}

@@ -2,9 +2,9 @@
   "new": {
     "long": {
       "slug": "long-meaningful-quotes", "color": "long", "nav": "Long quotes",
-      "title": "Long Meaningful Quotes About Love, Life and Family",
+      "title": "Long Meaningful Quotes and Paragraphs About Love, Life and Family",
       "h1": "Long meaningful quotes",
-      "desc": "Long, meaningful quotes about love, life, mothers and friendship. Copy them or save as an image for your status.",
+      "desc": "Long meaningful quotes and short paragraphs about love, life, family and friendship. Copy them or turn them into a beautiful image.",
       "intro": "For the moments one sentence isn't enough: slightly longer words that say everything in your heart.",
       "quotes": [
         "Love isn't finding someone you can live with; it's finding someone you can't imagine living without. Their voice becomes your calm, their absence an unanswered question, and their presence a home you keep returning to.",
@@ -19,9 +19,9 @@
     },
     "proverbs": {
       "slug": "proverbs-and-sayings", "color": "proverbs", "nav": "Proverbs",
-      "title": "Famous Proverbs and Wise Sayings",
+      "title": "Proverbs and Sayings: Famous Proverbs From Around the World",
       "h1": "Proverbs and wise sayings",
-      "desc": "Famous proverbs and wise sayings about life, patience, friendship and hard work. Copy them or save as an image.",
+      "desc": "Famous proverbs and wise sayings from around the world: Arabic, Turkish, English, Chinese and African proverbs with deep meanings.",
       "intro": "Short sayings passed down for generations: few words, a lot of meaning.",
       "quotes": [
         "Actions speak louder than words.",

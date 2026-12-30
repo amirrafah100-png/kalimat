@@ -5100,5 +5100,4533 @@
 "q": 1,
 "m": "\"Benim Rabbim Allah'tır\" anlamına gelir. Hz. İlyas'ın adıdır."
 }
+],
+"en": [
+{
+"s": "mohammed",
+"n": "Mohammed",
+"ar": "محمد",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "Praised again and again for his many fine qualities; the name of the Prophet ﷺ.",
+"alt": [
+"Muhammad",
+"Mohammad",
+"Muhammed"
+]
+},
+{
+"s": "ahmed",
+"n": "Ahmed",
+"ar": "أحمد",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "The one who praises Allah the most and is most deserving of praise; one of the names of the Prophet ﷺ, foretold by Jesus (Isa, peace be upon him).",
+"alt": [
+"Ahmad",
+"Ahmet"
+]
+},
+{
+"s": "ali",
+"n": "Ali",
+"ar": "علي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Lofty in rank and high in status; the name of the companion Ali ibn Abi Talib (may Allah be pleased with him).",
+"alt": [
+"Aly"
+]
+},
+{
+"s": "omar",
+"n": "Omar",
+"ar": "عمر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From 'umr (life) and 'umran (thriving): long-lived, one who fills a place with goodness; the name of Caliph Umar ibn al-Khattab.",
+"alt": [
+"Umar",
+"Omer"
+]
+},
+{
+"s": "youssef",
+"n": "Yousef",
+"ar": "يوسف",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Derived from Hebrew, meaning \"God will increase\"; the name of the Prophet Yusuf (Joseph, peace be upon him), proverbial for his beauty.",
+"alt": [
+"Yusuf",
+"Youssef",
+"Yosef"
+]
+},
+{
+"s": "khaled",
+"n": "Khaled",
+"ar": "خالد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Everlasting and enduring; one whose remembrance never fades.",
+"alt": [
+"Khalid",
+"Khaleed"
+]
+},
+{
+"s": "abdullah",
+"n": "Abdullah",
+"ar": "عبدالله",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Servant who obeys Allah; among the names most beloved to Allah.",
+"alt": [
+"Abdallah",
+"Abdulla"
+]
+},
+{
+"s": "ibrahim",
+"n": "Ibrahim",
+"ar": "إبراهيم",
+"g": "m",
+"o": "Syriac/Aramaic",
+"q": 1,
+"m": "Said to mean \"merciful father\" or \"father of multitudes\"; the Friend of Allah (Khalil Allah) and father of the prophets, peace be upon him.",
+"alt": [
+"Ebrahim",
+"Ibraheem"
+]
+},
+{
+"s": "hassan",
+"n": "Hassan",
+"ar": "حسن",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Handsome and good, in both appearance and character.",
+"alt": [
+"Hasan",
+"Hasaan"
+]
+},
+{
+"s": "hussein",
+"n": "Hussein",
+"ar": "حسين",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of Hassan used as a term of endearment, meaning the handsome, good one.",
+"alt": [
+"Husain",
+"Hussain",
+"Hossein"
+]
+},
+{
+"s": "mustafa",
+"n": "Mustafa",
+"ar": "مصطفى",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "The chosen and selected one; a title of the Prophet ﷺ.",
+"alt": [
+"Mostafa",
+"Moustafa",
+"Mustapha"
+]
+},
+{
+"s": "mahmoud",
+"n": "Mahmoud",
+"ar": "محمود",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Praiseworthy; one who is commended for his good qualities.",
+"alt": [
+"Mahmood",
+"Mahmud"
+]
+},
+{
+"s": "saeed",
+"n": "Saeed",
+"ar": "سعيد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Very happy and joyful; fortunate and blessed with success.",
+"alt": [
+"Said",
+"Sayeed",
+"Saied"
+]
+},
+{
+"s": "karim",
+"n": "Karim",
+"ar": "كريم",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Generous and bountiful, giving abundantly; Al-Karim is one of the Beautiful Names of Allah.",
+"alt": [
+"Kareem",
+"Karem"
+]
+},
+{
+"s": "tarek",
+"n": "Tarek",
+"ar": "طارق",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "The star that rises at night; at-Tariq is \"the one who comes by night\".",
+"alt": [
+"Tariq",
+"Tarik",
+"Tareq"
+]
+},
+{
+"s": "yasser",
+"n": "Yasser",
+"ar": "ياسر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Easygoing, gentle and lenient, from yusr (ease).",
+"alt": [
+"Yasir",
+"Yaser"
+]
+},
+{
+"s": "sami",
+"n": "Sami",
+"ar": "سامي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "High, lofty and elevated in rank.",
+"alt": [
+"Samy",
+"Samee"
+]
+},
+{
+"s": "rami",
+"n": "Rami",
+"ar": "رامي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "An archer; one skilled at shooting arrows.",
+"alt": [
+"Ramy",
+"Ramee"
+]
+},
+{
+"s": "fadi",
+"n": "Fadi",
+"ar": "فادي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who sacrifices himself for others and gives of himself for their sake.",
+"alt": [
+"Fady",
+"Fadee"
+]
+},
+{
+"s": "mazen",
+"n": "Mazen",
+"ar": "مازن",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Rain-bearing clouds, from muzn (white rain clouds).",
+"alt": [
+"Mazin",
+"Mazan"
+]
+},
+{
+"s": "ziad",
+"n": "Ziad",
+"ar": "زياد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Increase, growth and abundance.",
+"alt": [
+"Ziyad",
+"Zeyad"
+]
+},
+{
+"s": "hamza",
+"n": "Hamza",
+"ar": "حمزة",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The lion; strong and steadfast; the name of the Prophet's ﷺ uncle, the Master of Martyrs.",
+"alt": [
+"Hamzah",
+"Hamzeh"
+]
+},
+{
+"s": "anas",
+"n": "Anas",
+"ar": "أنس",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Companionship, affection, friendliness and pleasant company.",
+"alt": [
+"Anass",
+"Annas"
+]
+},
+{
+"s": "adam",
+"n": "Adam",
+"ar": "آدم",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "From adim al-ard, the surface of the earth; the father of mankind and the first of the prophets, peace be upon him.",
+"alt": [
+"Adem",
+"Aadam"
+]
+},
+{
+"s": "iyad",
+"n": "Iyad",
+"ar": "إياد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Strong and firm; something relied upon for support and protection.",
+"alt": [
+"Eyad",
+"Iyaad"
+]
+},
+{
+"s": "ammar",
+"n": "Ammar",
+"ar": "عمار",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who builds up and populates the earth; strong in faith.",
+"alt": [
+"Amar",
+"Ammaar"
+]
+},
+{
+"s": "bilal",
+"n": "Bilal",
+"ar": "بلال",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Water and moisture that quench the throat; the name of the Prophet's ﷺ muezzin.",
+"alt": [
+"Belal",
+"Bilaal"
+]
+},
+{
+"s": "suleiman",
+"n": "Suleiman",
+"ar": "سليمان",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Linked to peace (salam) and safety; the name of the Prophet Sulayman (Solomon, peace be upon him).",
+"alt": [
+"Sulaiman",
+"Sulayman",
+"Suleyman"
+]
+},
+{
+"s": "faisal",
+"n": "Faisal",
+"ar": "فيصل",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A ruler who judges decisively between truth and falsehood; also a sharp, cutting sword.",
+"alt": [
+"Faysal",
+"Feisal"
+]
+},
+{
+"s": "fahad",
+"n": "Fahad",
+"ar": "فهد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The cheetah (leopard), a swift predator; a symbol of strength and speed.",
+"alt": [
+"Fahd",
+"Fahed"
+]
+},
+{
+"s": "sultan",
+"n": "Sultan",
+"ar": "سلطان",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A ruler with power and sovereignty; also authority, proof and evidence.",
+"alt": [
+"Soltan",
+"Sultaan"
+]
+},
+{
+"s": "majed",
+"n": "Majed",
+"ar": "ماجد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Noble and generous, possessing glory and high standing.",
+"alt": [
+"Majid",
+"Maajid"
+]
+},
+{
+"s": "rashed",
+"n": "Rashed",
+"ar": "راشد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Rightly guided; one who follows the path of what is right.",
+"alt": [
+"Rashid",
+"Rasheed",
+"Rached"
+]
+},
+{
+"s": "salem",
+"n": "Salem",
+"ar": "سالم",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Free of flaws and blemishes; safe from harm.",
+"alt": [
+"Salim",
+"Saalim"
+]
+},
+{
+"s": "nasser",
+"n": "Nasser",
+"ar": "ناصر",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Helper and supporter; the victorious one.",
+"alt": [
+"Nasir",
+"Naser"
+]
+},
+{
+"s": "jassim",
+"n": "Jassim",
+"ar": "جاسم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Of large, strong build.",
+"alt": [
+"Jasim",
+"Jasem"
+]
+},
+{
+"s": "abdulrahman",
+"n": "Abdulrahman",
+"ar": "عبدالرحمن",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant humbly submitting to the Most Merciful (Ar-Rahman); among the names most beloved to Allah.",
+"alt": [
+"Abdul Rahman",
+"Abdurrahman",
+"Abdelrahman"
+]
+},
+{
+"s": "abdulaziz",
+"n": "Abdulaziz",
+"ar": "عبدالعزيز",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of Allah, Al-Aziz: the Mighty, the Strong, the Prevailing.",
+"alt": [
+"Abdul Aziz",
+"Abdelaziz"
+]
+},
+{
+"s": "turki",
+"n": "Turki",
+"ar": "تركي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Relating to the Turks; a name widespread in the Gulf and associated with strength and courage.",
+"alt": [
+"Torki"
+]
+},
+{
+"s": "nawaf",
+"n": "Nawaf",
+"ar": "نواف",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "High and towering, from anafa (to rise above).",
+"alt": [
+"Nawaaf"
+]
+},
+{
+"s": "badr",
+"n": "Badr",
+"ar": "بدر",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "The full moon; a sign of beauty and radiance.",
+"alt": [
+"Bader",
+"Badar"
+]
+},
+{
+"s": "hisham",
+"n": "Hisham",
+"ar": "هشام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Generous and hospitable, from hashm: breaking bread to feed people.",
+"alt": [
+"Hesham",
+"Hicham"
+]
+},
+{
+"s": "walid",
+"n": "Walid",
+"ar": "وليد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A newborn child.",
+"alt": [
+"Waleed",
+"Oualid"
+]
+},
+{
+"s": "maher",
+"n": "Maher",
+"ar": "ماهر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Skilled and adept; a master of his work.",
+"alt": [
+"Mahir",
+"Maaher"
+]
+},
+{
+"s": "jamal",
+"n": "Jamal",
+"ar": "جمال",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Beauty and grace in appearance and character.",
+"alt": [
+"Jamaal",
+"Gamal"
+]
+},
+{
+"s": "ayman",
+"n": "Ayman",
+"ar": "أيمن",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Blessed and fortunate; also \"of the right-hand side\".",
+"alt": [
+"Aiman",
+"Aymen"
+]
+},
+{
+"s": "basel",
+"n": "Basel",
+"ar": "باسل",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A brave hero who knows no fear.",
+"alt": [
+"Basil",
+"Bassel"
+]
+},
+{
+"s": "riyad",
+"n": "Riyad",
+"ar": "رياض",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of rawda: gardens and green orchards.",
+"alt": [
+"Riad",
+"Riyadh"
+]
+},
+{
+"s": "yahya",
+"n": "Yahya",
+"ar": "يحيى",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "From hayat (life), meaning \"he lives\"; the name of the Prophet Yahya (John, peace be upon him).",
+"alt": [
+"Yehia",
+"Yahia"
+]
+},
+{
+"s": "zakaria",
+"n": "Zakaria",
+"ar": "زكريا",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Derived from Hebrew, meaning \"God has remembered\"; the name of the Prophet Zakariya (Zechariah, peace be upon him).",
+"alt": [
+"Zakariya",
+"Zakariyya",
+"Zakarya"
+]
+},
+{
+"s": "ismail",
+"n": "Ismail",
+"ar": "إسماعيل",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Means \"God has heard\"; the Prophet Ismail (Ishmael), son of Ibrahim, peace be upon them both.",
+"alt": [
+"Ismael",
+"Ismaeel",
+"Esmail"
+]
+},
+{
+"s": "moussa",
+"n": "Moussa",
+"ar": "موسى",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Said to mean \"drawn out of the water\"; the Prophet Musa (Moses), who spoke with Allah, peace be upon him.",
+"alt": [
+"Musa",
+"Mousa",
+"Moosa"
+]
+},
+{
+"s": "issa",
+"n": "Issa",
+"ar": "عيسى",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Traced to \"Yeshua\", meaning salvation; the Prophet Isa (Jesus, peace be upon him).",
+"alt": [
+"Isa",
+"Eisa",
+"Essa"
+]
+},
+{
+"s": "hadi",
+"n": "Hadi",
+"ar": "هادي",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "One who guides others to goodness; also calm and gentle.",
+"alt": [
+"Haadi",
+"Hady"
+]
+},
+{
+"s": "malek",
+"n": "Malek",
+"ar": "مالك",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Owner of dominion and authority; one who possesses something.",
+"alt": [
+"Malik",
+"Maalik"
+]
+},
+{
+"s": "taym",
+"n": "Taym",
+"ar": "تيم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant (\"Taym Allah\" means servant of Allah); it also conveys intense love.",
+"alt": [
+"Taim",
+"Teym"
+]
+},
+{
+"s": "kenan",
+"n": "Kenan",
+"ar": "كنان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Cover and protection; a kinana is a quiver for arrows.",
+"alt": [
+"Kinan",
+"Kanan"
+]
+},
+{
+"s": "saif",
+"n": "Saif",
+"ar": "سيف",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The sword; a symbol of strength and courage.",
+"alt": [
+"Sayf",
+"Seif"
+]
+},
+{
+"s": "ghaith",
+"n": "Ghaith",
+"ar": "غيث",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Abundant, beneficial rain that comes after drought.",
+"alt": [
+"Ghayth",
+"Gaith"
+]
+},
+{
+"s": "laith",
+"n": "Laith",
+"ar": "ليث",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The brave, strong lion.",
+"alt": [
+"Layth",
+"Leith"
+]
+},
+{
+"s": "othman",
+"n": "Othman",
+"ar": "عثمان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A name for the chick of the bustard bird; the name of Caliph Uthman ibn Affan, \"Possessor of the Two Lights\".",
+"alt": [
+"Uthman",
+"Usman",
+"Osman"
+]
+},
+{
+"s": "nizar",
+"n": "Nizar",
+"ar": "نزار",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Little, few (from nazr); the name of one of the ancestors of the Arabs.",
+"alt": [
+"Nezar",
+"Nizaar"
+]
+},
+{
+"s": "wassim",
+"n": "Wassim",
+"ar": "وسيم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Handsome, with a fair face and appearance.",
+"alt": [
+"Wasim",
+"Waseem"
+]
+},
+{
+"s": "osama",
+"n": "Osama",
+"ar": "أسامة",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A name for the lion; a sign of strength and majesty.",
+"alt": [
+"Usama",
+"Usamah",
+"Oussama"
+]
+},
+{
+"s": "fatima",
+"n": "Fatima",
+"ar": "فاطمة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A girl who has been weaned; the name of Fatimah al-Zahra, daughter of the Prophet ﷺ.",
+"alt": [
+"Fatimah",
+"Fatma",
+"Fathima"
+]
+},
+{
+"s": "aisha",
+"n": "Aisha",
+"ar": "عائشة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "She who lives a happy, good life; the name of the Mother of the Believers Aisha (may Allah be pleased with her).",
+"alt": [
+"Aysha",
+"Aishah",
+"Aicha"
+]
+},
+{
+"s": "maryam",
+"n": "Maryam",
+"ar": "مريم",
+"g": "f",
+"o": "Hebrew",
+"q": 1,
+"m": "Said to mean \"devout worshipper\" or \"servant of the Lord\"; the name of Maryam (Mary), mother of Isa, peace be upon them both.",
+"alt": [
+"Mariam",
+"Maryum",
+"Mariyam"
+]
+},
+{
+"s": "sarah",
+"n": "Sarah",
+"ar": "سارة",
+"g": "f",
+"o": "Hebrew",
+"q": 0,
+"m": "Princess, lady; in Arabic it is linked to surur (joy). The name of the wife of the Prophet Ibrahim (peace be upon him).",
+"alt": [
+"Sara",
+"Saara"
+]
+},
+{
+"s": "noor",
+"n": "Noor",
+"ar": "نور",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Light and radiance that dispels darkness; given to both boys and girls.",
+"alt": [
+"Nour",
+"Nur"
+]
+},
+{
+"s": "layla",
+"n": "Layla",
+"ar": "ليلى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From layl (night); a symbol of calm beauty, made famous by the story of Qays and Layla.",
+"alt": [
+"Laila",
+"Leila",
+"Laylah"
+]
+},
+{
+"s": "hiba",
+"n": "Hiba",
+"ar": "هبة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A gift given freely, with nothing expected in return.",
+"alt": [
+"Heba",
+"Hibah"
+]
+},
+{
+"s": "rana",
+"n": "Rana",
+"ar": "رنا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From \"rana ilayhi\", to gaze steadily and calmly; a beautiful girl one keeps gazing at.",
+"alt": [
+"Ranaa"
+]
+},
+{
+"s": "reem",
+"n": "Reem",
+"ar": "ريم",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The pure white gazelle; a symbol of grace and beauty.",
+"alt": [
+"Rim",
+"Riem"
+]
+},
+{
+"s": "dana",
+"n": "Dana",
+"ar": "دانة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A large, precious pearl.",
+"alt": [
+"Daana",
+"Danah"
+]
+},
+{
+"s": "jana",
+"n": "Jana",
+"ar": "جنى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Fruit picked fresh; anything good that one gains.",
+"alt": [
+"Janaa"
+]
+},
+{
+"s": "leen",
+"n": "Leen",
+"ar": "لين",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Gentleness, softness and tenderness.",
+"alt": [
+"Lin",
+"Lyn"
+]
+},
+{
+"s": "malak",
+"n": "Malak",
+"ar": "ملك",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A queen, a woman of authority; it is also read \"malak\", meaning an angel.",
+"alt": []
+},
+{
+"s": "raghad",
+"n": "Raghad",
+"ar": "رغد",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "An easy, comfortable and pleasant life.",
+"alt": [
+"Raghd"
+]
+},
+{
+"s": "shahd",
+"n": "Shahd",
+"ar": "شهد",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Pure honey still in the comb; a symbol of sweetness.",
+"alt": [
+"Shahad",
+"Shahed"
+]
+},
+{
+"s": "lama",
+"n": "Lama",
+"ar": "لمى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The attractive dark tint of the lips, considered a mark of beauty by the Arabs.",
+"alt": [
+"Lamaa"
+]
+},
+{
+"s": "amal",
+"n": "Amal",
+"ar": "أمل",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Hope; looking forward to what one wishes for.",
+"alt": [
+"Amaal"
+]
+},
+{
+"s": "salma",
+"n": "Salma",
+"ar": "سلمى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From salama (safety) and salam (peace); one free of flaws.",
+"alt": [
+"Selma",
+"Salmaa"
+]
+},
+{
+"s": "yara",
+"n": "Yara",
+"ar": "يارا",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "Most sources trace it to Persian, meaning strength and ability; it is also used to mean \"friend\".",
+"alt": [
+"Yarah"
+]
+},
+{
+"s": "tala",
+"n": "Tala",
+"ar": "تالا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A small palm tree; it has recently become popular with the meaning \"gold\".",
+"alt": [
+"Talah",
+"Talaa"
+]
+},
+{
+"s": "mayar",
+"n": "Mayar",
+"ar": "ميار",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "She who brings mira, i.e. food and provisions.",
+"alt": [
+"Mayyar",
+"Maiar"
+]
+},
+{
+"s": "ghala",
+"n": "Ghala",
+"ar": "غلا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From ghala' (value, preciousness): the dear, precious beloved.",
+"alt": [
+"Ghalaa"
+]
+},
+{
+"s": "joud",
+"n": "Joud",
+"ar": "جود",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Generosity, munificence and giving; given to both boys and girls.",
+"alt": [
+"Jude",
+"Jood",
+"Joude"
+]
+},
+{
+"s": "rahaf",
+"n": "Rahaf",
+"ar": "رهف",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Delicacy, gentleness and refined sensitivity.",
+"alt": [
+"Rahaaf"
+]
+},
+{
+"s": "dima",
+"n": "Dima",
+"ar": "ديما",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Steady, gentle rain without thunder or lightning.",
+"alt": [
+"Deema",
+"Dimah"
+]
+},
+{
+"s": "razan",
+"n": "Razan",
+"ar": "رزان",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Composed, dignified and calm.",
+"alt": [
+"Razaan",
+"Rezan"
+]
+},
+{
+"s": "lana",
+"n": "Lana",
+"ar": "لانا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From softness and tenderness; also said to be a plant that is soft to the touch.",
+"alt": [
+"Lanaa"
+]
+},
+{
+"s": "bayan",
+"n": "Bayan",
+"ar": "بيان",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Eloquence, clarity and the ability to express oneself.",
+"alt": [
+"Bayaan"
+]
+},
+{
+"s": "aya",
+"n": "Aya",
+"ar": "آية",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A sign and a miracle; also a verse of the Holy Quran.",
+"alt": [
+"Ayah",
+"Aaya"
+]
+},
+{
+"s": "zainab",
+"n": "Zainab",
+"ar": "زينب",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A beautiful, fragrant tree; the name of Zainab, daughter of the Prophet ﷺ.",
+"alt": [
+"Zaynab",
+"Zeinab",
+"Zenab"
+]
+},
+{
+"s": "khadija",
+"n": "Khadija",
+"ar": "خديجة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A girl born before full term; the name of the Mother of the Believers Khadijah (may Allah be pleased with her).",
+"alt": [
+"Khadijah",
+"Khadeeja"
+]
+},
+{
+"s": "hala",
+"n": "Hala",
+"ar": "حلا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Sweetness and beauty; also said to mean adornment and jewelry.",
+"alt": [
+"Halaa"
+]
+},
+{
+"s": "rawan",
+"n": "Rawan",
+"ar": "روان",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From rawa' (a pleasing appearance); also said to be a kind of beautiful tree.",
+"alt": [
+"Rawaan"
+]
+},
+{
+"s": "hind",
+"n": "Hind",
+"ar": "هند",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A herd of a hundred camels; one of the oldest women's names among the Arabs.",
+"alt": []
+},
+{
+"s": "nadia",
+"n": "Nadia",
+"ar": "نادية",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Moist and generous, from nadawa and nada (dew).",
+"alt": [
+"Nadiya",
+"Nadiah"
+]
+},
+{
+"s": "mona",
+"n": "Mona",
+"ar": "منى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of munya: wishes, the things one longs for.",
+"alt": [
+"Muna",
+"Mouna"
+]
+},
+{
+"s": "yasmin",
+"n": "Yasmin",
+"ar": "ياسمين",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "A fragrant white flower (jasmine); the name is of Persian origin.",
+"alt": [
+"Yasmeen",
+"Yasmine",
+"Jasmine"
+]
+},
+{
+"s": "israa",
+"n": "Israa",
+"ar": "إسراء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Travelling by night; linked to the miracle of the Night Journey (al-Isra') of the Prophet ﷺ.",
+"alt": [
+"Isra",
+"Esraa"
+]
+},
+{
+"s": "alaa",
+"n": "Alaa",
+"ar": "آلاء",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Blessings and bounties, as in the verse \"So which of the favors of your Lord would you deny?\"",
+"alt": [
+"Ala",
+"Ala'a"
+]
+},
+{
+"s": "asmaa",
+"n": "Asmaa",
+"ar": "أسماء",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Plural of ism (name), also said to come from sumuww (loftiness); the name of Asma bint Abi Bakr, \"She of the Two Belts\".",
+"alt": [
+"Asma",
+"Esma"
+]
+},
+{
+"s": "rahma",
+"n": "Rahma",
+"ar": "رحمة",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Compassion, kindness and mercy.",
+"alt": [
+"Rahmah"
+]
+},
+{
+"s": "salwa",
+"n": "Salwa",
+"ar": "سلوى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Anything that consoles and drives away worry; also the quail mentioned alongside manna (al-Mann wa al-Salwa).",
+"alt": [
+"Salwah"
+]
+},
+{
+"s": "lujain",
+"n": "Lujain",
+"ar": "لجين",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Silver.",
+"alt": [
+"Lujayn",
+"Loujain"
+]
+},
+{
+"s": "jamila",
+"n": "Jamila",
+"ar": "جميلة",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Beautiful in appearance and character.",
+"alt": [
+"Jameela",
+"Jamilah"
+]
+},
+{
+"s": "hanan",
+"n": "Hanan",
+"ar": "حنان",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Mercy, affection and tenderness.",
+"alt": [
+"Hanaan"
+]
+},
+{
+"s": "iman",
+"n": "Iman",
+"ar": "إيمان",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Belief, trust and certainty in Allah.",
+"alt": [
+"Eman",
+"Imaan"
+]
+},
+{
+"s": "rima",
+"n": "Rima",
+"ar": "ريما",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The white gazelle; a variant of Reem.",
+"alt": [
+"Reema",
+"Rimah"
+]
+},
+{
+"s": "sidra",
+"n": "Sidra",
+"ar": "سدرة",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "The lote tree; Sidrat al-Muntaha is a tree in the seventh heaven.",
+"alt": [
+"Sidrah"
+]
+},
+{
+"s": "tasneem",
+"n": "Tasneem",
+"ar": "تسنيم",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A spring in Paradise from which those brought near to Allah drink.",
+"alt": [
+"Tasnim",
+"Tasnime"
+]
+},
+{
+"s": "lina",
+"n": "Lina",
+"ar": "لينا",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A tender, supple palm tree; also gentleness and kindness.",
+"alt": [
+"Leena",
+"Lena"
+]
+},
+{
+"s": "roaa",
+"n": "Roaa",
+"ar": "رؤى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of ru'ya: the beautiful dreams one sees in sleep.",
+"alt": [
+"Roa",
+"Ruaa"
+]
+},
+{
+"s": "shaimaa",
+"n": "Shaimaa",
+"ar": "شيماء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A girl with a beauty mark; the name of the Prophet's ﷺ foster sister.",
+"alt": [
+"Shaima",
+"Shayma"
+]
+},
+{
+"s": "duaa",
+"n": "Duaa",
+"ar": "دعاء",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Supplication and humble prayer to Allah.",
+"alt": [
+"Dua",
+"Doaa"
+]
+},
+{
+"s": "batool",
+"n": "Batool",
+"ar": "بتول",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "One wholly devoted to the worship of Allah; a title of Maryam and of Fatimah.",
+"alt": [
+"Batul",
+"Batoul"
+]
+},
+{
+"s": "ghadeer",
+"n": "Ghadeer",
+"ar": "غدير",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A pool of water left behind by a flood.",
+"alt": [
+"Ghadir"
+]
+},
+{
+"s": "lubna",
+"n": "Lubna",
+"ar": "لبنى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A fragrant tree that exudes a honey-like sap.",
+"alt": [
+"Lobna",
+"Lubnaa"
+]
+},
+{
+"s": "abeer",
+"n": "Abeer",
+"ar": "عبير",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A blend of perfumes; a sweet fragrance.",
+"alt": [
+"Abir"
+]
+},
+{
+"s": "nesreen",
+"n": "Nesreen",
+"ar": "نسرين",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "A kind of fragrant white rose.",
+"alt": [
+"Nasreen",
+"Nisrine",
+"Nasrin"
+]
+},
+{
+"s": "walaa",
+"n": "Walaa",
+"ar": "ولاء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Love, devotion and loyalty.",
+"alt": [
+"Wala"
+]
+},
+{
+"s": "rayan",
+"n": "Rayan",
+"ar": "ريان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Fully quenched after thirst; Ar-Rayyan is a gate of Paradise through which those who fast will enter.",
+"alt": [
+"Rayyan",
+"Raiyan"
+]
+},
+{
+"s": "amir",
+"n": "Amir",
+"ar": "أمير",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A ruler; one who holds command and leadership.",
+"alt": [
+"Ameer",
+"Emir"
+]
+},
+{
+"s": "nouh",
+"n": "Nouh",
+"ar": "نوح",
+"g": "m",
+"o": "Syriac/Aramaic",
+"q": 1,
+"m": "Said to mean rest and calm; the Prophet Nuh (Noah, peace be upon him).",
+"alt": [
+"Nuh",
+"Nooh"
+]
+},
+{
+"s": "dawood",
+"n": "Dawood",
+"ar": "داود",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Means \"beloved\"; the Prophet Dawud (David, peace be upon him).",
+"alt": [
+"Dawud",
+"Daoud",
+"Daud"
+]
+},
+{
+"s": "saleh",
+"n": "Saleh",
+"ar": "صالح",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "Upright; one who fulfils his duties. The name of the Prophet Salih (peace be upon him).",
+"alt": [
+"Salih"
+]
+},
+{
+"s": "yacoub",
+"n": "Yacoub",
+"ar": "يعقوب",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Linked to the meaning of 'aqib (heel, one who follows after); the name of the Prophet Yaqub (Jacob, peace be upon him).",
+"alt": [
+"Yaqub",
+"Yakub",
+"Yaqoob"
+]
+},
+{
+"s": "ayoub",
+"n": "Ayoub",
+"ar": "أيوب",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "One who turns back to Allah in repentance; the Prophet Ayyub (Job), proverbial for his patience.",
+"alt": [
+"Ayub",
+"Ayyub",
+"Eyup"
+]
+},
+{
+"s": "younes",
+"n": "Younes",
+"ar": "يونس",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Means \"dove\" in Hebrew; the Prophet Yunus (Jonah), the companion of the whale.",
+"alt": [
+"Yunus",
+"Younis",
+"Yunes"
+]
+},
+{
+"s": "elias",
+"n": "Elias",
+"ar": "إلياس",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Means \"my God is Allah\"; the name of the Prophet Ilyas (Elijah, peace be upon him).",
+"alt": [
+"Ilyas",
+"Ilias"
+]
+},
+{
+"s": "idris",
+"n": "Idris",
+"ar": "إدريس",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "Associated with study and learning (dars); the name of the Prophet Idris (peace be upon him).",
+"alt": [
+"Idrees",
+"Edris"
+]
+},
+{
+"s": "houd",
+"n": "Houd",
+"ar": "هود",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "The name of the Prophet Hud (peace be upon him), who was sent to the people of 'Ad.",
+"alt": [
+"Hud",
+"Hood"
+]
+},
+{
+"s": "zaid",
+"n": "Zaid",
+"ar": "زيد",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "Increase and growth; the name of the only companion mentioned by name in the Quran.",
+"alt": [
+"Zayd",
+"Zayed"
+]
+},
+{
+"s": "luqman",
+"n": "Luqman",
+"ar": "لقمان",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "The name of the wise man after whom Surat Luqman is named; associated with wisdom.",
+"alt": [
+"Lukman",
+"Loqman"
+]
+},
+{
+"s": "adel",
+"n": "Adel",
+"ar": "عادل",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Fair and just; one who judges with justice and truth.",
+"alt": [
+"Adil",
+"Aadil"
+]
+},
+{
+"s": "akram",
+"n": "Akram",
+"ar": "أكرم",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Most generous and giving.",
+"alt": [
+"Akrem"
+]
+},
+{
+"s": "anwar",
+"n": "Anwar",
+"ar": "أنور",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Most radiant, luminous and bright.",
+"alt": [
+"Anouar",
+"Anwer"
+]
+},
+{
+"s": "bashir",
+"n": "Bashir",
+"ar": "بشير",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Bearer of good news and joy.",
+"alt": [
+"Basheer",
+"Bachir"
+]
+},
+{
+"s": "jawad",
+"n": "Jawad",
+"ar": "جواد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Generous and open-handed; also a swift, purebred horse.",
+"alt": [
+"Jawaad",
+"Javad"
+]
+},
+{
+"s": "hazem",
+"n": "Hazem",
+"ar": "حازم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Firm and in control of his affairs; wise in his decisions.",
+"alt": [
+"Hazim"
+]
+},
+{
+"s": "reda",
+"n": "Reda",
+"ar": "رضا",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Contentment, acceptance and good-heartedness.",
+"alt": [
+"Rida",
+"Ridha",
+"Raza"
+]
+},
+{
+"s": "raed",
+"n": "Raed",
+"ar": "رائد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who goes ahead of his people to scout for water and pasture; a leader.",
+"alt": [
+"Raid",
+"Raeed"
+]
+},
+{
+"s": "zain",
+"n": "Zain",
+"ar": "زين",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Beauty and grace; the opposite of shayn (disgrace).",
+"alt": [
+"Zayn",
+"Zein"
+]
+},
+{
+"s": "shadi",
+"n": "Shadi",
+"ar": "شادي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A singer and chanter; also one who has acquired some knowledge and culture.",
+"alt": [
+"Shady",
+"Chadi"
+]
+},
+{
+"s": "salah",
+"n": "Salah",
+"ar": "صلاح",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Righteousness; the opposite of corruption.",
+"alt": [
+"Salaah"
+]
+},
+{
+"s": "taha",
+"n": "Taha",
+"ar": "طه",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "From the disjointed letters at the start of Surat Taha; given as a name for its blessing.",
+"alt": [
+"Taaha",
+"Toha"
+]
+},
+{
+"s": "yassin",
+"n": "Yassin",
+"ar": "ياسين",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "From the disjointed letters at the start of Surat Yasin; given as a name for its blessing.",
+"alt": [
+"Yaseen",
+"Yasin",
+"Yassine"
+]
+},
+{
+"s": "abdulkarim",
+"n": "Abdulkarim",
+"ar": "عبدالكريم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of Allah, the Most Generous, who gives abundantly.",
+"alt": [
+"Abdul Karim",
+"Abdelkarim"
+]
+},
+{
+"s": "abdulrahim",
+"n": "Abdulrahim",
+"ar": "عبدالرحيم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of Allah, the Most Merciful to His servants.",
+"alt": [
+"Abdul Rahim",
+"Abdurrahim"
+]
+},
+{
+"s": "abdulmalik",
+"n": "Abdulmalik",
+"ar": "عبدالملك",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of Allah, the King, Owner of all things.",
+"alt": [
+"Abdul Malik",
+"Abdelmalek"
+]
+},
+{
+"s": "abdulqader",
+"n": "Abdulqader",
+"ar": "عبدالقادر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of Allah, the All-Powerful over all things.",
+"alt": [
+"Abdul Qadir",
+"Abdelkader",
+"Abdulkadir"
+]
+},
+{
+"s": "ala",
+"n": "Alaa",
+"ar": "علاء",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Loftiness, honor and high status.",
+"alt": [
+"Ala",
+"Ala'a"
+]
+},
+{
+"s": "emad",
+"n": "Emad",
+"ar": "عماد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Support; the pillar on which a building stands.",
+"alt": [
+"Imad",
+"Emaad"
+]
+},
+{
+"s": "essam",
+"n": "Essam",
+"ar": "عصام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From 'isma (protection, safeguarding); originally the strap used to tie a waterskin.",
+"alt": [
+"Issam",
+"Esam"
+]
+},
+{
+"s": "ghassan",
+"n": "Ghassan",
+"ar": "غسان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The prime and vigor of youth; also the name of an ancient Arab tribe.",
+"alt": [
+"Ghasan"
+]
+},
+{
+"s": "fares",
+"n": "Fares",
+"ar": "فارس",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A rider skilled in horsemanship; a brave knight.",
+"alt": [
+"Faris"
+]
+},
+{
+"s": "firas",
+"n": "Firas",
+"ar": "فراس",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A name for the lion; also perceptive and intelligent.",
+"alt": [
+"Feras",
+"Firass"
+]
+},
+{
+"s": "fouad",
+"n": "Fouad",
+"ar": "فؤاد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "The heart, or said to be its innermost part.",
+"alt": [
+"Fuad",
+"Foad"
+]
+},
+{
+"s": "qasem",
+"n": "Qasem",
+"ar": "قاسم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who divides and distributes things fairly; the name of the Prophet's ﷺ son.",
+"alt": [
+"Qasim",
+"Kasim",
+"Kasem"
+]
+},
+{
+"s": "qusai",
+"n": "Qusai",
+"ar": "قصي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The distant one; the name of the Prophet's ﷺ ancestor Qusayy ibn Kilab.",
+"alt": [
+"Qusay",
+"Kosai"
+]
+},
+{
+"s": "louay",
+"n": "Louay",
+"ar": "لؤي",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The name of one of the Prophet's ﷺ ancestors, Lu'ayy ibn Ghalib.",
+"alt": [
+"Luay",
+"Loay"
+]
+},
+{
+"s": "majd",
+"n": "Majd",
+"ar": "مجد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Honor, glory and high standing.",
+"alt": []
+},
+{
+"s": "mohsen",
+"n": "Mohsen",
+"ar": "محسن",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "One who does good to people and performs good deeds.",
+"alt": [
+"Muhsin",
+"Mohsin"
+]
+},
+{
+"s": "murad",
+"n": "Murad",
+"ar": "مراد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The desired and sought-after; the goal one strives for.",
+"alt": [
+"Mourad",
+"Morad"
+]
+},
+{
+"s": "marwan",
+"n": "Marwan",
+"ar": "مروان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From marw, a hard white stone (flint); a sign of strength.",
+"alt": [
+"Merwan",
+"Marouane"
+]
+},
+{
+"s": "moaz",
+"n": "Moaz",
+"ar": "معاذ",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Refuge and shelter; the name of the companion Mu'adh ibn Jabal.",
+"alt": [
+"Muadh",
+"Muaz",
+"Moaaz"
+]
+},
+{
+"s": "motaz",
+"n": "Motaz",
+"ar": "معتز",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Mighty and strong; proud of his honor.",
+"alt": [
+"Mutaz",
+"Moataz",
+"Moutaz"
+]
+},
+{
+"s": "mansour",
+"n": "Mansour",
+"ar": "منصور",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Supported with victory and triumph.",
+"alt": [
+"Mansoor",
+"Mansur"
+]
+},
+{
+"s": "muhannad",
+"n": "Muhannad",
+"ar": "مهند",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A sword made of Indian steel.",
+"alt": [
+"Mohannad",
+"Mohanad"
+]
+},
+{
+"s": "moamen",
+"n": "Moamen",
+"ar": "مؤمن",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A believer in Allah and in what He has revealed.",
+"alt": [
+"Mumin",
+"Momen",
+"Moumen"
+]
+},
+{
+"s": "nader",
+"n": "Nader",
+"ar": "نادر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Rare and precious.",
+"alt": [
+"Nadir",
+"Naadir"
+]
+},
+{
+"s": "nabil",
+"n": "Nabil",
+"ar": "نبيل",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Virtuous, generous, noble and intelligent.",
+"alt": [
+"Nabeel"
+]
+},
+{
+"s": "hani",
+"n": "Hani",
+"ar": "هاني",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From hana' (well-being): happy and content.",
+"alt": [
+"Hany",
+"Haani"
+]
+},
+{
+"s": "haytham",
+"n": "Haytham",
+"ar": "هيثم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The young of the eagle or vulture.",
+"alt": [
+"Haitham",
+"Heitham"
+]
+},
+{
+"s": "wael",
+"n": "Wael",
+"ar": "وائل",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who seeks refuge in a safe place; also the name of an ancient Arab tribe.",
+"alt": [
+"Wail",
+"Wa'il"
+]
+},
+{
+"s": "yamen",
+"n": "Yamen",
+"ar": "يامن",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Blessed and fortunate, bringing good luck and goodness.",
+"alt": [
+"Yaamen"
+]
+},
+{
+"s": "yazan",
+"n": "Yazan",
+"ar": "يزن",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From the name of the ancient Yemeni king Dhu Yazan; a sign of honor and might.",
+"alt": [
+"Yazen",
+"Yezen"
+]
+},
+{
+"s": "aws",
+"n": "Aws",
+"ar": "أوس",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Gift and compensation; also a name for the wolf; the name of the Aws tribe of Medina.",
+"alt": [
+"Aus"
+]
+},
+{
+"s": "baraa",
+"n": "Baraa",
+"ar": "براء",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The first night of the lunar month; also innocent and free of sin.",
+"alt": [
+"Bara",
+"Baraa'"
+]
+},
+{
+"s": "tamer",
+"n": "Tamer",
+"ar": "تامر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who has plenty of dates and feeds them to people.",
+"alt": [
+"Tamir"
+]
+},
+{
+"s": "hatem",
+"n": "Hatem",
+"ar": "حاتم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A judge and ruler; made famous by Hatim al-Ta'i, proverbial for his generosity.",
+"alt": [
+"Hatim"
+]
+},
+{
+"s": "khalil",
+"n": "Khalil",
+"ar": "خليل",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A sincere, close friend; Khalil Allah (Friend of Allah) is the title of the Prophet Ibrahim (peace be upon him).",
+"alt": [
+"Khaleel",
+"Halil"
+]
+},
+{
+"s": "samer",
+"n": "Samer",
+"ar": "سامر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who stays up at night for conversation and company.",
+"alt": [
+"Saamer"
+]
+},
+{
+"s": "saad",
+"n": "Saad",
+"ar": "سعد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Good fortune, blessing and happiness.",
+"alt": [
+"Sa'ad",
+"Saed"
+]
+},
+{
+"s": "salman",
+"n": "Salman",
+"ar": "سلمان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From salama (safety); the name of the companion Salman al-Farisi.",
+"alt": [
+"Selman",
+"Salmaan"
+]
+},
+{
+"s": "suhaib",
+"n": "Suhaib",
+"ar": "صهيب",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of ashab (one whose hair has a reddish tint); the name of the companion Suhayb al-Rumi.",
+"alt": [
+"Suhayb",
+"Sohaib"
+]
+},
+{
+"s": "asem",
+"n": "Asem",
+"ar": "عاصم",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Protector and guardian who keeps others safe.",
+"alt": [
+"Asim",
+"Aasim"
+]
+},
+{
+"s": "obaida",
+"n": "Obaida",
+"ar": "عبيدة",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of 'abd (servant); made famous by the companion Abu Ubaidah ibn al-Jarrah.",
+"alt": [
+"Ubaida",
+"Ubaidah",
+"Obaidah"
+]
+},
+{
+"s": "adnan",
+"n": "Adnan",
+"ar": "عدنان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "From \"'adana bil-makan\", to settle in a place; the ancestor of the Adnanite Arabs.",
+"alt": [
+"Adnaan"
+]
+},
+{
+"s": "qais",
+"n": "Qais",
+"ar": "قيس",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Strength and toughness; made famous by Qays ibn al-Mulawwah, \"Majnun Layla\".",
+"alt": [
+"Qays",
+"Kais",
+"Kays"
+]
+},
+{
+"s": "musab",
+"n": "Musab",
+"ar": "مصعب",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A stallion camel that is hard to ride; the name of the companion Mus'ab ibn Umayr.",
+"alt": [
+"Mus'ab",
+"Mosab"
+]
+},
+{
+"s": "hashem",
+"n": "Hashem",
+"ar": "هاشم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who breaks bread and feeds people; the name of the Prophet's ﷺ ancestor.",
+"alt": [
+"Hashim",
+"Hachem"
+]
+},
+{
+"s": "humam",
+"n": "Humam",
+"ar": "همام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A brave, noble leader of great ambition.",
+"alt": [
+"Homam",
+"Humaam"
+]
+},
+{
+"s": "wissam",
+"n": "Wissam",
+"ar": "وسام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A badge or medal awarded as an honor.",
+"alt": [
+"Wisam",
+"Wesam"
+]
+},
+{
+"s": "ayham",
+"n": "Ayham",
+"ar": "أيهم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Brave and bold; also a high mountain.",
+"alt": [
+"Aiham",
+"Eyham"
+]
+},
+{
+"s": "basem",
+"n": "Basem",
+"ar": "باسم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Smiling, with a cheerful face.",
+"alt": [
+"Basim",
+"Bassem"
+]
+},
+{
+"s": "tamim",
+"n": "Tamim",
+"ar": "تميم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Complete and perfect in form, strong; also the name of an Arab tribe.",
+"alt": [
+"Tameem",
+"Temim"
+]
+},
+{
+"s": "jad",
+"n": "Jad",
+"ar": "جاد",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Earnest and hardworking; also said to mean generous, from jud (generosity).",
+"alt": [
+"Jaad"
+]
+},
+{
+"s": "amr",
+"n": "Amr",
+"ar": "عمرو",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Life and long life; made famous by the companion Amr ibn al-As.",
+"alt": [
+"Amro",
+"Amru"
+]
+},
+{
+"s": "siraj",
+"n": "Siraj",
+"ar": "سراج",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A shining lamp.",
+"alt": [
+"Seraj",
+"Siraaj"
+]
+},
+{
+"s": "thamer",
+"n": "Thamer",
+"ar": "ثامر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Fruitful, bearing fruit; a sign of generosity and giving.",
+"alt": [
+"Thamir"
+]
+},
+{
+"s": "azzam",
+"n": "Azzam",
+"ar": "عزام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Of firm resolve; determined in his affairs.",
+"alt": [
+"Azzaam"
+]
+},
+{
+"s": "ghanem",
+"n": "Ghanem",
+"ar": "غانم",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who wins spoils; the successful, profitable one.",
+"alt": [
+"Ghanim",
+"Ganem"
+]
+},
+{
+"s": "kamal",
+"n": "Kamal",
+"ar": "كمال",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Perfection; attaining the utmost in good qualities.",
+"alt": [
+"Kamaal",
+"Kemal"
+]
+},
+{
+"s": "munther",
+"n": "Munther",
+"ar": "منذر",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A warner who cautions against a bad outcome.",
+"alt": [
+"Munzir",
+"Monzer",
+"Mundhir"
+]
+},
+{
+"s": "ramez",
+"n": "Ramez",
+"ar": "رامز",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "One who signals through symbols and gestures.",
+"alt": [
+"Ramiz"
+]
+},
+{
+"s": "sanad",
+"n": "Sanad",
+"ar": "سند",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Support; something to lean on and rely upon.",
+"alt": [
+"Sanaad"
+]
+},
+{
+"s": "saqr",
+"n": "Saqr",
+"ar": "صقر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "The falcon, a bird of prey known for its strength and sharp sight.",
+"alt": [
+"Saqer",
+"Sakr",
+"Saker"
+]
+},
+{
+"s": "retal",
+"n": "Retal",
+"ar": "ريتال",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of ratal: orderly, well-arranged groups; associated with the measured recitation (tartil) of the Quran.",
+"alt": [
+"Rital",
+"Ritaal"
+]
+},
+{
+"s": "jouri",
+"n": "Jouri",
+"ar": "جوري",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "The fragrant red damask rose, named after the city of Gur (Jur) in Persia.",
+"alt": [
+"Juri",
+"Joury"
+]
+},
+{
+"s": "layan",
+"n": "Layan",
+"ar": "ليان",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Ease and comfort of living; also gentleness and softness.",
+"alt": [
+"Lian",
+"Layaan"
+]
+},
+{
+"s": "lamar",
+"n": "Lamar",
+"ar": "لمار",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly used to mean \"gold\"; it has recently become popular as a girls' name.",
+"alt": [
+"Lamaar"
+]
+},
+{
+"s": "retaj",
+"n": "Retaj",
+"ar": "رتاج",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A great door; Ritaj al-Ka'ba is the door of the Kaaba.",
+"alt": [
+"Ritaj",
+"Rataj"
+]
+},
+{
+"s": "jinan",
+"n": "Jinan",
+"ar": "جنان",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Plural of janna: gardens and orchards; janan also means the heart.",
+"alt": [
+"Jenan",
+"Jinaan"
+]
+},
+{
+"s": "salsabil",
+"n": "Salsabil",
+"ar": "سلسبيل",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A spring in Paradise whose water is sweet and flows smoothly down the throat.",
+"alt": [
+"Salsabeel",
+"Salsabila"
+]
+},
+{
+"s": "kawthar",
+"n": "Kawthar",
+"ar": "كوثر",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A river in Paradise that Allah gave to the Prophet ﷺ; abundant goodness.",
+"alt": [
+"Kausar",
+"Kawsar",
+"Kauthar"
+]
+},
+{
+"s": "firdaws",
+"n": "Firdaws",
+"ar": "فردوس",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "The highest level of Paradise; a vast garden.",
+"alt": [
+"Firdous",
+"Firdaus",
+"Ferdous"
+]
+},
+{
+"s": "duha",
+"n": "Duha",
+"ar": "ضحى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "The forenoon, when the day has risen and the sun shines brightly after sunrise.",
+"alt": [
+"Doha",
+"Duhaa"
+]
+},
+{
+"s": "huda",
+"n": "Huda",
+"ar": "هدى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Right guidance; showing the way to goodness.",
+"alt": [
+"Hoda",
+"Houda"
+]
+},
+{
+"s": "bushra",
+"n": "Bushra",
+"ar": "بشرى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Good, joyful news.",
+"alt": [
+"Boushra",
+"Bushraa"
+]
+},
+{
+"s": "raneem",
+"n": "Raneem",
+"ar": "رنيم",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Melodious humming; a sweet, beautiful voice.",
+"alt": [
+"Ranim"
+]
+},
+{
+"s": "renad",
+"n": "Renad",
+"ar": "ريناد",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A fragrant plant.",
+"alt": [
+"Rinad",
+"Renaad"
+]
+},
+{
+"s": "waad",
+"n": "Waad",
+"ar": "وعد",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A promise to do good; hope for the future.",
+"alt": [
+"Wa'ad",
+"Waed"
+]
+},
+{
+"s": "areej",
+"n": "Areej",
+"ar": "أريج",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A sweet, spreading fragrance.",
+"alt": [
+"Arij"
+]
+},
+{
+"s": "elaf",
+"n": "Elaf",
+"ar": "إيلاف",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Familiarity, security and covenant; mentioned in Surat Quraysh.",
+"alt": [
+"Ilaf",
+"Eilaf"
+]
+},
+{
+"s": "aseel",
+"n": "Aseel",
+"ar": "أسيل",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Smooth and soft; \"al-khadd al-aseel\" is a soft, long cheek.",
+"alt": [
+"Asil"
+]
+},
+{
+"s": "basma",
+"n": "Basma",
+"ar": "بسمة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A gentle smile.",
+"alt": [
+"Bassma",
+"Basmah"
+]
+},
+{
+"s": "jumana",
+"n": "Jumana",
+"ar": "جمانة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A pearl, or a silver bead shaped like one.",
+"alt": [
+"Joumana",
+"Jumanah"
+]
+},
+{
+"s": "hoor",
+"n": "Hoor",
+"ar": "حور",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Plural of hawra', a woman whose eyes have intensely white whites and deep black irises; the Hoor al-Ayn of Paradise.",
+"alt": [
+"Hur",
+"Hour"
+]
+},
+{
+"s": "dareen",
+"n": "Dareen",
+"ar": "دارين",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A place on the Gulf coast to which musk used to be brought.",
+"alt": [
+"Darin"
+]
+},
+{
+"s": "rehab",
+"n": "Rehab",
+"ar": "رحاب",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of rahaba: wide, spacious places.",
+"alt": [
+"Rihab",
+"Rehaab"
+]
+},
+{
+"s": "zahraa",
+"n": "Zahraa",
+"ar": "زهراء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Bright and radiant of face; a title of Fatimah (may Allah be pleased with her).",
+"alt": [
+"Zahra",
+"Zehra"
+]
+},
+{
+"s": "saja",
+"n": "Saja",
+"ar": "سجى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "The stillness and calm of the night, as in \"And by the night when it grows still\".",
+"alt": [
+"Sajaa"
+]
+},
+{
+"s": "sadeem",
+"n": "Sadeem",
+"ar": "سديم",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Fine mist; in astronomy, a cloud of dust and gas between the stars (a nebula).",
+"alt": [
+"Sadim"
+]
+},
+{
+"s": "sama",
+"n": "Sama",
+"ar": "سما",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Height and loftiness; the sky.",
+"alt": [
+"Samaa"
+]
+},
+{
+"s": "sileen",
+"n": "Sileen",
+"ar": "سيلين",
+"g": "f",
+"o": "Greek",
+"q": 0,
+"m": "Traced to Greek, meaning \"the moon\"; it has recently become popular among Arabs.",
+"alt": [
+"Selin",
+"Celine",
+"Silin"
+]
+},
+{
+"s": "sham",
+"n": "Sham",
+"ar": "شام",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The Levant (Bilad al-Sham); also said to mean a beauty mark on the body.",
+"alt": [
+"Shaam"
+]
+},
+{
+"s": "ahd",
+"n": "Ahd",
+"ar": "عهد",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "A promise and covenant, and keeping it faithfully.",
+"alt": [
+"Ahed"
+]
+},
+{
+"s": "ghazal",
+"n": "Ghazal",
+"ar": "غزل",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Tender affection and gentle, loving words.",
+"alt": [
+"Ghazaal"
+]
+},
+{
+"s": "farah",
+"n": "Farah",
+"ar": "فرح",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Joy and happiness.",
+"alt": [
+"Farrah",
+"Faraah"
+]
+},
+{
+"s": "lamees",
+"n": "Lamees",
+"ar": "لميس",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Soft to the touch and gentle.",
+"alt": [
+"Lamis",
+"Lamice"
+]
+},
+{
+"s": "layal",
+"n": "Layal",
+"ar": "ليال",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of layla: nights.",
+"alt": [
+"Layaal"
+]
+},
+{
+"s": "marah",
+"n": "Marah",
+"ar": "مرح",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Liveliness, lightheartedness and great joy.",
+"alt": [
+"Maraah"
+]
+},
+{
+"s": "malaak",
+"n": "Malak",
+"ar": "ملاك",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "From the angels; a sign of purity and innocence.",
+"alt": [
+"Malaak"
+]
+},
+{
+"s": "mais",
+"n": "Mais",
+"ar": "ميس",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Walking with a graceful sway; also a tree with hard wood.",
+"alt": [
+"Mays",
+"Maiss"
+]
+},
+{
+"s": "najlaa",
+"n": "Najlaa",
+"ar": "نجلاء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A beautiful girl with wide eyes.",
+"alt": [
+"Najla",
+"Nejla"
+]
+},
+{
+"s": "nagham",
+"n": "Nagham",
+"ar": "نغم",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A beautiful sound and a lovely melody.",
+"alt": [
+"Nagam"
+]
+},
+{
+"s": "noha",
+"n": "Noha",
+"ar": "نهى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Intellect and wisdom, as in \"for those of understanding\" (uli al-nuha).",
+"alt": [
+"Nuha",
+"Nouha"
+]
+},
+{
+"s": "haala",
+"n": "Hala",
+"ar": "هالة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The halo of light around the moon.",
+"alt": [
+"Haala",
+"Halah"
+]
+},
+{
+"s": "weam",
+"n": "Weam",
+"ar": "وئام",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Harmony, affection and accord.",
+"alt": [
+"Wiam",
+"Wiaam"
+]
+},
+{
+"s": "wafaa",
+"n": "Wafaa",
+"ar": "وفاء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Loyalty and faithfully keeping one's promise.",
+"alt": [
+"Wafa"
+]
+},
+{
+"s": "yaqeen",
+"n": "Yaqeen",
+"ar": "يقين",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Firm knowledge free of any doubt; certainty.",
+"alt": [
+"Yaqin",
+"Yakeen"
+]
+},
+{
+"s": "arwa",
+"n": "Arwa",
+"ar": "أروى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The female mountain ibex; a symbol of grace and agility.",
+"alt": [
+"Arwaa"
+]
+},
+{
+"s": "bisan",
+"n": "Bisan",
+"ar": "بيسان",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The name of an ancient Palestinian city.",
+"alt": [
+"Baisan",
+"Beisan",
+"Beesan"
+]
+},
+{
+"s": "tuqa",
+"n": "Tuqa",
+"ar": "تقى",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Piety, righteousness and fear of Allah.",
+"alt": [
+"Tuqaa",
+"Toqa"
+]
+},
+{
+"s": "haneen",
+"n": "Haneen",
+"ar": "حنين",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Longing and tenderness of heart.",
+"alt": [
+"Hanin"
+]
+},
+{
+"s": "kholoud",
+"n": "Kholoud",
+"ar": "خلود",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Permanence and eternity.",
+"alt": [
+"Khulud",
+"Khulood"
+]
+},
+{
+"s": "rasha",
+"n": "Rasha",
+"ar": "رشا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A young fawn (baby gazelle).",
+"alt": [
+"Racha",
+"Rashaa"
+]
+},
+{
+"s": "reham",
+"n": "Reham",
+"ar": "رهام",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Light, steady rain.",
+"alt": [
+"Riham"
+]
+},
+{
+"s": "sanaa",
+"n": "Sanaa",
+"ar": "سناء",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Brilliance and light; also loftiness.",
+"alt": [
+"Sana'a"
+]
+},
+{
+"s": "suha",
+"n": "Suha",
+"ar": "سهى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A small, faint star in the Big Dipper (Banat Na'sh).",
+"alt": [
+"Soha",
+"Suhaa"
+]
+},
+{
+"s": "shaza",
+"n": "Shaza",
+"ar": "شذى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A sweet, pleasant fragrance.",
+"alt": [
+"Shatha",
+"Shadha"
+]
+},
+{
+"s": "safaa",
+"n": "Safaa",
+"ar": "صفاء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Purity and clarity, free of anything that clouds it.",
+"alt": [
+"Safa"
+]
+},
+{
+"s": "ola",
+"n": "Ola",
+"ar": "علا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Loftiness and honor.",
+"alt": [
+"Ula",
+"Oula"
+]
+},
+{
+"s": "ghada",
+"n": "Ghada",
+"ar": "غادة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A soft, graceful and beautiful young woman.",
+"alt": [
+"Ghadah"
+]
+},
+{
+"s": "maha",
+"n": "Maha",
+"ar": "مها",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The wild cow (oryx), known for its beautiful eyes; the word is also used for crystal.",
+"alt": [
+"Mahaa"
+]
+},
+{
+"s": "maysaa",
+"n": "Maysaa",
+"ar": "ميساء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "One who walks with a graceful, playful sway.",
+"alt": [
+"Maisa",
+"Maysa"
+]
+},
+{
+"s": "nadine",
+"n": "Nadine",
+"ar": "نادين",
+"g": "f",
+"o": "Russian",
+"q": 0,
+"m": "Traced to Russian, meaning \"hope\"; it spread through French.",
+"alt": [
+"Nadeen",
+"Nadin"
+]
+},
+{
+"s": "nesma",
+"n": "Nesma",
+"ar": "نسمة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A soft, gentle breeze.",
+"alt": [
+"Nisma",
+"Nasma"
+]
+},
+{
+"s": "nada",
+"n": "Nada",
+"ar": "ندى",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Morning dewdrops on plant leaves; also generosity and liberality.",
+"alt": [
+"Nadaa",
+"Neda"
+]
+},
+{
+"s": "haifa",
+"n": "Haifa",
+"ar": "هيفاء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Slender-waisted and graceful in figure.",
+"alt": [
+"Haifaa",
+"Hayfa"
+]
+},
+{
+"s": "wajd",
+"n": "Wajd",
+"ar": "وجد",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Intense love and longing.",
+"alt": [
+"Wejd"
+]
+},
+{
+"s": "masa",
+"n": "Massa",
+"ar": "ماسة",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A precious, sparkling diamond.",
+"alt": [
+"Masa",
+"Maasa"
+]
+},
+{
+"s": "jihan",
+"n": "Jihan",
+"ar": "جيهان",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "\"The world\" in Persian.",
+"alt": [
+"Jehan",
+"Cihan"
+]
+},
+{
+"s": "rafif",
+"n": "Rafif",
+"ar": "رفيف",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Shimmer and sparkle; also the fluttering of a bird's wing.",
+"alt": [
+"Rafeef"
+]
+},
+{
+"s": "mawadda",
+"n": "Mawadda",
+"ar": "مودة",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Pure love and affection.",
+"alt": [
+"Mawaddah",
+"Mawada"
+]
+},
+{
+"s": "asia",
+"n": "Asia",
+"ar": "آسيا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "She who consoles and heals wounds; the name of the believing wife of Pharaoh.",
+"alt": [
+"Asiya",
+"Asiyah",
+"Aasiya"
+]
+},
+{
+"s": "hajar",
+"n": "Hajar",
+"ar": "هاجر",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The name of Lady Hajar (Hagar), mother of the Prophet Ismail and wife of the Prophet Ibrahim (peace be upon them).",
+"alt": [
+"Hagar",
+"Hajer",
+"Haajar"
+]
+},
+{
+"s": "atheer",
+"n": "Atheer",
+"ar": "أثير",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Favored, preferred and honored.",
+"alt": [
+"Athir"
+]
+},
+{
+"s": "inaya",
+"n": "Inaya",
+"ar": "عنایہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Care, concern and kindness, from the Arabic 'inaya.",
+"alt": [
+"Inayah",
+"Enaya",
+"Anaya"
+]
+},
+{
+"s": "hoorain",
+"n": "Hoorain",
+"ar": "حورین",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"maidens of Paradise\", a form derived from Hoor (the Hoor al-Ayn).",
+"alt": [
+"Hurain",
+"Hoorein"
+]
+},
+{
+"s": "aiza",
+"n": "Aiza",
+"ar": "عائزہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"respected\" or \"honorable\"; its exact origin is not well established.",
+"alt": [
+"Aizah",
+"Ayza"
+]
+},
+{
+"s": "zoya",
+"n": "Zoya",
+"ar": "زویا",
+"g": "f",
+"o": "Greek",
+"q": 0,
+"m": "Commonly understood to mean \"alive\" or \"full of life\", related to the Greek name Zoe.",
+"alt": [
+"Zoyaa",
+"Zoia"
+]
+},
+{
+"s": "hania",
+"n": "Hania",
+"ar": "ہانیہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Happy and content; the feminine form of Hani.",
+"alt": [
+"Haniya",
+"Haniyah"
+]
+},
+{
+"s": "areeba",
+"n": "Areeba",
+"ar": "عریبہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"wise\", \"witty\" or \"intelligent\".",
+"alt": [
+"Areebah",
+"Areba"
+]
+},
+{
+"s": "mahnoor",
+"n": "Mahnoor",
+"ar": "ماہ نور",
+"g": "f",
+"o": "Persian-Arabic",
+"q": 0,
+"m": "Moonlight: from Persian mah (moon) and Arabic noor (light).",
+"alt": [
+"Mahnur",
+"Mah-Noor"
+]
+},
+{
+"s": "mehwish",
+"n": "Mehwish",
+"ar": "مہوش",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "Moon-like; as beautiful as the moon.",
+"alt": [
+"Mahwish",
+"Mehvish"
+]
+},
+{
+"s": "manahil",
+"n": "Manahil",
+"ar": "مناہل",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Plural of manhal: springs or watering places of fresh, sweet water.",
+"alt": [
+"Manahel",
+"Manaahil"
+]
+},
+{
+"s": "fiza",
+"n": "Fiza",
+"ar": "فضا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Open space, atmosphere and air (from Arabic fada'); in Urdu it also evokes a pleasant breeze or ambience.",
+"alt": [
+"Fizaa",
+"Faza"
+]
+},
+{
+"s": "javeria",
+"n": "Javeria",
+"ar": "جویریہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of jariya (young girl); the name of the Mother of the Believers Juwayriyah bint al-Harith (may Allah be pleased with her).",
+"alt": [
+"Juwairiya",
+"Juwayriyah",
+"Javeriya"
+]
+},
+{
+"s": "mishal",
+"n": "Mishal",
+"ar": "مشعل",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A torch; a source of light.",
+"alt": [
+"Mashal",
+"Mishaal"
+]
+},
+{
+"s": "hira",
+"n": "Hira",
+"ar": "حرا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The Cave of Hira near Mecca, where the first revelation came to the Prophet ﷺ.",
+"alt": [
+"Hiraa"
+]
+},
+{
+"s": "zara",
+"n": "Zara",
+"ar": "زارا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"princess\" or \"radiant, blossoming\"; often treated as a form of Zahra.",
+"alt": [
+"Zaara",
+"Zarah"
+]
+},
+{
+"s": "noor-ul-ain",
+"n": "Noor-ul-Ain",
+"ar": "نور العین",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "\"Light of the eye\": someone very dear, the apple of one's eye.",
+"alt": [
+"Noorulain",
+"Nurulain",
+"Noor ul Ain"
+]
+},
+{
+"s": "ayesha",
+"n": "Ayesha",
+"ar": "عائشہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "The South Asian spelling of Aisha: she who lives a happy, good life; the name of the Mother of the Believers Aisha (may Allah be pleased with her).",
+"alt": [
+"Ayeshah",
+"Aysha",
+"Ayisha"
+]
+},
+{
+"s": "sana",
+"n": "Sana",
+"ar": "ثناء",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Praise and commendation.",
+"alt": [
+"Sanah",
+"Thana"
+]
+},
+{
+"s": "hareem",
+"n": "Hareem",
+"ar": "حریم",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "A sanctuary; a sacred, protected place.",
+"alt": [
+"Harim"
+]
+},
+{
+"s": "maheen",
+"n": "Maheen",
+"ar": "مہین",
+"g": "f",
+"o": "Persian",
+"q": 0,
+"m": "Fine, delicate and slender.",
+"alt": [
+"Mahin"
+]
+},
+{
+"s": "ifrah",
+"n": "Ifrah",
+"ar": "افراح",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"joys\" or \"happiness\", from the Arabic afrah (plural of farah).",
+"alt": [
+"Afrah",
+"Ifra"
+]
+},
+{
+"s": "hafsa",
+"n": "Hafsa",
+"ar": "حفصہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly said to mean \"young lioness\"; the name of the Mother of the Believers Hafsa bint Umar (may Allah be pleased with her).",
+"alt": [
+"Hafsah",
+"Hafza"
+]
+},
+{
+"s": "sumaya",
+"n": "Sumaya",
+"ar": "سمیہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly said to come from sumuww, meaning high and lofty; the name of Sumayyah bint Khayyat, the first martyr of Islam.",
+"alt": [
+"Sumayyah",
+"Somaya",
+"Sumaiya"
+]
+},
+{
+"s": "ruqayya",
+"n": "Ruqayya",
+"ar": "رقیہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly said to mean \"rising\" or \"ascent\"; the name of Ruqayyah, daughter of the Prophet ﷺ.",
+"alt": [
+"Ruqayyah",
+"Rukaiya"
+]
+},
+{
+"s": "safiya",
+"n": "Safiya",
+"ar": "صفیہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Pure and sincere; a true, close friend. The name of the Mother of the Believers Safiyyah bint Huyayy (may Allah be pleased with her).",
+"alt": [
+"Safiyyah",
+"Safia",
+"Safiyah"
+]
+},
+{
+"s": "amna",
+"n": "Amna",
+"ar": "آمنہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Safe, secure and trustworthy; the name of Aminah bint Wahb, mother of the Prophet ﷺ.",
+"alt": [
+"Aamna",
+"Amina",
+"Aminah"
+]
+},
+{
+"s": "rabia",
+"n": "Rabia",
+"ar": "رابعہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "\"The fourth\"; made famous by the early Muslim ascetic Rabi'a al-Adawiyya.",
+"alt": [
+"Rabiya",
+"Rabiah"
+]
+},
+{
+"s": "kinza",
+"n": "Kinza",
+"ar": "کنزہ",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"treasure\", from the Arabic kanz.",
+"alt": [
+"Kinzah",
+"Kenza"
+]
+},
+{
+"s": "iqra",
+"n": "Iqra",
+"ar": "اقرا",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "\"Read!\": the first word of the Quran revealed to the Prophet ﷺ.",
+"alt": [
+"Iqraa",
+"Ikra"
+]
+},
+{
+"s": "sehar",
+"n": "Sehar",
+"ar": "سحر",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Dawn; the early hours of the morning before sunrise.",
+"alt": [
+"Sahar",
+"Seher"
+]
+},
+{
+"s": "yusra",
+"n": "Yusra",
+"ar": "یسریٰ",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "Ease and comfort; the opposite of hardship.",
+"alt": [
+"Yousra",
+"Yusrah",
+"Yosra"
+]
+},
+{
+"s": "aliya",
+"n": "Aliya",
+"ar": "عالیہ",
+"g": "f",
+"o": "Arabic",
+"q": 2,
+"m": "High, exalted and lofty in status.",
+"alt": [
+"Aaliyah",
+"Alia",
+"Aaliya"
+]
+},
+{
+"s": "humaira",
+"n": "Humaira",
+"ar": "حمیرا",
+"g": "f",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of hamra' (red, rosy), commonly understood as \"little rosy-cheeked one\"; traditionally said to be an affectionate name the Prophet ﷺ used for Aisha.",
+"alt": [
+"Humayra",
+"Homaira"
+]
+},
+{
+"s": "ayaan",
+"n": "Ayaan",
+"ar": "عیان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"God's gift\"; in Arabic and Urdu 'ayan also means clear and evident.",
+"alt": [
+"Ayan",
+"Aayan"
+]
+},
+{
+"s": "zayan",
+"n": "Zayan",
+"ar": "زیان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"beautiful\" or \"graceful\", related to zayn (beauty).",
+"alt": [
+"Zayaan",
+"Zaiyan"
+]
+},
+{
+"s": "arham",
+"n": "Arham",
+"ar": "ارحم",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Most merciful, most compassionate, as in \"arham al-rahimin\" (the Most Merciful of the merciful).",
+"alt": [
+"Arhum"
+]
+},
+{
+"s": "rohaan",
+"n": "Rohaan",
+"ar": "روحان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly understood to mean \"spiritual\", from ruh (soul, spirit).",
+"alt": [
+"Rohan",
+"Ruhan"
+]
+},
+{
+"s": "azlan",
+"n": "Azlan",
+"ar": "ازلان",
+"g": "m",
+"o": "Turkish",
+"q": 0,
+"m": "Commonly understood to mean \"lion\", related to the Turkish aslan; especially popular in Malaysia.",
+"alt": [
+"Aslan",
+"Azlaan"
+]
+},
+{
+"s": "shayan",
+"n": "Shayan",
+"ar": "شایان",
+"g": "m",
+"o": "Persian",
+"q": 0,
+"m": "Worthy, deserving and fitting.",
+"alt": [
+"Shayaan",
+"Shaayan"
+]
+},
+{
+"s": "haris",
+"n": "Haris",
+"ar": "حارث",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A ploughman or cultivator; one who works the land and earns his living.",
+"alt": [
+"Harith",
+"Haaris"
+]
+},
+{
+"s": "taimur",
+"n": "Taimur",
+"ar": "تیمور",
+"g": "m",
+"o": "Turkic",
+"q": 0,
+"m": "Iron; a symbol of strength and firmness.",
+"alt": [
+"Timur",
+"Taymur",
+"Teymur"
+]
+},
+{
+"s": "abdul-hadi",
+"n": "Abdul Hadi",
+"ar": "عبد الہادی",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Servant of the Guide; Al-Hadi is one of the Beautiful Names of Allah.",
+"alt": [
+"Abdulhadi",
+"Abdelhadi"
+]
+},
+{
+"s": "muhammad-ali",
+"n": "Muhammad Ali",
+"ar": "محمد علی",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A compound name joining Muhammad (\"the praised one\", the name of the Prophet ﷺ) and Ali (\"lofty, exalted\").",
+"alt": [
+"Mohammad Ali",
+"Mohammed Ali"
+]
+},
+{
+"s": "danyal",
+"n": "Danyal",
+"ar": "دانیال",
+"g": "m",
+"o": "Hebrew",
+"q": 0,
+"m": "Means \"God is my judge\"; the name of the prophet Daniel (Danyal).",
+"alt": [
+"Daniyal",
+"Danial",
+"Daniel"
+]
+},
+{
+"s": "faiz",
+"n": "Faiz",
+"ar": "فیض",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Abundance, grace and generosity; something that overflows with goodness.",
+"alt": [
+"Faez",
+"Fayz"
+]
+},
+{
+"s": "sameer",
+"n": "Sameer",
+"ar": "سمیر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A pleasant companion in evening conversation; an entertaining friend.",
+"alt": [
+"Samir"
+]
+},
+{
+"s": "ehsan",
+"n": "Ehsan",
+"ar": "احسان",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Excellence in faith and conduct; kindness and doing good to others.",
+"alt": [
+"Ihsan",
+"Ehsaan"
+]
+},
+{
+"s": "inaam",
+"n": "Inaam",
+"ar": "انعام",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "A reward, gift or favor.",
+"alt": [
+"Inam",
+"Enam"
+]
+},
+{
+"s": "umair",
+"n": "Umair",
+"ar": "عمیر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of Amr/Umar: long-lived; the name of several companions, such as Umayr ibn Abi Waqqas.",
+"alt": [
+"Omair",
+"Umayr",
+"Umer"
+]
+},
+{
+"s": "shahzaib",
+"n": "Shahzaib",
+"ar": "شاہ زیب",
+"g": "m",
+"o": "Persian",
+"q": 0,
+"m": "\"Adornment of the king\", from Persian shah (king) and zeb (adornment).",
+"alt": [
+"Shahzeb",
+"Shahzeeb"
+]
+},
+{
+"s": "shahid",
+"n": "Shahid",
+"ar": "شاہد",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "A witness; one who is present and testifies to the truth.",
+"alt": [
+"Shahed",
+"Shaahid"
+]
+},
+{
+"s": "zubair",
+"n": "Zubair",
+"ar": "زبیر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Commonly said to mean \"strong\" or \"firm\"; the name of the companion al-Zubayr ibn al-Awwam.",
+"alt": [
+"Zubayr",
+"Zobair"
+]
+},
+{
+"s": "junaid",
+"n": "Junaid",
+"ar": "جنید",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Diminutive of jund (army): a young soldier; made famous by the early scholar Junayd of Baghdad.",
+"alt": [
+"Junayd",
+"Junaed"
+]
+},
+{
+"s": "imran",
+"n": "Imran",
+"ar": "عمران",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "Prosperity and flourishing; the name of Imran, father of Maryam, after whose family Surat Al Imran is named.",
+"alt": [
+"Emran",
+"Imraan"
+]
+},
+{
+"s": "irfan",
+"n": "Irfan",
+"ar": "عرفان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Knowledge and awareness; deep understanding and gratitude.",
+"alt": [
+"Erfan",
+"Irfaan"
+]
+},
+{
+"s": "waqar",
+"n": "Waqar",
+"ar": "وقار",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Dignity, composure and gravity.",
+"alt": [
+"Waqaar",
+"Viqar"
+]
+},
+{
+"s": "zeeshan",
+"n": "Zeeshan",
+"ar": "ذیشان",
+"g": "m",
+"o": "Arabic-Persian",
+"q": 0,
+"m": "Of high standing and dignity (\"possessor of status\").",
+"alt": [
+"Zishan",
+"Zeshan"
+]
+},
+{
+"s": "faraz",
+"n": "Faraz",
+"ar": "فراز",
+"g": "m",
+"o": "Persian",
+"q": 0,
+"m": "Height, elevation; a high place.",
+"alt": [
+"Faraaz"
+]
+},
+{
+"s": "armaan",
+"n": "Armaan",
+"ar": "ارمان",
+"g": "m",
+"o": "Persian",
+"q": 0,
+"m": "A wish, desire or longing.",
+"alt": [
+"Arman"
+]
+},
+{
+"s": "rehan",
+"n": "Rehan",
+"ar": "ریحان",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Sweet basil; a fragrant plant, mentioned in the Quran among the blessings of Paradise.",
+"alt": [
+"Rayhan",
+"Raihan",
+"Rehaan"
+]
+},
+{
+"s": "ahsan",
+"n": "Ahsan",
+"ar": "احسن",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "The best, most excellent and most beautiful.",
+"alt": [
+"Ahsen"
+]
+},
+{
+"s": "hasnain",
+"n": "Hasnain",
+"ar": "حسنین",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "\"The two Hasans\": refers to Hasan and Husayn, grandsons of the Prophet ﷺ.",
+"alt": [
+"Husnain",
+"Hasnayn"
+]
+},
+{
+"s": "mikail",
+"n": "Mikail",
+"ar": "میکائیل",
+"g": "m",
+"o": "Hebrew",
+"q": 2,
+"m": "The name of the archangel Mika'il (Michael); commonly said to mean \"who is like God?\".",
+"alt": [
+"Mikael",
+"Mikaeel",
+"Mekaeel"
+]
+},
+{
+"s": "arsalan",
+"n": "Arsalan",
+"ar": "ارسلان",
+"g": "m",
+"o": "Turkic",
+"q": 0,
+"m": "Lion; a symbol of courage and strength.",
+"alt": [
+"Arslan",
+"Arsalaan"
+]
+},
+{
+"s": "farhan",
+"n": "Farhan",
+"ar": "فرحان",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Joyful, happy and cheerful.",
+"alt": [
+"Farhaan"
+]
+},
+{
+"s": "haider",
+"n": "Haider",
+"ar": "حیدر",
+"g": "m",
+"o": "Arabic",
+"q": 0,
+"m": "Lion; a famous title of Ali ibn Abi Talib (may Allah be pleased with him).",
+"alt": [
+"Haidar",
+"Hyder",
+"Haydar"
+]
+},
+{
+"s": "rizwan",
+"n": "Rizwan",
+"ar": "رضوان",
+"g": "m",
+"o": "Arabic",
+"q": 2,
+"m": "Good pleasure and approval (especially Allah's); in tradition also the name of the keeper of Paradise.",
+"alt": [
+"Ridwan",
+"Rizwaan"
+]
+},
+{
+"s": "shoaib",
+"n": "Shoaib",
+"ar": "شعیب",
+"g": "m",
+"o": "Arabic",
+"q": 1,
+"m": "The name of the Prophet Shu'ayb (peace be upon him), who was sent to the people of Madyan.",
+"alt": [
+"Shuaib",
+"Shuayb"
+]
+},
+{
+"s": "haroon",
+"n": "Haroon",
+"ar": "ہارون",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "The name of the Prophet Harun (Aaron), brother of Musa (peace be upon them both).",
+"alt": [
+"Harun",
+"Haroun"
+]
+},
+{
+"s": "ishaq",
+"n": "Ishaq",
+"ar": "اسحاق",
+"g": "m",
+"o": "Hebrew",
+"q": 1,
+"m": "Means \"he laughs\"; the name of the Prophet Ishaq (Isaac), son of Ibrahim (peace be upon them both).",
+"alt": [
+"Ishaaq",
+"Ishak",
+"Isaac"
+]
+}
 ]
 }

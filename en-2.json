@@ -70,7 +70,7 @@
       "slug": "eid-mubarak-wishes", "color": "eid", "nav": "Eid",
       "title": "Eid Mubarak Wishes: Short Eid Messages and Greetings",
       "h1": "Eid Mubarak wishes",
-      "desc": "Short Eid Mubarak wishes for Eid al-Fitr and Eid al-Adha. Copy in one tap or save as an image for WhatsApp status.",
+      "desc": "Eid Mubarak wishes for Eid al-Fitr and Eid al-Adha: short messages for family and friends, Taqabbal Allahu minna wa minkum and more.",
       "intro": "Warm, short Eid greetings for family, friends and neighbors, for Eid al-Fitr and Eid al-Adha.",
       "quotes": [
         "Eid Mubarak! May Allah accept from us and from you.",
@@ -89,9 +89,9 @@
     },
     "jumuah": {
       "slug": "jummah-mubarak", "color": "jumuah", "nav": "Jummah",
-      "title": "Jummah Mubarak Messages and Friday Duas",
+      "title": "Jummah Mubarak Messages: Friday Wishes, Quotes and Duas",
       "h1": "Jummah Mubarak messages",
-      "desc": "Short Jummah Mubarak messages and Friday duas to share with family and friends. Copy or save as a status image.",
+      "desc": "Jummah Mubarak messages, Friday wishes, reminders and short duas. Copy them or share as an image on WhatsApp.",
       "intro": "Short Friday messages with a dua and a reminder, to send to the people you love every week.",
       "quotes": [
         "Jummah Mubarak! May Allah open the doors of mercy and provision for you.",
@@ -110,9 +110,9 @@
     },
     "morning": {
       "slug": "good-morning-messages", "color": "morning", "nav": "Good morning",
-      "title": "Good Morning Messages: Short and Sweet Morning Wishes",
+      "title": "Good Morning Messages: Sweet Good Morning Wishes and Quotes",
       "h1": "Good morning messages",
-      "desc": "Short good morning messages and wishes for your partner, friends and family. Copy or save as a status image.",
+      "desc": "Good morning messages and wishes for friends, family and your love, with short morning duas. Copy or share as an image on WhatsApp.",
       "intro": "Start someone's day with a kind word. Short, hopeful good morning messages.",
       "quotes": [
         "Good morning! May your day be full of good news.",
@@ -131,9 +131,9 @@
     },
     "night": {
       "slug": "good-night-messages", "color": "night", "nav": "Good night",
-      "title": "Good Night Messages: Short and Sweet Night Wishes",
+      "title": "Good Night Messages: Sweet Good Night Wishes and Quotes",
       "h1": "Good night messages",
-      "desc": "Short good night messages and wishes for your partner, friends and family. Copy or save as a status image.",
+      "desc": "Good night messages and sweet dreams wishes for friends, family and your love, with short bedtime duas. Copy or share as an image.",
       "intro": "A calm word before sleep can settle a heart. Short good night messages.",
       "quotes": [
         "Good night! Sweet dreams and peaceful sleep.",
@@ -152,9 +152,9 @@
     },
     "father": {
       "slug": "father-quotes", "color": "father", "nav": "Dad",
-      "title": "Dad Quotes: Short and Meaningful Quotes About Fathers",
+      "title": "Dad Quotes: Short Father Quotes, Messages and Duas for Dad",
       "h1": "Quotes about dad",
-      "desc": "Short, meaningful quotes about fathers. Send one to your dad or save it as an image for your status.",
+      "desc": "Dad quotes and messages about a father's strength and love, duas for dad and quotes about missing your father.",
       "intro": "A father is a quiet mountain that rarely talks about how tired he is. Short quotes for your dad.",
       "quotes": [
         "Dad, you are the support that never bends.",
@@ -173,9 +173,9 @@
     },
     "siblings": {
       "slug": "sibling-quotes", "color": "siblings", "nav": "Siblings",
-      "title": "Sibling Quotes: Short Quotes for Your Brother or Sister",
+      "title": "Brother and Sister Quotes: Funny and Emotional Sibling Quotes",
       "h1": "Quotes about brothers and sisters",
-      "desc": "Short quotes about brothers and sisters. Send one to your sibling or save it as an image for your status.",
+      "desc": "Brother and sister quotes, funny and emotional: messages for your brother, your sister and all your siblings.",
       "intro": "A sibling is the first friend life gives you. Short quotes for your brother or sister.",
       "quotes": [
         "Brother, you're the wall I lean on when everything falls.",
@@ -194,9 +194,9 @@
     },
     "wedding": {
       "slug": "wedding-wishes", "color": "wedding", "nav": "Wedding",
-      "title": "Wedding Wishes: Short Congratulations for the Newlyweds",
+      "title": "Wedding Wishes: Nikah and Marriage Congratulations Messages",
       "h1": "Wedding wishes",
-      "desc": "Short wedding and engagement wishes for the bride and groom. Copy in one tap or save as an image.",
+      "desc": "Wedding and nikah congratulations wishes, including Islamic wedding duas like Barakallahu lakuma. Copy or share as an image.",
       "intro": "The first day of a lifetime deserves a beautiful wish. Short messages for the newlyweds.",
       "quotes": [
         "Congratulations! Wishing you a lifetime of love and happiness.",
@@ -215,9 +215,9 @@
     },
     "motivation": {
       "slug": "motivational-quotes", "color": "motivation", "nav": "Motivation",
-      "title": "Short Motivational Quotes for Success and Hope",
+      "title": "Motivational Quotes: Short Motivational Quotes for Success and Study",
       "h1": "Short motivational quotes",
-      "desc": "Short motivational quotes about success, patience and hope. Copy or save as a status image.",
+      "desc": "Short motivational quotes for success, study, work and hard days. Inspiring lines to copy or share as an image.",
       "intro": "Sometimes one sentence is enough to keep going. Short, strong motivational quotes.",
       "quotes": [
         "Begin today, with whatever you have.",

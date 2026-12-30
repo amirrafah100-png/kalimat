@@ -508,6 +508,12 @@ const NMT = {
       oW: { "Arapça": "Arapça kökenli", "Türkçe": "Türkçe kökenli", "Farsça": "Farsça kökenli", "İbranice": "İbranice kökenli", "Rumca": "Rumca kökenli", "Fransızca": "Fransızca kökenli", "Latince": "Latince kökenli" },
       faq: (n, x) => [[`${n} isminin anlamı nedir?`, `${n} isminin anlamı: ${x.m}`], [`${n} isminin kökeni nedir?`, `${n}, ${NMT.tr.t.oW[x.o] || x.o} bir ${x.g === "m" ? "erkek" : "kız"} ismidir.`], ...(x.q ? [[`${n} ismi Kur'an'da geçiyor mu?`, x.q === 1 ? `Evet, ${n} ismi Kur'an'da geçer.` : `${n} kelimesi Kur'an'da geçer.`]] : [])] } },
 };
+NMT.en = { hub: "islamic-baby-names", page: (n) => `${n.s}-name-meaning`, nav: "Islamic baby names", title: "Islamic Baby Names With Meanings ({c} Muslim Names for Boys and Girls)", h1: "Islamic baby names and meanings", desc: "Meanings of {c} Muslim baby names for boys and girls: origin, Arabic spelling, other spellings and whether the name is in the Quran. Search any name.", intro: "Type a name or pick one from the lists to see its meaning, origin, Arabic spelling and other spellings.",
+  ph: "Type a name…", none: "We don't have this name yet. Try another spelling or browse the lists.", male: "Muslim boy names and meanings", female: "Muslim girl names and meanings", quran: "Names from the Quran",
+  t: { title: "{n} Name Meaning in Islam: Origin, Arabic Spelling and Other Spellings", h1: "{n} name meaning", lead: "{n} is a Muslim {gw} name {ow}. Meaning: {m}", desc: "{n} name meaning in Islam: {m} Origin, Arabic spelling and other spellings of {n}.",
+    card: "Name card", meaning: "Meaning", origin: "Origin", gender: "Gender", gm: "Boy name", gf: "Girl name", quran: "In the Quran", q1: "Mentioned as a name in the Quran", q2: "The word appears in the Quran", ar: "In Arabic", alt: "Other spellings", zkEn: "{n} in fancy fonts", copy: "Copy", copied: "Copied", moreZk: "More fancy text for {n}", cal: "Write {n} in Arabic calligraphy", sim: "Names similar to {n}", all: "All Islamic baby names",
+    oW: { "Arabic": "of Arabic origin", "Persian": "of Persian origin", "Hebrew": "of Hebrew origin", "Syriac": "of Syriac origin", "Aramaic": "of Aramaic origin", "Greek": "of Greek origin", "Russian": "of Russian origin", "Turkish": "of Turkish origin", "Urdu": "of Urdu origin", "Sanskrit": "of Sanskrit origin" },
+    faq: (n, x) => [[`What does the name ${n} mean?`, `${n} means: ${x.m}`], [`What is the origin of the name ${n}?`, `${n} is a ${x.g === "m" ? "boy" : "girl"} name ${NMT.en.t.oW[x.o] || `of ${x.o} origin`}, used by Muslims around the world.`], ...(x.q ? [[`Is ${n} mentioned in the Quran?`, x.q === 1 ? `Yes, ${n} is mentioned as a name in the Quran.` : `The word «${x.ar}» appears in the Quran.`]] : []), [`How do you write ${n} in Arabic?`, `${n} is written in Arabic as ${x.ar}.`], ...(x.alt && x.alt.length ? [[`What are other spellings of ${n}?`, `Other common spellings: ${x.alt.join(", ")}.`]] : [])] } };
 const AR_NOJOIN = "اأإآدذرزوؤةىء ";
 const zkAr = (n) => { const k = (m) => [...n].map((c, i, a) => (i < a.length - 1 && !AR_NOJOIN.includes(c) && a[i + 1] !== " ") ? c + m : c).join(""); return [k("ـ"), k("ـ͜ـ"), k("ـ꯭"), k("ـۜ"), `꧁ ${n} ꧂`, `𓆩${n}𓆪`, `『${k("ـ")}』`, `★彡 ${n} 彡★`, `• ${k("ـ")} •`, `﴿ ${n} ﴾`]; };
 const V_NM = VER("names.js");
@@ -650,7 +656,7 @@ const DUA_K = /^(dua|duas$|faraj|anxiety|jobint|children|spouse|sick|dead|parent
 function boostTitle(lk, k, t, n) {
   if (n < 15 || /\(\d/.test(t)) return t;
   const r = n >= 20 ? Math.floor(n / 10) * 10 : n;
-  const lab = lk === "tr" ? `${r}+ ${/Dua/i.test(t) && !/Mesaj/i.test(t) ? "Dua" : /Mesaj/i.test(t) ? "Mesaj" : /Bio|Biyografi/i.test(t) ? "Bio" : "Söz"}` : lk === "en" ? `${r}+ ${(() => { const w = /Wishes/i.test(t) ? "Wishes" : /Messages/i.test(t) ? "Messages" : /Bio/i.test(t) ? "Ideas" : "Quotes"; return t.split(":")[0].includes(w) ? "" : w; })()}`.trim() : `${r} ${DUA_K.test(k) ? "دعاء" : "عبارة"}`;
+  const lab = lk === "tr" ? `${r}+ ${/Dua/i.test(t) && !/Mesaj/i.test(t) ? "Dua" : /Mesaj/i.test(t) ? "Mesaj" : /Bio|Biyografi/i.test(t) ? "Bio" : "Söz"}` : lk === "en" ? `${r}+ ${(() => { const w = /^[^:]*\bDuas?\b/i.test(t) && !/Messages/i.test(t.split(":")[0]) ? "Duas" : /Wishes/i.test(t) ? "Wishes" : /Messages/i.test(t) ? "Messages" : /Bio/i.test(t) ? "Ideas" : "Quotes"; return t.split(":")[0].includes(w) ? "" : w; })()}`.trim() : `${r} ${DUA_K.test(k) ? "دعاء" : "عبارة"}`;
   const i = t.indexOf(":");
   return i > 0 ? `${t.slice(0, i)} (${lab})${t.slice(i)}` : `${t} (${lab})`;
 }
@@ -1556,7 +1562,7 @@ ${lk !== "tr" && sibs.length ? `<nav class="others"><h2>${esc(sub(S.others, { co
       body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${l.base}">${l.ui.home}</a><span aria-hidden="true">/</span><span>${esc(T.nav)}</span></nav><section class="hero hcalc"><h1>${esc(T.h1)}</h1><p>${esc(T.intro)}</p></section>${lk === "ar" ? sham + usdt : usdt + sham}<p class="sup-thx">${esc(T.thanks)}</p><script src="/assets/names.js?v=${V_NM}" defer></script><script>window.__NMC=${JSON.stringify(T.copied)}</script>` }));
   }
   // معاني الأسماء (عربي + تركي)
-  if (NMT[lk]) {
+  if (NMT[lk] && NMJ[lk]) {
     const T = NMT[lk], t = T.t, B = l.base, D = NMJ[lk], hub = `${B}${T.hub}.html`, pu = (n) => `${B}${T.page(n)}.html`, js = `<script src="/assets/names.js?v=${V_NM}" defer></script>`;
     const LAT_BY = lk === "ar" ? Object.fromEntries(LATIN.map((n) => [n.s, n])) : {};
     const enOf = (n) => lk !== "ar" ? null : LAT_BY[n.s] ? [LAT_BY[n.s].main, LAT_BY[n.s].alts] : n.en ? [n.en, []] : null;
@@ -1566,26 +1572,26 @@ ${lk !== "tr" && sibs.length ? `<nav class="others"><h2>${esc(sub(S.others, { co
     const links = (arr) => `<div class="ims-cities">${arr.map((x) => `<a href="${pu(x)}">${esc(x.n)}</a>`).join("")}</div>`;
     const sorted = (g) => D.filter((x) => x.g === g).sort((a, b) => a.n.localeCompare(b.n, lk));
     const C = D.length, cs = (x) => x.replace("{c}", C);
-    const hubFaq = lk === "ar" ? [["كيف أعرف معنى اسمي؟", "اكتب اسمك في خانة البحث أعلى الصفحة، أو اختره من قائمة أسماء الأولاد أو البنات، لتفتح صفحة فيها معناه وأصله ودلعه وزخرفته."], ["هل المعاني مأخوذة من مصادر موثوقة؟", "اعتمدنا على معاجم اللغة العربية وما هو مشهور في كتب الأسماء، وذكرنا الخلاف في الأسماء غير العربية."]] : [["İsmimin anlamını nasıl öğrenirim?", "Sayfanın üstündeki arama kutusuna ismini yaz ya da kız ve erkek isimleri listesinden seç."], ["Anlamlar nereden alındı?", "Anlamlar sözlüklerde ve isim kaynaklarında yaygın olarak kabul edilen açıklamalara dayanır."]];
+    const hubFaq = lk === "en" ? [["How do I find the meaning of a name?", "Type the name in the search box at the top of the page, or pick it from the boy or girl names lists, to open a page with its meaning, origin, Arabic spelling and other spellings."], ["Where do the meanings come from?", "Meanings are based on Arabic dictionaries and well-known books of names. Where a meaning is disputed or the name is modern, we say so."]] : lk === "ar" ? [["كيف أعرف معنى اسمي؟", "اكتب اسمك في خانة البحث أعلى الصفحة، أو اختره من قائمة أسماء الأولاد أو البنات، لتفتح صفحة فيها معناه وأصله ودلعه وزخرفته."], ["هل المعاني مأخوذة من مصادر موثوقة؟", "اعتمدنا على معاجم اللغة العربية وما هو مشهور في كتب الأسماء، وذكرنا الخلاف في الأسماء غير العربية."]] : [["İsmimin anlamını nasıl öğrenirim?", "Sayfanın üstündeki arama kutusuna ismini yaz ya da kız ve erkek isimleri listesinden seç."], ["Anlamlar nereden alındı?", "Anlamlar sözlüklerde ve isim kaynaklarında yaygın olarak kabul edilen açıklamalara dayanır."]];
     write(hub, layout(lk, { url: hub, title: `${cs(T.title)} | ${l.name}`, desc: cs(T.desc), active: "nm", schema: faqLd(hubFaq),
       body: `${crumbs()}<section class="hero hcalc"><h1>${esc(T.h1)}</h1><p>${esc(T.intro)}</p></section>
 <section class="calc nm-find" data-nm><input type="search" placeholder="${esc(T.ph)}" autocomplete="off" enterkeyhint="search"><div class="nm-hits"></div><p class="calc-note" hidden>${esc(T.none)}</p></section>
 <section class="ims-all nm-all"><h2 class="ims-co">${esc(T.male)}</h2>${links(sorted("m"))}<h2 class="ims-co">${esc(T.female)}</h2>${links(sorted("f"))}<h2 class="ims-co">${esc(T.quran)}</h2>${links(D.filter((x) => x.q))}</section>
 <section class="ivinfo">${hubFaq.map(([q, x]) => `<details><summary>${esc(q)}</summary><p>${esc(x)}</p></details>`).join("")}</section>${toolsHtml(lk, "nm")}${js}` }));
     D.forEach((x, i) => {
-      const url = pu(x), en = enOf(x), sub = (s) => s.replace(/\{n\}/g, x.n).replace("{m}", x.m).replace("{gw}", lk === "ar" ? (x.g === "m" ? "مذكر" : "مؤنث") : (x.g === "m" ? "erkek" : "kız")).replace("{ow}", t.oW[x.o] || x.o);
+      const url = pu(x), en = enOf(x), sub = (s) => s.replace(/\{n\}/g, x.n).replace("{m}", x.m).replace("{gw}", lk === "ar" ? (x.g === "m" ? "مذكر" : "مؤنث") : lk === "en" ? (x.g === "m" ? "boy" : "girl") : (x.g === "m" ? "erkek" : "kız")).replace("{ow}", t.oW[x.o] || (lk === "en" ? `of ${x.o} origin` : x.o));
       const faq = t.faq(x.n, x, en);
       const sims = D.filter((y) => y !== x && y.g === x.g).map((y, j) => [y, (y.n[0] === x.n[0] ? 0 : 1000) + Math.abs(D.indexOf(y) - i)]).sort((a, b) => a[1] - b[1]).slice(0, 14).map((a) => a[0]);
-      const rows = [[t.meaning, x.m], [t.origin, t.oW[x.o] || x.o], [t.gender, x.g === "m" ? t.gm : t.gf], ...(x.q ? [[t.quran, x.q === 1 ? t.q1 : t.q2]] : []), ...(en ? [[t.en, en[0]]] : [])];
-      const latin = lk === "ar" ? (en ? en[0] : null) : x.n.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
+      const rows = [[t.meaning, x.m], [t.origin, lk === "en" ? x.o : (t.oW[x.o] || x.o)], [t.gender, x.g === "m" ? t.gm : t.gf], ...(x.q ? [[t.quran, x.q === 1 ? t.q1 : t.q2]] : []), ...(en ? [[t.en, en[0]]] : []), ...(lk === "en" ? [[t.ar, x.ar], ...(x.alt && x.alt.length ? [[t.alt, x.alt.join(", ")]] : [])] : [])];
+      const latin = lk === "ar" ? (en ? en[0] : null) : lk === "en" ? x.n : x.n.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
       const latLink = lk === "ar" && LAT_BY[x.s] ? `${B}ism-${x.s}-bil-injilizi.html` : null;
       write(url, layout(lk, { url, title: `${sub(t.title)} | ${l.name}`, desc: sub(t.desc).slice(0, 300), active: "nm", schema: faqLd(faq),
         body: `${crumbs(x.n)}<section class="hero hcalc"><h1>${esc(sub(t.h1))}</h1><p>${esc(sub(t.lead))}</p></section>
-<section class="calc nm-card"><h2>${esc(t.card)}</h2><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd${a === t.en ? ' dir="ltr"' : ""}>${esc(b)}</dd></div>`).join("")}</dl></section>
+<section class="calc nm-card"><h2>${esc(t.card)}</h2><dl>${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd${a === t.en ? ' dir="ltr"' : lk === "en" && a === t.ar ? ' dir="rtl" lang="ar"' : ""}>${esc(b)}</dd></div>`).join("")}</dl></section>
 ${lk === "ar" ? `<section class="calc"><h2>${esc(sub(t.dl))}</h2><div class="nm-chips">${x.dl.map(chip).join("")}</div><p class="calc-note">${esc(t.dlTip)}</p></section>` : ""}
 ${lk === "ar" ? `<section class="calc"><h2>${esc(sub(t.zk))}</h2><div class="nm-chips nm-zk">${zkAr(x.n).map(chip).join("")}</div></section>` : ""}
 ${latin ? `<section class="calc"><h2>${esc(sub(t.zkEn))}</h2><div class="lat-fancy">${FANCY.map((f) => { const v = f(latin); return `<button type="button" class="lat-f" data-copy="${esc(v)}"><span>${esc(v)}</span><small>${esc(t.copy)}</small></button>`; }).join("")}</div></section>` : ""}
-<div class="nm-more"><a class="spot" href="${linkFor(lk, "zk")}?n=${encodeURIComponent(x.n)}"><span class="ii">${I.font}</span><span class="st"><b>${esc(sub(t.moreZk))}</b><small>${esc(zkFor(lk).nav)}</small></span></a>${latLink ? `<a class="spot" href="${latLink}"><span class="ii">${I.globe}</span><span class="st"><b>${esc(sub(t.enMore))}</b><small>${esc(LAT.nav)}</small></span></a>` : ""}</div>
+<div class="nm-more"><a class="spot" href="${linkFor(lk, "zk")}?n=${encodeURIComponent(x.n)}"><span class="ii">${I.font}</span><span class="st"><b>${esc(sub(t.moreZk))}</b><small>${esc(zkFor(lk).nav)}</small></span></a>${lk === "en" ? `<a class="spot" href="${linkFor(lk, "kh")}"><span class="ii">${I.spark}</span><span class="st"><b>${esc(sub(t.cal))}</b><small>${esc(khFor(lk).nav)}</small></span></a>` : ""}${latLink ? `<a class="spot" href="${latLink}"><span class="ii">${I.globe}</span><span class="st"><b>${esc(sub(t.enMore))}</b><small>${esc(LAT.nav)}</small></span></a>` : ""}</div>
 <section class="ivinfo">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 <nav class="others"><h2>${esc(sub(t.sim))}</h2><div>${sims.map((y) => `<a href="${pu(y)}">${esc(y.n)}</a>`).join("")}</div><p><a href="${hub}">${esc(t.all)}</a></p></nav>${js}<script>window.__NMC=${JSON.stringify(t.copied)}</script>` }));
     });

@@ -116,7 +116,7 @@ const LANGS = Object.keys(L);
 // تحميل المحتوى ودمج الملف الثاني
 const C = Object.fromEntries(LANGS.map((k) => {
   const a = JSON.parse(fs.readFileSync(SRC("content", `${k}.json`), "utf8"));
-  for (let n = 2; n <= 19; n++) {
+  for (let n = 2; n <= 40; n++) {
     const f2 = SRC("content", `${k}-${n}.json`);
     if (!fs.existsSync(f2)) continue;
     const b = JSON.parse(fs.readFileSync(f2, "utf8"));

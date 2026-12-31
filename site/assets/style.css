@@ -1113,6 +1113,18 @@ html.noscroll{overflow:hidden}
 .nyg-m p{margin:0 0 10px;line-height:1.8;font-size:17px}
 .nyg-m div{display:flex;gap:8px}.nyg-m button{border:1px solid var(--line,#d9d3c4);background:#faf7f0;border-radius:9px;padding:6px 12px;font:600 13px var(--ui);cursor:pointer;color:var(--ink)}
 .nyg-oth div{display:flex;flex-wrap:wrap;gap:8px}
+/* أسماء ببجي مزخرفة */
+.gn-in{width:100%;font-size:20px;text-align:center;padding:14px}
+.gn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;font:600 13px var(--ui);color:var(--muted,#6b6455)}
+.gn-row button{border:1.5px solid var(--line,#d9d3c4);background:#fff;border-radius:999px;padding:7px 13px;font:600 14px var(--ui);color:var(--ink);cursor:pointer}
+.gn-row .gn-t[aria-pressed=true]{background:#1d1a3a;border-color:#1d1a3a;color:#f6d77f}
+.gn-row .gn-t small{font-size:13px}
+.gn-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.gn-i{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line,#e6e0d2);background:#fff;border-radius:12px;padding:12px 8px;cursor:pointer;color:var(--ink);font-family:system-ui,"Segoe UI Symbol","Noto Sans Symbols 2","Apple Color Emoji",sans-serif}
+.gn-i span{font-size:18px;line-height:1.4;word-break:break-all;unicode-bidi:plaintext}
+.gn-i small{font:600 11px var(--ui);color:var(--muted,#8a8272)}
+.gn-i.long small{color:#b4462b}.gn-i.ok{border-color:#2f9e5b;background:#effaf3}
+.gn-cat{max-width:900px;margin:26px auto;padding:0 16px}.gn-cat h2{font-size:20px}.gn-cat h2 a{color:inherit}
 
 [data-c="nabati"]{--c1:#7A4E1D;--c2:#46290A;--c3:#F6DFA8}
 [data-c="isra"]{--c1:#3D2C8D;--c2:#221858;--c3:#F3D78A}

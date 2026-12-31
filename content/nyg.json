@@ -1,0 +1,428 @@
+{
+ "ar": [
+  {
+   "k": "general",
+   "label": "الجميع",
+   "to": "",
+   "greet": "كل عام وأنتم بخير",
+   "slug": "tahniat-ras-al-sana-bil-ism",
+   "msgs": [
+    "كل عام وأنتم بخير، عسى أن تكون سنة 2027 مليئة بالفرح والصحة وراحة البال.",
+    "أسأل الله أن يجعل عامكم الجديد عام خير وبركة، وأن يحقق لكم كل ما تتمنون.",
+    "سنة جديدة وصفحة بيضاء، الله يكتب لكم فيها أجمل الأيام وأحلى الأخبار.",
+    "عسى أيامكم القادمة أجمل من كل ما مضى، وكل عام وأنتم بألف خير.",
+    "اللهم اجعل هذا العام عام فرج ورزق وسعادة لنا ولكل من نحب.",
+    "نودّع عامًا بذكرياته، ونستقبل عامًا بأمل جديد. سنة سعيدة لكم جميعًا."
+   ]
+  },
+  {
+   "k": "ummi",
+   "label": "أمي",
+   "to": "إلى أمي الغالية",
+   "greet": "كل عام وأنتِ بخير يا أمي",
+   "slug": "tahniat-ras-al-sana-li-ummi",
+   "msgs": [
+    "كل عام وأنتِ بخير يا أمي، يا أجمل ما في عمري. الله يطوّل بعمرك ويخليكِ تاج راسنا.",
+    "يا أمي، كل سنة جديدة بتحلى لأنك فيها. الله يحفظك ويكتب لك الصحة والعافية.",
+    "إلى قلبي الأول: سنة سعيدة يا أمي، ودعاؤك هو سر كل نجاحاتي.",
+    "كل عام وأنتِ الضحكة اللي بتنوّر بيتنا، والدعوة اللي بتحمينا. أحبك يا أمي.",
+    "عسى 2027 تكون أحلى سنة بعمرك يا ست الحبايب، وما تشوفي فيها إلا الخير.",
+    "يا أمي، لو جمعت كل أمنيات السنة ما بتوفي حقك. كل عام وأنتِ بخير وسعادة."
+   ]
+  },
+  {
+   "k": "abi",
+   "label": "أبي",
+   "to": "إلى أبي الغالي",
+   "greet": "كل عام وأنتَ بخير يا أبي",
+   "slug": "tahniat-ras-al-sana-li-abi",
+   "msgs": [
+    "كل عام وأنتَ بخير يا أبي، يا سندي وفخري. الله يطوّل بعمرك ويديم عليك الصحة.",
+    "يا بابا، إنتَ ضهري بهالدنيا. سنة سعيدة، والله يحفظك لإلنا.",
+    "إلى أعظم رجل في حياتي: كل عام وأنتَ بخير، وكل نجاح إلي هو من تعبك.",
+    "عسى العام الجديد يحمل لك الراحة والفرح يا أبي، بقدر ما تعبت علينا.",
+    "كل عام وأنتَ تاج راسي يا أبي، الله يخليك ويبارك بعمرك.",
+    "سنة جديدة وأنتَ بيننا، وهذي أكبر نعمة. كل عام وأنتَ بخير يا بابا."
+   ]
+  },
+  {
+   "k": "habibi",
+   "label": "حبيبي",
+   "to": "إلى حبيبي",
+   "greet": "كل عام وأنتَ حبيبي",
+   "slug": "tahniat-ras-al-sana-li-habibi",
+   "msgs": [
+    "كل عام وأنتَ بقلبي يا حبيبي، وأحلى أمنية بسنة 2027 إنك تضل معي.",
+    "سنة جديدة وأنا بحبك أكتر من السنة اللي فاتت. كل عام وأنتَ بخير يا عمري.",
+    "معك كل أيامي أعياد، فكيف رأس السنة؟ كل عام وأنتَ حبيبي.",
+    "أتمنى بالسنة الجديدة نحقق كل أحلامنا سوا. كل عام وأنتَ أجمل نصيب.",
+    "أول دقيقة بالسنة الجديدة كانت إلك: بحبك، وكل عام وأنتَ بخير.",
+    "يا أحلى صدفة بعمري، الله يجمعنا دايمًا على خير. سنة سعيدة يا حبيبي."
+   ]
+  },
+  {
+   "k": "habibti",
+   "label": "حبيبتي",
+   "to": "إلى حبيبتي",
+   "greet": "كل عام وأنتِ حبيبتي",
+   "slug": "tahniat-ras-al-sana-li-habibti",
+   "msgs": [
+    "كل عام وأنتِ أجمل ما في أيامي يا حبيبتي، و2027 سنتنا سوا.",
+    "سنة جديدة وقلبي إلك متل ما هو. كل عام وأنتِ بخير يا عمري.",
+    "أول أمنية بالسنة الجديدة: ضحكتك ما تغيب. كل عام وأنتِ حبيبتي.",
+    "معك كل يوم بداية حلوة، فكيف رأس السنة؟ كل عام وأنتِ بقلبي.",
+    "يا أغلى من روحي، الله يكتبلك سنة كلها فرح وراحة بال.",
+    "أحبك اليوم، وبكرة، وكل سنة. سنة سعيدة يا حبيبتي."
+   ]
+  },
+  {
+   "k": "zawji",
+   "label": "زوجي",
+   "to": "إلى زوجي الغالي",
+   "greet": "كل عام وأنتَ بخير يا زوجي",
+   "slug": "tahniat-ras-al-sana-li-zawji",
+   "msgs": [
+    "كل عام وأنتَ سندي وأماني يا زوجي، الله يخليك إلي ويبارك بعمرك.",
+    "سنة جديدة معك هي أجمل هدية. كل عام وأنتَ رفيق دربي.",
+    "الله يكتب لنا بسنة 2027 بيت مليان فرح وبركة. كل عام وأنتَ بخير يا حبيبي.",
+    "شكرًا على كل لحظة حلوة بالسنة اللي فاتت، وكل عام وأنتَ أجمل نصيب.",
+    "عسى أيامنا الجاية تكون أحلى من كل اللي فات، وتضل إيدك بإيدي.",
+    "كل عام وأنتَ الأمان والضحكة والسند. سنة سعيدة يا زوجي."
+   ]
+  },
+  {
+   "k": "zawjati",
+   "label": "زوجتي",
+   "to": "إلى زوجتي الغالية",
+   "greet": "كل عام وأنتِ بخير يا زوجتي",
+   "slug": "tahniat-ras-al-sana-li-zawjati",
+   "msgs": [
+    "كل عام وأنتِ بيتي وأماني وفرحتي يا زوجتي.",
+    "سنة جديدة وأنتِ أجمل ما في عمري. الله يخليكِ إلي ويسعدك.",
+    "شكرًا على كل تعبك وحبك بالسنة اللي فاتت، كل عام وأنتِ تاج راسي.",
+    "الله يجعل 2027 سنة راحة وفرح إلك ولبيتنا. كل عام وأنتِ بخير.",
+    "معكِ صار للأيام طعم، وللسنين معنى. سنة سعيدة يا حبيبتي.",
+    "كل عام وأنتِ شريكة العمر وأحلى نصيب."
+   ]
+  },
+  {
+   "k": "akhi",
+   "label": "أخي",
+   "to": "إلى أخي الغالي",
+   "greet": "كل عام وأنتَ بخير يا أخي",
+   "slug": "tahniat-ras-al-sana-li-akhi",
+   "msgs": [
+    "كل عام وأنتَ ضهري وسندي يا أخوي، 2027 إلنا وما حدا بيوقفنا.",
+    "يا أخي، الله يكتبلك بالسنة الجديدة كل اللي بتتمناه وأكتر.",
+    "سنة سعيدة يا عزوتي، الله يحفظك ويوفقك بكل خطوة.",
+    "كل عام وأنتَ بخير يا أخوي، وجودك نعمة ما بتتعوض.",
+    "عسى السنة الجديدة تكون سنة نجاحك ورزقك وفرحك يا أخي.",
+    "الإخوة ما بتفرقهم السنين، كل عام وأنتَ أقرب الناس."
+   ]
+  },
+  {
+   "k": "ukhti",
+   "label": "أختي",
+   "to": "إلى أختي الغالية",
+   "greet": "كل عام وأنتِ بخير يا أختي",
+   "slug": "tahniat-ras-al-sana-li-ukhti",
+   "msgs": [
+    "كل عام وأنتِ بخير يا أختي، يا أقرب صديقة وأحلى رفيقة.",
+    "يا أختي الحلوة، الله يسعد قلبك ويحقق أحلامك بسنة 2027.",
+    "سنة جديدة وأنتِ نور البيت وضحكته. كل عام وأنتِ بخير.",
+    "عسى السنة الجاية تجيبلك كل شي حلو، وما تشوفي إلا الفرح.",
+    "يا أختي، إنتِ نعمة من الله. كل عام وأنتِ بقلبي.",
+    "كل عام وأنتِ أجمل أخت بالدنيا، الله يحفظك."
+   ]
+  },
+  {
+   "k": "sadiqi",
+   "label": "صديقي",
+   "to": "إلى صديقي",
+   "greet": "كل عام وأنتَ بخير يا صديقي",
+   "slug": "tahniat-ras-al-sana-li-sadiqi",
+   "msgs": [
+    "كل عام وأنتَ بخير يا صاحبي، سنة جديدة وصحبتنا باقية.",
+    "يا رفيق الدرب، الله يكتبلك بسنة 2027 النجاح والرزق والفرح.",
+    "مرّت سنة وما زلت أغلى صديق. كل عام وأنتَ بخير.",
+    "عسى السنة الجديدة تجمعنا على ضحك أكتر وهموم أقل.",
+    "الصديق الحقيقي نعمة، وإنتَ أحلى نعمة. سنة سعيدة يا صاحبي.",
+    "كل عام وأنتَ الأخ اللي ما جابتو أمي. الله يحفظك."
+   ]
+  },
+  {
+   "k": "sadiqati",
+   "label": "صديقتي",
+   "to": "إلى صديقتي",
+   "greet": "كل عام وأنتِ بخير يا صديقتي",
+   "slug": "tahniat-ras-al-sana-li-sadiqati",
+   "msgs": [
+    "كل عام وأنتِ بخير يا صديقة عمري، 2027 سنتنا سوا.",
+    "يا أحلى صديقة، الله يكتبلك بالسنة الجديدة كل الفرح اللي بتستاهليه.",
+    "سنة جديدة وما زلتِ أقرب الناس لقلبي. كل عام وأنتِ بخير.",
+    "عسى السنة الجاية تكون مليانة ضحك وذكريات حلوة إلنا.",
+    "إنتِ الأخت اللي اختارها قلبي. سنة سعيدة يا غالية.",
+    "كل عام وأنتِ بخير وسعادة ونجاح يا صديقتي."
+   ]
+  },
+  {
+   "k": "aila",
+   "label": "عائلتي",
+   "to": "إلى عائلتي الغالية",
+   "greet": "كل عام وأنتم بخير",
+   "slug": "tahniat-ras-al-sana-li-aila",
+   "msgs": [
+    "كل عام وأنتم بخير يا أهلي، أنتم أجمل ما في حياتي.",
+    "الله يجمعنا دايمًا على خير وفرح، سنة سعيدة يا أحلى عيلة.",
+    "عسى 2027 تكون سنة صحة وبركة لكل فرد من عائلتي.",
+    "البيت ما بيحلى إلا فيكم. كل عام وأنتم بخير.",
+    "نبدأ السنة الجديدة سوا، وهذي أكبر نعمة. كل عام وأنتم بخير.",
+    "الله يحفظكم ويديم لمّتنا، وكل عام وأنتم بألف خير."
+   ]
+  }
+ ],
+ "tr": [
+  {
+   "k": "general",
+   "label": "Herkes",
+   "to": "",
+   "greet": "Mutlu Yıllar",
+   "slug": "yeni-yil-tebrik-karti",
+   "msgs": [
+    "Yeni yılınız kutlu olsun! 2027 size sağlık, huzur ve bol bereket getirsin.",
+    "Yeni bir yıl, yeni umutlar. Dilediğiniz her şey gönlünüzce olsun.",
+    "Geride kalan yılın yorgunluğu gitsin, yeni yıl hepinize iyi gelsin.",
+    "2027'nin her günü bir öncekinden daha güzel olsun. Mutlu yıllar!",
+    "Sevdiklerinizle birlikte sağlıklı ve mutlu bir yıl geçirmeniz dileğiyle.",
+    "Yeni yılda yüzünüzden gülümseme, evinizden bereket eksik olmasın."
+   ]
+  },
+  {
+   "k": "anne",
+   "label": "Anne",
+   "to": "Canım Anneme",
+   "greet": "Yeni Yılın Kutlu Olsun Anneciğim",
+   "slug": "anneye-yeni-yil-mesaji",
+   "msgs": [
+    "Canım annem, yeni yılın kutlu olsun. İyi ki varsın, iyi ki benim annemsin.",
+    "Anneciğim, 2027 sana sağlık, huzur ve mutluluk getirsin. Seni çok seviyorum.",
+    "Dualarınla büyüdüm anne; yeni yılda da hep başımızda ol.",
+    "Yeni yılda yüzün hep gülsün, kalbin hiç kırılmasın canım annem.",
+    "Bütün yeni yıl dileklerim senin için anneciğim. Mutlu yıllar!",
+    "Hayatımın en güzel hediyesi sensin anne. Yeni yılın kutlu olsun."
+   ]
+  },
+  {
+   "k": "baba",
+   "label": "Baba",
+   "to": "Canım Babama",
+   "greet": "Yeni Yılın Kutlu Olsun Babacığım",
+   "slug": "babaya-yeni-yil-mesaji",
+   "msgs": [
+    "Canım babam, yeni yılın kutlu olsun. Sen benim en büyük şansımsın.",
+    "Babacığım, 2027 sana sağlık ve huzur getirsin. Hep yanımızda ol.",
+    "Arkamdaki dağım, yeni yılın mutlu olsun. Seni çok seviyorum baba.",
+    "Bütün emeklerinin karşılığını yeni yılda mutlulukla al babacığım.",
+    "Yeni yılda da hep başımızın tacı ol. Mutlu yıllar baba!",
+    "Sen varsan her yıl güzel. Yeni yılın kutlu olsun canım babam."
+   ]
+  },
+  {
+   "k": "sevgili",
+   "label": "Sevgili",
+   "to": "Sevgilime",
+   "greet": "Mutlu Yıllar Aşkım",
+   "slug": "sevgiliye-yeni-yil-mesaji",
+   "msgs": [
+    "Yeni yılda da en güzel dileğim sensin aşkım. Mutlu yıllar!",
+    "2027'de de el ele, yan yana olalım. Seni seviyorum.",
+    "Seninle her gün yılbaşı gibi. Yeni yılımız kutlu olsun sevgilim.",
+    "Yeni yılın ilk dakikası sana: iyi ki varsın aşkım.",
+    "Bütün hayallerimizi bu yıl birlikte gerçekleştirelim. Mutlu yıllar!",
+    "Yıllar değişir, sana olan sevgim hiç değişmez. Yeni yılın kutlu olsun."
+   ]
+  },
+  {
+   "k": "es",
+   "label": "Eş",
+   "to": "Sevgili Eşime",
+   "greet": "Mutlu Yıllar Hayat Arkadaşım",
+   "slug": "esime-yeni-yil-mesaji",
+   "msgs": [
+    "Hayat arkadaşım, yeni yılımız kutlu olsun. Seninle her yıl daha güzel.",
+    "2027 evimize huzur, sofrasına bereket getirsin. Mutlu yıllar canım eşim.",
+    "Geçen yıl için teşekkür ederim; yeni yılda da hep el ele olalım.",
+    "Seninle geçen her yıl bir ömre bedel. Yeni yılın kutlu olsun.",
+    "Yeni yılda da yuvamızın neşesi, kalbimin huzuru ol.",
+    "İyi ki eşimsin. Mutlu, sağlıklı ve güzel bir yıl dilerim."
+   ]
+  },
+  {
+   "k": "kardes",
+   "label": "Kardeş",
+   "to": "Canım Kardeşime",
+   "greet": "Mutlu Yıllar Kardeşim",
+   "slug": "kardese-yeni-yil-mesaji",
+   "msgs": [
+    "Canım kardeşim, 2027 senin yılın olsun! Mutlu yıllar.",
+    "Yeni yılda bütün hayallerin gerçek olsun kardeşim. İyi ki varsın.",
+    "Kardeşlik yıllarla eskimez; yeni yılın kutlu olsun canım.",
+    "Bu yıl sana başarı, sağlık ve bol kahkaha getirsin kardeşim.",
+    "Her yıl olduğu gibi bu yıl da hep yanındayım. Mutlu yıllar!",
+    "Hayatımın en güzel hediyelerinden birisin. Yeni yılın kutlu olsun."
+   ]
+  },
+  {
+   "k": "arkadas",
+   "label": "Arkadaş",
+   "to": "Canım Arkadaşıma",
+   "greet": "Mutlu Yıllar Dostum",
+   "slug": "arkadasa-yeni-yil-mesaji",
+   "msgs": [
+    "Canım arkadaşım, yeni yılda da hep yan yana olalım. İyi seneler!",
+    "Dostluğumuza nice yıllar! 2027 sana güzellikler getirsin.",
+    "Bir yıl daha geçti ve sen hâlâ en iyi dostumsun. Mutlu yıllar!",
+    "Yeni yılda daha çok gülelim, daha çok gezelim. İyi ki varsın.",
+    "Gerçek dost bir hazinedir; sen benim hazinemsin. Yeni yılın kutlu olsun.",
+    "2027'de bütün dileklerin gerçek olsun dostum."
+   ]
+  },
+  {
+   "k": "aile",
+   "label": "Aile",
+   "to": "Canım Aileme",
+   "greet": "Mutlu Yıllar Ailem",
+   "slug": "aileye-yeni-yil-mesaji",
+   "msgs": [
+    "Canım ailem, yeni yılımız kutlu olsun. İyi ki varsınız.",
+    "2027 evimize sağlık, huzur ve bereket getirsin.",
+    "Sizinle her yıl daha güzel. Mutlu yıllar canım ailem!",
+    "Yeni yılda da hep bir arada, sağlıkla ve mutlulukla olalım.",
+    "Hayatımın en büyük şansı sizsiniz. Yeni yılınız kutlu olsun.",
+    "Sofralarımız dolu, kalplerimiz huzurlu olsun. Mutlu yıllar!"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "k": "general",
+   "label": "Everyone",
+   "to": "",
+   "greet": "Happy New Year",
+   "slug": "new-year-greeting-card-with-name",
+   "msgs": [
+    "Wishing you a 2027 full of health, peace and happy surprises. Happy New Year!",
+    "New year, new hopes, new beginnings. May all your wishes come true.",
+    "May the year ahead bring you more laughter, less worry and lots of love.",
+    "Here's to fresh starts and brighter days. Happy New Year 2027!",
+    "May this year be kinder to your heart than the last. Happy New Year!",
+    "Cheers to new memories with the people you love. Happy 2027!"
+   ]
+  },
+  {
+   "k": "mom",
+   "label": "Mom",
+   "to": "To My Dear Mom",
+   "greet": "Happy New Year, Mom",
+   "slug": "happy-new-year-mom",
+   "msgs": [
+    "Happy New Year, Mom! Thank you for your endless love. You are my greatest blessing.",
+    "Mom, may 2027 bring you as much joy as you've given me every single year.",
+    "To the heart of our home: Happy New Year. I love you more than words can say.",
+    "Wishing you health, peace and happiness all year long, Mom.",
+    "Every good thing in my life started with you. Happy New Year, Mom!",
+    "May your smile never fade this year. Happy 2027 to the best mom ever."
+   ]
+  },
+  {
+   "k": "dad",
+   "label": "Dad",
+   "to": "To My Dear Dad",
+   "greet": "Happy New Year, Dad",
+   "slug": "happy-new-year-dad",
+   "msgs": [
+    "Happy New Year, Dad! Thank you for always being my rock.",
+    "Dad, may 2027 bring you rest, health and every reason to smile.",
+    "To my hero: Happy New Year. I'm proud to be your child.",
+    "Wishing the best dad in the world a year full of peace and joy.",
+    "Everything I am, I owe to you. Happy New Year, Dad!",
+    "May this year give back all the love you've given us. Happy 2027!"
+   ]
+  },
+  {
+   "k": "love",
+   "label": "My Love",
+   "to": "To My Love",
+   "greet": "Happy New Year, My Love",
+   "slug": "happy-new-year-my-love",
+   "msgs": [
+    "Happy New Year, my love. My only wish for 2027 is more time with you.",
+    "Another year, and I love you even more. Here's to us!",
+    "Every day with you feels like a celebration. Happy New Year, babe.",
+    "The first minute of the new year belongs to you: I love you.",
+    "Let's make all our dreams come true together this year. Happy 2027!",
+    "Years change, my love for you never will. Happy New Year, my love."
+   ]
+  },
+  {
+   "k": "wife",
+   "label": "Wife",
+   "to": "To My Beautiful Wife",
+   "greet": "Happy New Year, My Wife",
+   "slug": "happy-new-year-wife",
+   "msgs": [
+    "Happy New Year to my beautiful wife. You make every year better.",
+    "Thank you for another year of love and laughter. Here's to 2027 together.",
+    "You are my home, my peace and my happiness. Happy New Year, my love.",
+    "May this year bring rest, joy and every dream you hold. Happy New Year!",
+    "Life with you is my favorite adventure. Happy 2027, my wife.",
+    "I'd choose you again in every new year. Happy New Year!"
+   ]
+  },
+  {
+   "k": "husband",
+   "label": "Husband",
+   "to": "To My Dear Husband",
+   "greet": "Happy New Year, My Husband",
+   "slug": "happy-new-year-husband",
+   "msgs": [
+    "Happy New Year to my wonderful husband. You make every year brighter.",
+    "Thank you for being my partner, my rock and my best friend. Happy 2027!",
+    "Another year by your side is the best gift I could ask for.",
+    "May this year bring us more love, more laughs and more adventures.",
+    "You are my safe place. Happy New Year, my love.",
+    "Here's to growing old together, one happy year at a time."
+   ]
+  },
+  {
+   "k": "friend",
+   "label": "Friend",
+   "to": "To My Dear Friend",
+   "greet": "Happy New Year, Friend",
+   "slug": "happy-new-year-friend",
+   "msgs": [
+    "Happy New Year, my friend! Here's to more laughs and adventures in 2027.",
+    "Another year of friendship, and you're still my favorite person. Cheers!",
+    "May this year bring you success, joy and everything you've wished for.",
+    "Good friends are rare; I'm lucky to have you. Happy New Year!",
+    "New year, same crazy friendship. Happy 2027, bestie!",
+    "Wishing you a year as amazing as you are. Happy New Year!"
+   ]
+  },
+  {
+   "k": "family",
+   "label": "Family",
+   "to": "To My Dear Family",
+   "greet": "Happy New Year, Family",
+   "slug": "happy-new-year-family",
+   "msgs": [
+    "Happy New Year to my wonderful family. You are my greatest blessing.",
+    "May 2027 bring our home health, peace and endless laughter.",
+    "Every year is better because I share it with you. Happy New Year!",
+    "Here's to more memories together. Happy New Year, family!",
+    "Thank you for your love and support. Happy 2027 to all of you.",
+    "May we always stay close, no matter what the year brings."
+   ]
+  }
+ ]
+}

@@ -817,6 +817,25 @@ const NYGT = {
     l: { who: "Who is it for?", toPh: "Their name (optional)", fromPh: "Your name (optional)", msg: "Message (you can edit it)", next: "Another message", style: "Design", styles: { gold: "Gold", city: "Fireworks", snow: "Snow", sky: "Starry sky", rose: "Rose", royal: "Emerald" }, size: "Size", sizes: { story: "Story / status", sq: "Post" }, img: "Download image", share: "Share", wa: "Send on WhatsApp", link: "Copy link", copied: "Copied", saved: "Image downloaded ✓", loading: "Preparing the design…", from: "With love,", toW: "Dear", waText: "I made you a New Year card 🎉 Open it:", got: "You've got a New Year card 🎉", gotFrom: "{f} sent you a New Year card 🎉", own: "Make your own card", copy: "Copy", use: "Use on card", list: "Happy New Year messages {lbl}", more: "Wishes for other people" },
     faq: [["How do I make a New Year card with a name?", "Choose who it's for, type the names, pick a design and tap «Download image». It's saved to your phone, ready for your status or story."], ["Can I write my own message?", "Yes, the message box is editable and the card updates instantly."], ["How do I send it as a link?", "Tap «Send on WhatsApp» or «Copy link». Whoever opens it sees the same card."], ["Is it free?", "Yes, completely free with no sign-up."]] },
 };
+const KNT = {
+  tr: { nav: "İsme özel kandil kartı", sub: "Kandil tebrik kartı yap", file: "kandil-karti",
+    rec: [["genel", "Herkes", "", "{o}iniz Mübarek Olsun"], ["anne", "Anne", "Canım Anneme", "{o}in Mübarek Olsun Anneciğim"], ["baba", "Baba", "Canım Babama", "{o}in Mübarek Olsun Babacığım"], ["es", "Eş", "Sevgili Eşime", "{o}in Mübarek Olsun"], ["kardes", "Kardeş", "Canım Kardeşime", "{o}in Mübarek Olsun Kardeşim"], ["arkadas", "Arkadaş", "Canım Arkadaşıma", "{o}in Mübarek Olsun Dostum"], ["aile", "Aile", "Canım Aileme", "{o}imiz Mübarek Olsun"]],
+    pages: [
+      { key: "isra", o: "Miraç Kandil", slug: "isme-ozel-mirac-kandili-karti", title: "İsme Özel Miraç Kandili Kartı {y}: Resimli Miraç Kandili Mesajı Yap", h1: "İsme özel Miraç Kandili kartı", desc: "Annene, babana, eşine ve sevdiklerine isme özel Miraç Kandili tebrik kartı yap: 200+ hazır mesaj, şık hilal ve cami tasarımları, WhatsApp durumu için indir ya da link olarak gönder. Ücretsiz." },
+      { key: "shaban", o: "Berat Kandil", slug: "isme-ozel-berat-kandili-karti", title: "İsme Özel Berat Kandili Kartı {y}: Resimli Berat Kandili Mesajı Yap", h1: "İsme özel Berat Kandili kartı", desc: "Sevdiklerine isme özel Berat Kandili tebrik kartı yap: 200+ hazır dualı mesaj, şık hilal ve cami tasarımları, WhatsApp durumu için indir ya da link olarak gönder. Ücretsiz." },
+      { key: "kandil", o: "Kandil", slug: "isme-ozel-kandil-karti", title: "İsme Özel Kandil Tebrik Kartı {y}: Resimli Kandil Mesajları Yap", h1: "İsme özel kandil tebrik kartı", desc: "Her kandil için isme özel resimli tebrik kartı: 200+ hazır kandil mesajı, hilal, cami ve kandil tasarımları. WhatsApp durumu için indir ya da link olarak gönder. Ücretsiz." }],
+    intro: "Kime göndereceğini seç, ismini ve kendi adını yaz, mesajı ve tasarımı seç. Kart WhatsApp durumu ve hikâye için hazır; istersen link olarak gönder.",
+    l: { who: "Kime?", toPh: "İsmi (isteğe bağlı)", fromPh: "Senin adın (isteğe bağlı)", msg: "Mesaj (değiştirebilirsin)", next: "Başka mesaj", style: "Tasarım", styles: { night: "Gece mavisi", gold: "Altın", royal: "Zümrüt", purple: "Mor" }, size: "Boyut", sizes: { story: "Hikâye / durum", sq: "Gönderi" }, img: "Resmi indir", share: "Paylaş", wa: "WhatsApp'tan gönder", link: "Linki kopyala", copied: "Kopyalandı", saved: "Resim indirildi ✓", loading: "", from: "Dualarımla,", toW: "Sevgili", waText: "Sana bir kandil kartı hazırladım 🌙 Aç:", got: "Sana bir kandil kartı geldi 🌙", gotFrom: "{f} sana kandil kartı gönderdi 🌙", copy: "Kopyala", use: "Karta ekle", list: "Seçilmiş mesajlar", all: "Bütün mesajlar", more: "Diğer kandil kartları" },
+    faq: [["Kandil kartı nasıl yapılır?", "Kime göndereceğini seç, isimleri yaz, mesajı ve tasarımı seç, sonra «Resmi indir»e bas. Kart galerine kaydedilir."], ["Mesajı değiştirebilir miyim?", "Evet, mesaj kutusuna istediğini yaz; «Başka mesaj» ile 200'den fazla hazır mesaj arasında gezebilirsin."], ["Ücretli mi?", "Hayır, tamamen ücretsiz ve üyelik gerektirmez."]] },
+  ar: { nav: "بطاقة تهنئة بالاسم", sub: "", file: "bitaqa",
+    rec: [["general", "الجميع", "", ""], ["ummi", "أمي", "إلى أمي الغالية", ""], ["abi", "أبي", "إلى أبي الغالي", ""], ["zawj", "زوجي", "إلى زوجي الغالي", ""], ["zawja", "زوجتي", "إلى زوجتي الغالية", ""], ["akh", "أخي", "إلى أخي الغالي", ""], ["ukht", "أختي", "إلى أختي الغالية", ""], ["sadiq", "صديقي", "إلى صديقي", ""], ["aila", "عائلتي", "إلى عائلتي الغالية", ""]],
+    pages: [
+      { key: "isra", g: "ليلة إسراء ومعراج مباركة", slug: "bitaqat-al-isra-wal-miraj-bil-ism", nav: "بطاقة الإسراء والمعراج بالاسم", title: "بطاقة تهنئة الإسراء والمعراج {y} بالاسم: صور تهنئة بليلة الإسراء والمعراج", h1: "بطاقة تهنئة الإسراء والمعراج بالاسم", desc: "اعمل صورة تهنئة بليلة الإسراء والمعراج باسمك واسم اللي بتحبه: أكتر من 200 عبارة ودعاء، تصاميم هلال وجامع وفوانيس، تحميل لحالة الواتساب أو إرسال كرابط. مجانًا." },
+      { key: "shaban", g: "ليلة النصف من شعبان مباركة", slug: "bitaqat-nisf-shaban-bil-ism", nav: "بطاقة النصف من شعبان بالاسم", title: "بطاقة تهنئة ليلة النصف من شعبان {y} بالاسم: صور تهنئة ودعاء", h1: "بطاقة تهنئة ليلة النصف من شعبان بالاسم", desc: "اعمل صورة تهنئة بليلة النصف من شعبان باسمك واسم اللي بتحبه: أكتر من 200 عبارة ودعاء، تصاميم هلال وجامع وفوانيس، تحميل للحالة أو إرسال كرابط. مجانًا." }],
+    intro: "اختار لمين التهنئة، اكتب اسمه واسمك، واختار العبارة والتصميم. البطاقة جاهزة لحالة الواتساب والستوري، أو ابعتها رابط.",
+    l: { who: "لمين التهنئة؟", toPh: "اسمه (اختياري)", fromPh: "اسمك (اختياري)", msg: "العبارة (فيك تعدّلها)", next: "عبارة ثانية", style: "التصميم", styles: { night: "كحلي", gold: "ذهبي", royal: "زمردي", purple: "بنفسجي" }, size: "المقاس", sizes: { story: "ستوري / حالة", sq: "منشور" }, img: "حمّل الصورة", share: "مشاركة", wa: "ابعتها واتساب", link: "نسخ الرابط", copied: "تم النسخ", saved: "تحمّلت الصورة ✓", loading: "", from: "مع دعواتي،", toW: "إلى", waText: "عملتلك بطاقة تهنئة 🌙 افتحها:", got: "وصلتك بطاقة تهنئة 🌙", gotFrom: "{f} بعتلك بطاقة تهنئة 🌙", copy: "نسخ", use: "عالبطاقة", list: "عبارات مختارة", all: "كل العبارات", more: "بطاقات تانية" },
+    faq: [["كيف أعمل بطاقة التهنئة بالاسم؟", "اختار لمين التهنئة، اكتب الأسماء، اختار العبارة والتصميم، واكبس «حمّل الصورة». البطاقة بتنحفظ بجهازك."], ["هل فيني أكتب عبارتي؟", "أكيد، مربع العبارة قابل للتعديل، وزر «عبارة ثانية» بيقلّب بين أكتر من 200 عبارة جاهزة."], ["هل الخدمة مجانية؟", "نعم، مجانية بالكامل وبدون تسجيل."]] },
+};
 const RDJ = JSON.parse(fs.readFileSync(SRC("content", "ramadan-days.json"), "utf8"));
 const RDAYS = { hub: RDJ.hub, ord: RDJ.ord, days: RDJ.days, slug: (n) => `dua-alyawm-${n}-ramadan` };
 const GULF = {
@@ -1011,6 +1030,7 @@ function linkFor(lk, key) {
   if (key === "md") return MDT[INV_HOST[lk]] ? `${invBase(lk)}${MDT[INV_HOST[lk]].slug}.html` : null;
   if (key === "wd") return WDT[INV_HOST[lk]] && WORDS ? `${invBase(lk)}${WDT[INV_HOST[lk]].slug}.html` : null;
   if (key === "nm") return NMT[INV_HOST[lk]] ? `${invBase(lk)}${NMT[INV_HOST[lk]].hub}.html` : null;
+  if (key.startsWith("kn_")) { const K = KNT[INV_HOST[lk]], p = K && K.pages.find((x) => x.key === key.slice(3)); return p ? `${invBase(lk)}${p.slug}.html` : null; }
   if (key === "nyg") return NYGT[INV_HOST[lk]] ? `${invBase(lk)}${NYGJ[INV_HOST[lk]][0].slug}.html` : null;
   if (key === "ny") return NYT[INV_HOST[lk]] ? `${invBase(lk)}${NYT[INV_HOST[lk]].slug}.html` : null;
   if (key === "lan") return LANT[INV_HOST[lk]] ? `${invBase(lk)}${LANT[INV_HOST[lk]].slug}.html` : null;
@@ -1044,18 +1064,21 @@ const icoFor = (key) => I[ICO_FOR[key]] || I[key.startsWith("inv") ? "env" : key
 const TOOLS_H = { ar: ["أدوات مجانية بالموقع", "جرّبها الآن"], tr: ["Sitedeki ücretsiz araçlar", "Hemen dene"], en: ["Free tools on this site", "Try it"] };
 const toolsH = (lk) => TOOLS_H[lk] || TOOLS_H.ar;
 const TOOL_KEYS = ["nyg", "cd", "ny", "lv", "wd", "md", "po", "ts", "sg", "nw", "rd", "jk", "qz", "fr", "im_compress", "im_pdf", "im_resize", "im_convert", "preg", "ovu", "nm", "fq", "lan", "tc", "ims", "dr", "sal", "qb", "lat", "ai", "sh", "az", "sadu", "lt", "calc", "sc", "gb", "ft", "sky", "kh", "vt", "inv", "card", "zk", "maker", "poetry", "replies"];
-function spotKey(k) {
+function spotKey(k, lk) {
   if (["ramadan", "firstramadan", "ramadanduas", "iftar", "qadr", "shaban"].includes(k)) return "ims";
   if (/^bio/.test(k)) return "zk";
   if (["birthday", "love", "newborn"].includes(k)) return "sky";
   if (k === "newyear" && NY_SEASON) return "nyg";
+  if (["isra", "shaban", "kandil"].includes(k) && KNT[INV_HOST[lk]] && KNT[INV_HOST[lk]].pages.some((p) => p.key === k)) return `kn_${k}`;
   if (["mother", "father", "siblings", "friendship", "eid", "newyear", "ramadan"].includes(k)) return "card";
   if (["wedding", "engagement", "newborn", "graduation", "invtext"].includes(k)) return "inv";
   if (GROUPS.find(([g]) => g === "duas")[1].includes(k) || ["ramadanduas", "kandil", "jumuah"].includes(k)) return "vt";
   return "ai";
 }
 function spotHtml(lk, k) {
-  const key = spotKey(k), it = UX[lk].intents.find(([x]) => x === key) || UX[lk].intents.find(([x]) => x === "ai");
+  const key = spotKey(k, lk);
+  if (key.startsWith("kn_")) { const u = linkFor(lk, key), P = KNT[INV_HOST[lk]].pages.find((x) => x.key === k); if (u) return `<a class="spot" data-k="${key}" href="${u}"><span class="ii">${I.gift}</span><span class="st"><b>${esc(P.h1)}</b><small>${esc(INV_HOST[lk] === "tr" ? "Resimli, isme özel, ücretsiz" : "صورة باسمك جاهزة للحالة")}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>`; }
+  const it = UX[lk].intents.find(([x]) => x === key) || UX[lk].intents.find(([x]) => x === "ai");
   const u = it && linkFor(lk, it[0]); if (!u) return "";
   return `<a class="spot" data-k="${it[0]}" href="${u}"><span class="ii">${icoFor(it[0])}</span><span class="st"><b>${esc(it[0] === "ai" ? aiFor(lk).nav : it[1])}</b><small>${esc(it[2])}</small></span><span class="sgo">${esc(toolsH(lk)[1])}</span></a>`;
 }
@@ -2081,6 +2104,32 @@ ${fancy(n.main)}${NMJ.ar.some((y) => y.s === n.s) ? `<a class="spot" href="/${NM
 <button type="button" class="sc-go" data-go>🔒 ${esc(T.l.go)}</button><p class="calc-err" hidden></p></section>${toolsHtml(lk, "tc")}${js}` }));
       write(view, layout(lk, { url: view, title: `${T.h1} | ${l.name}`, desc: T.desc, noindex: true, noads: true, extra: data, body: `<section class="tc-view" data-tc="view"><div class="fq-card"><p class="dr-wait">…</p></div></section>${js}` })); }
 
+    // بطاقات الكاندل والمناسبات الدينية بالاسم
+    if (KNT[lk]) { const K = KNT[lk], Y = NY_Y, js = `<script src="/assets/nyg.js?v=${V_NYG}" defer></script>`;
+      const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: K.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+      const ok = K.pages.filter((p) => C[lk][p.key]);
+      for (const P of ok) {
+        const url = `${B}${P.slug}.html`, topic = C[lk][P.key], qs = topic.quotes.map((x) => (typeof x === "string" ? x : x.t || x.text || "")).filter(Boolean);
+        const RS = K.rec.map(([k, label, to, g]) => ({ k, label, to, greet: P.g || g.replace("{o}", P.o) }));
+        const data = `;window.__NYG=${JSON.stringify({ l: K.l, r: RS, pool: qs, mode: "kandil", y: Y, lang: lk, file: K.file, domain: SHOWN, ep: "" })}`;
+        const pick = qs.filter((_, i) => i % Math.max(1, Math.floor(qs.length / 15)) === 0).slice(0, 15);
+        const others = ok.filter((x) => x !== P).map((x) => `<a href="${B}${x.slug}.html">${esc(x.h1)}</a>`).join("");
+        const tl = linkFor(lk, `t:${P.key}`);
+        write(url, layout(lk, { url, title: `${P.title.replace("{y}", Y)} | ${l.name}`, desc: P.desc, active: `t:${P.key}`, extra: data, schema: faqLd,
+          body: `<nav class="crumbs" aria-label="breadcrumb"><a href="${B}">${l.ui.home}</a><span aria-hidden="true">/</span>${tl ? `<a href="${tl}">${esc(topic.nav || topic.h1)}</a><span aria-hidden="true">/</span>` : ""}<span>${esc(P.h1)}</span></nav><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri&family=Cinzel:wght@600;700&family=Playfair+Display:ital@0;1&display=swap"><section class="hero hsky"><h1>${esc(P.h1)}</h1><p>${esc(K.intro)}</p></section>
+<section class="maker lan nyg" data-nyg><div class="mk-in"><p class="nyg-got" hidden><b></b></p>
+<p class="mk-l">${esc(K.l.who)}</p><div class="nyg-chips">${RS.map((x, i) => `<button type="button" data-r="${x.k}" aria-pressed="${!i}">${esc(x.label)}</button>`).join("")}</div>
+<div class="nyg-names"><input class="fq-in" data-to maxlength="30" placeholder="${esc(K.l.toPh)}" autocomplete="off"><input class="fq-in" data-from maxlength="30" placeholder="${esc(K.l.fromPh)}" autocomplete="off"></div>
+<p class="mk-l">${esc(K.l.msg)}</p><textarea class="fq-in nyg-ta" data-msg rows="3" maxlength="400"></textarea><button type="button" class="nyg-next" data-next>↻ ${esc(K.l.next)}</button>
+<p class="mk-l">${esc(K.l.style)}</p><div class="lan-g nyg-st">${Object.entries(K.l.styles).map(([g, n], i) => `<button type="button" data-s="${g}" aria-pressed="${!i}"><i class="sw-${g}"></i>${esc(n)}</button>`).join("")}</div>
+<p class="mk-l">${esc(K.l.size)}</p><div class="nyg-chips">${Object.entries(K.l.sizes).map(([z, n], i) => `<button type="button" data-z="${z}" aria-pressed="${!i}">${esc(n)}</button>`).join("")}</div>
+<div class="lan-btns"><button type="button" class="sc-go" data-img>${I.img}<span>${esc(K.l.img)}</span></button><button type="button" class="sc-go alt" data-share>${I.share}<span>${esc(K.l.share)}</span></button></div>
+<div class="nyg-send"><button type="button" class="nyg-wa" data-wa>${esc(K.l.wa)}</button><button type="button" data-link>${esc(K.l.link)}</button></div><p class="lan-st calc-note" hidden></p></div>
+<canvas class="mk-cv lan-cv nyg-cv" width="1080" height="1920"></canvas></section>
+<section class="nyg-list"><h2>${esc(K.l.list)}</h2>${pick.map((m) => `<div class="nyg-m"><p>${esc(m)}</p><div><button type="button" data-cp="${esc(m)}">${esc(K.l.copy)}</button><button type="button" data-use="general:${qs.indexOf(m)}">${esc(K.l.use)}</button></div></div>`).join("")}${tl ? `<p><a class="spot" href="${tl}"><span class="st"><b>${esc(K.l.all)}: ${esc(topic.h1)}</b></span></a></p>` : ""}</section>
+${others ? `<nav class="others nyg-oth" aria-label="${esc(K.l.more)}"><h2>${esc(K.l.more)}</h2><div>${others}</div></nav>` : ""}
+<section class="ivinfo"><h2>${esc(P.h1)}</h2>${K.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>${toolsHtml(lk, "")}${js}` }));
+      } }
     // تهنئة رأس السنة بالاسم
     if (NYGT[lk] && NYGJ[lk]) { const T = NYGT[lk], RS = NYGJ[lk], Y = NY_Y, yy = (x, o = {}) => String(x).replace(/\{y\}/g, Y).replace(/\{lbl\}/g, o.lbl || ""), js = `<script src="/assets/nyg.js?v=${V_NYG}" defer></script>`;
       const hubUrl = `${B}${RS[0].slug}.html`, nyl = linkFor(lk, "t:newyear"), card = linkFor(lk, "ny");

@@ -1,0 +1,15 @@
+# فحص سريع للموقع المنشور (حالة الصفحات والفهرسة)
+name: Site check
+on: { workflow_dispatch: {} }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://sozkalimat.com/ https://www.sozkalimat.com/ http://sozkalimat.com/ https://sozkalimat.com/robots.txt https://sozkalimat.com/sitemap.xml https://sozkalimat.com/tr/havali-sozler.html https://sozkalimat.com/new-year.html https://sozkalimat.com/maana-ism-ghala.html https://amirrafah100-png.github.io/kalimat/; do
+            echo "== $u"; curl -s -o /tmp/b -w "code=%{http_code} redirect=%{redirect_url} size=%{size_download}\n" -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "$u"
+            grep -o '<meta name="robots"[^>]*>\|<link rel="canonical"[^>]*>\|<title>[^<]*' /tmp/b | head -3
+          done
+          echo "== headers"; curl -sI https://sozkalimat.com/tr/havali-sozler.html | head -20
+          echo "== sitemap urls"; curl -s https://sozkalimat.com/sitemap.xml | grep -c '<loc>'
+          echo "== dns"; dig +short sozkalimat.com; dig +short www.sozkalimat.com

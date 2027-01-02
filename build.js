@@ -1173,7 +1173,10 @@ function sibsOf(lk, k) {
   const ks = g[1].filter((x) => C[lk][x]); if (ks.length < 3) return "";
   return `<nav class="sibs" aria-label="${esc(L[lk].ui.groups[g[0]] || "")}">${ks.map((x) => x === k ? `<span aria-current="page">${esc(C[lk][x].nav)}</span>` : `<a data-c="${x}" href="${catUrl(lk, x)}">${esc(C[lk][x].nav)}</a>`).join("")}</nav>`;
 }
+// صفحات أسماء بقالب واحد: نخفيها عن جوجل حتى لا تُضعف تقييم الموقع (تبقى متاحة للزوار)
+const THIN_RE = /(-isminin-anlami|-name-meaning)\.html$|^\/ism-[^/]+-bil-injilizi\.html$/;
 function layout(lk, { url, title, desc, body, alts, color, schema, active, tash, noindex, extra, noads }) {
+  if (THIN_RE.test(url)) noindex = true;
   const l = L[lk];
   if (!noindex) pages.push(url);
   const nav = LANGS.map((k) => `<a href="${L[k].base}"${k === lk ? ' aria-current="true"' : ""} lang="${L[k].lang}">${L[k].label}</a>`).join("");
